@@ -1,0 +1,82 @@
+PAANO I-SET UP ANG GMAIL PARA SA MGA CODE
+(Create account at Forgot password)
+
+Ang system ay magpapadala ng 6 digit code sa email ng tao. Ang Gmail ang magpapadala nito.
+Kailangan mo ng isang Gmail account at isang "App password". Isang beses mo lang ito gagawin.
+
+
+====================================================
+A. PUMILI NG GMAIL ACCOUNT
+====================================================
+1. Mas maganda kung gagawa ka ng bagong Gmail para sa system, halimbawa
+   cmdi.helpdesk@gmail.com, at hindi ang personal mong Gmail.
+   Ang pangalan nito ang makikita ng mga tao bilang nagpadala.
+
+
+====================================================
+B. I-ON ANG 2-STEP VERIFICATION
+====================================================
+2. Mag-login sa Gmail na iyon, tapos pumunta sa  myaccount.google.com
+3. Pindutin ang "Security".
+4. Hanapin ang "2-Step Verification" at i-on ito. Sundin ang mga tanong (kailangan ng phone number).
+   Kapag walang 2-Step Verification, hindi lalabas ang App password.
+
+
+====================================================
+C. GUMAWA NG APP PASSWORD
+====================================================
+5. Pumunta sa  myaccount.google.com/apppasswords
+   (Kung hindi mo makita, i-search ang "App passwords" sa taas ng myaccount.google.com.)
+6. Sa "App name", i-type ang  Helpdesk  tapos pindutin ang "Create".
+7. May lalabas na 16 na letra (halimbawa: abcd efgh ijkl mnop). KOPYAHIN ITO AGAD.
+   Isang beses lang ito ipapakita.
+   Ito ay HINDI ang normal na password ng Gmail mo. Huwag mo itong ibigay kahit kanino.
+
+
+====================================================
+D. ILAGAY SA SYSTEM
+====================================================
+8. SA PYTHONANYWHERE:
+   - Files > helpdesk_data > mail_settings.txt
+     (Lalabas ang mail_settings.txt pagkatapos ng unang bukas ng bagong version ng system.)
+   - Buksan ang mail_settings.txt, at ayusin ang mga linya:
+
+        mode = gmail
+        gmail_address = cmdi.helpdesk@gmail.com
+        app_password = abcd efgh ijkl mnop
+        sender_name = CMDI Helpdesk
+
+   - Pindutin ang "Save". Hindi na kailangan ng Reload.
+
+   SA PC MO (LOCALHOST): nasa folder na  database\mail_settings.txt  ang file. Parehong paraan.
+   Kung wala kang Gmail pa at gusto mo lang subukan sa PC, gawing  mode = console  at lalabas
+   ang code sa itim na window ng run.bat, hindi sa email.
+
+
+====================================================
+E. SUBUKAN
+====================================================
+9. Mag-login bilang admin.
+10. Users > hanapin ang account mo > pindutin ang "Email" > ilagay ang email mo > Save.
+11. Tools > "Email (Gmail)". Dapat nakasulat:  Codes are sent from (gmail mo).
+12. Pindutin ang "Send a test email to me". Dapat dumating sa inbox mo (tingnan din ang Spam).
+
+
+====================================================
+F. KUNG MAY PROBLEMA
+====================================================
+- "Gmail refused the login":  mali ang gmail_address o app_password. Kopyahin ulit ang App password.
+  Siguraduhing naka-on ang 2-Step Verification.
+- "The email could not be sent":  walang internet, o hinaharangan ng network. Sa PythonAnywhere
+  FREE account, ang Gmail lang ang pinapayagan nilang SMTP, kaya Gmail ang gamit natin. Subukan
+  ulit pagkalipas ng ilang minuto.
+- Hindi dumating ang code: tingnan ang Spam. Hintayin ang 1 minuto bago humingi ulit.
+- Para magpalit ng password: gumawa ng bagong App password, ilagay sa file, at burahin ang luma sa
+  myaccount.google.com/apppasswords.
+
+
+====================================================
+MGA PAALALA
+====================================================
+- HUWAG i-upload sa GitHub ang mail_settings.txt. Nasa .gitignore na ito.
+- Ang Gmail ay may limitasyon sa dami ng email kada araw. Sapat ito para sa isang school.

@@ -1,0 +1,27 @@
+{% extends "auth-base.html" %}
+{% block title %}Log in{% endblock %}
+{% block card %}
+        <div class="auth-badge"><span data-icon="shield" data-size="26"></span></div>
+        <h1>Welcome back</h1>
+        <p class="muted">Log in to handle or track your tickets.</p>
+        <p id="logged-out-note" class="auth-note" role="status" hidden>You have been logged out. See you again soon!</p>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="username">Email or username</label>
+            <input id="username" type="text" autocomplete="username" autofocus>
+          </div>
+          <div class="field">
+            <div class="label-row"><label for="password">Password</label><a class="forgot-link" href="/forgot">Forgot password?</a></div>
+            <div class="field-password">
+              <input id="password" type="password" autocomplete="current-password">
+              <button type="button" class="link-btn" data-toggle-password="password">Show</button>
+            </div>
+          </div>
+          <p id="form-error" class="form-error" role="alert"></p>
+          <button id="submit-btn" class="btn btn-primary btn-block" type="submit">Log in</button>
+        </form>
+        <p class="auth-switch">No account yet? <a href="/register">Create an account</a></p>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/auth/login-page.js') }}"></script>
+{% endblock %}

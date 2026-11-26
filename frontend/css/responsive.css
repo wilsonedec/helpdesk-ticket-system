@@ -1,0 +1,175 @@
+/* RESPONSIVE: how the app changes on a laptop, a tablet and a phone.
+   Three steps: up to 1100px (small laptop), up to 960px (tablet), and up to 640px (phone).
+   If something looks wrong on a small screen, look here first. */
+
+/* ---------- small laptop ---------- */
+@media (max-width: 1100px) {
+  .work { grid-template-columns: 1fr; }
+  .side { grid-template-columns: 1fr 1fr; align-items: start; }
+  .chart-card { flex-basis: 100% !important; }
+}
+
+/* ---------- tablet: the sidebar becomes a bar on top ---------- */
+@media (max-width: 960px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .sidebar { min-width: 0; }
+
+  .sidebar {
+    position: static; height: auto; overflow: visible;
+    flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px;
+  }
+  .sidebar .brand { flex: 1 1 auto; padding: 0; }
+  .queue-card { display: none; }
+  .nav { order: 3; flex-direction: row; width: 100%; overflow-x: auto; }
+  .nav-link { flex: none; white-space: nowrap; }
+  .sidebar-user { order: 2; margin-top: 0; padding: 0; background: transparent; display: flex; align-items: center; gap: 10px; }
+  .user-meta { display: none; }
+  .user-card .avatar { width: 38px; height: 38px; }
+  .user-actions .btn-icon, .logout-btn { height: 38px; }
+  .btn-icon.on-navy { width: 38px; height: 38px; }
+
+  .page-header { padding: 20px 20px 4px; }
+  .page { padding: 16px 20px 48px; }
+  /* the login, create account and setup pages have their own rules at the end of auth.css */
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+
+  .page-header { padding: 16px 14px 4px; }
+  .page-title h1 { font-size: 22px; }
+  .page-actions { width: 100%; }
+  .search { width: 100%; }
+  .search input { width: 100%; flex: 1; }
+  .page-actions > .btn { flex: 1 1 auto; padding-left: 10px; padding-right: 10px; }
+  .page-actions > .select { width: 100%; }
+  .page { padding: 14px 14px 40px; }
+
+  .logout-btn span { display: none; }
+  .logout-btn { width: 38px; flex: none; }
+
+  .kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi { padding: 14px; }
+  .kpi-value { font-size: 30px; }
+  .kpi-icon { width: 34px; height: 34px; }
+  .kpi-note { font-size: 12px; }
+
+  .banner { padding: 18px 16px; border-left-width: 8px; }
+  .banner-title { font-size: 21px; }
+  .banner-action { justify-items: stretch; width: 100%; }
+  .btn-mint { width: 100%; }
+  .banner-count { text-align: center; }
+
+  .donut-card { flex-direction: column; align-items: flex-start; }
+  .chart { gap: 4px; }
+  .chart-col:nth-child(even) .chart-label { visibility: hidden; }
+  .side { grid-template-columns: 1fr; }
+
+  /* the tabs share the width, and the filter chips scroll sideways */
+  .tabs { padding: 0; }
+  .tab { flex: 1; padding: 14px 6px; text-align: center; }
+  .tab .count { margin-left: 5px; padding: 1px 7px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; padding: 12px 14px; }
+  .chip { flex: none; }
+
+  /* the ticket table turns into cards: one card for each ticket */
+  #ticket-table, #ticket-table tbody, #ticket-table tr, #ticket-table td { display: block; }
+  #ticket-table colgroup, #ticket-table thead { display: none; }
+  #ticket-table tbody tr {
+    display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; padding: 14px;
+    grid-template-areas: "id priority" "issue issue" "extra action";
+    border-bottom: 1px solid var(--line-soft);
+  }
+  #ticket-table.with-order tbody tr {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "order id priority" "issue issue issue" "extra extra action";
+  }
+  #ticket-table tbody tr:last-child { border-bottom: 0; }
+  #ticket-table td { padding: 0; border: 0; }
+  #ticket-table td.order { grid-area: order; }
+  #ticket-table td.order::before { content: "#"; }
+  #ticket-table td.id { grid-area: id; font-size: 14px; }
+  #ticket-table td.priority { grid-area: priority; justify-self: end; }
+  #ticket-table td.issue { grid-area: issue; white-space: normal; overflow: visible; font-size: 16px; }
+  #ticket-table td.extra { grid-area: extra; align-self: center; }
+  #ticket-table td.action { grid-area: action; justify-self: end; }
+  #ticket-table tbody tr.empty-row { display: block; }
+
+  .pager { flex-direction: column; align-items: stretch; text-align: center; }
+  .pager-buttons .btn { flex: 1; }
+  .activity li { grid-template-columns: 64px 1fr; }
+
+  /* Users and Audit trail tables: each row becomes a card with labels */
+  .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; }
+  .data-table thead { display: none; }
+  .data-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .data-table tr:last-child { border-bottom: 0; }
+  .data-table td { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 6px 16px; border: 0; text-align: right; }
+  .data-table td::before { content: attr(data-label); color: var(--muted); font-size: 13px; text-align: left; flex: none; }
+  .data-table td[data-label=""]::before { content: none; }
+  .data-table td.actions-cell { justify-content: flex-end; }
+  .data-table td.empty { display: block; text-align: center; }
+  .data-table td.empty::before { content: none; }
+
+  .tool-buttons .btn { flex: 1 1 100%; }
+  .hints { grid-template-columns: 1fr; }
+
+  /* 16px text so an iPhone does not zoom in when a box is tapped */
+  input, textarea, .select { font-size: 16px; }
+  dialog form { padding: 18px; }
+  .dialog-actions .btn { flex: 1; }
+  .alert-actions .btn { flex: 1; }
+}
+
+/* ---------- touch screens: bigger buttons for fingers ---------- */
+@media (pointer: coarse) {
+  .btn, .tab, .chip, input, .select { min-height: 44px; }
+  #ticket-table tbody tr { min-height: 48px; }
+}
+
+/* The newer parts, on small screens */
+@media (max-width: 960px) {
+  .bell-panel { right: -60px; }
+}
+@media (max-width: 640px) {
+  .list-top { flex-wrap: wrap; padding-right: 0; }
+  .list-top .tabs { flex: 1 1 100%; border-bottom: 1px solid var(--line); }
+  .list-tools { padding: 10px 14px; width: 100%; }
+  .list-tools .btn { flex: 1; }
+  .list-filters { padding: 12px 14px; flex-wrap: nowrap; overflow-x: auto; }
+  .list-filters .select { flex: none; }
+  .bell-panel { position: fixed; left: 12px; right: 12px; top: 72px; width: auto; }
+  .detail-actions .btn, .detail-actions .select { flex: 1 1 100%; }
+  .segmented { display: flex; }
+  .segmented button { flex: 1; }
+  .actions-cell { white-space: normal; }
+  .roster-summary > div:first-child { flex-basis: 100%; }
+  .page-actions > .btn-icon, .page-actions > .bell-wrap { flex: none; }
+}
+
+/* ---------- the polish: dialogs, Undo / Redo and tiny screens ---------- */
+@media (max-width: 960px) {
+  .nav-link.active::before { display: none; }
+  .nav-link:hover { transform: none; }
+}
+@media (max-width: 640px) {
+  /* form pop-ups slide up from the bottom of the screen, like on a phone app */
+  dialog:not(.alert-dialog) {
+    width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 22px 22px 0 0; max-height: 94vh;
+    animation: sheetUp 0.5s var(--ease);
+  }
+  .form-dialog form { padding: 20px 18px 24px; gap: 16px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .priority-picker { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pp { padding: 10px 11px; gap: 9px; }
+  .history-btns { flex: 1 1 100%; }
+  .btn-history { flex: 1; justify-content: center; }
+  .tool-groups { grid-template-columns: 1fr; }
+  .kpi::after { width: 90px; height: 90px; }
+}
+@media (max-width: 380px) {
+  .kpi-value { font-size: 26px; }
+  .priority-picker { grid-template-columns: 1fr; }
+  .page-title h1 { font-size: 20px; }
+}

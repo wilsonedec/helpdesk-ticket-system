@@ -1,0 +1,17 @@
+# The buildings and offices people can pick from when they send a ticket or add faculty to the roster.
+# One on each line. Lines that start with # are ignored, and so are blank lines.
+# To add one, type its name on a new line. To remove one, delete its line. Then save the file.
+# You do not need to restart anything. Tickets that already use a building keep their building.
+Auditorium
+Library
+Comlab
+Finance
+OSAS
+Registrar
+Clinic
+Activity area
+Guidance
+DEAN Office
+Court room
+NSTP Room
+Tourism Lab

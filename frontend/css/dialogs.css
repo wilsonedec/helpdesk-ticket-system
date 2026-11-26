@@ -1,0 +1,125 @@
+/* DIALOGS AND TOAST: the form pop-ups, the "done" alert dialog, and the small message at the bottom. */
+
+/* ---- form pop-ups (New ticket, Add user, Change password) ---- */
+dialog {
+  border: 0; border-radius: 16px; padding: 0; color: var(--text); background: var(--surface);
+  width: min(480px, calc(100vw - 24px)); max-height: calc(100vh - 24px);
+}
+dialog::backdrop { background: rgba(10, 17, 29, 0.6); }
+dialog[open] { animation: pop 0.2s ease-out; }
+dialog form { padding: 24px; display: grid; gap: 6px; }
+dialog h2 { font-size: 20px; margin-bottom: 8px; }
+dialog label { margin-top: 8px; }
+.dialog-field { display: grid; gap: 6px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+/* ---- the alert dialog (success, error and "are you sure?") ---- */
+.alert-dialog { width: min(420px, calc(100vw - 32px)); border-radius: 20px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.4); }
+.alert-body { padding: 32px 28px 20px; text-align: center; display: grid; justify-items: center; gap: 10px; }
+.alert-icon { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; margin-bottom: 6px; }
+.alert-icon.success { background: var(--pill-green-bg); color: var(--pill-green-fg); }
+.alert-icon.error { background: var(--pill-red-bg); color: var(--pill-red-fg); }
+.alert-icon.question { background: var(--pill-amber-bg); color: var(--pill-amber-fg); }
+.alert-icon svg path { stroke-dasharray: 48; stroke-dashoffset: 48; animation: draw 0.5s 0.15s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.alert-title { font-size: 22px; font-weight: 600; margin: 0; }
+.alert-message { color: var(--muted); overflow-wrap: anywhere; }
+.alert-actions { display: flex; justify-content: center; gap: 10px; padding: 4px 28px 28px; }
+.alert-actions .btn { min-width: 110px; padding: 11px 18px; }
+
+/* ---- toast ---- */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px); z-index: 50;
+  max-width: min(520px, calc(100vw - 32px)); padding: 12px 20px; border-radius: 10px;
+  background: var(--navy); color: #fff; font-size: 14px;
+  opacity: 0; pointer-events: none; transition: opacity 0.18s, transform 0.18s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.error { background: #b3362f; }
+
+@media (prefers-reduced-motion: reduce) {
+  dialog[open], .live-dot, .kpi, .chart-bar { animation: none; transition: none; }
+  .alert-icon svg path { animation: none; stroke-dashoffset: 0; }
+  .toast { transition: none; }
+}
+
+/* Form pop-ups: two fields side by side, the file row, the photo, and the import result */
+.dialog-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.dialog-row .dialog-field { flex: 1 1 160px; }
+.file-row {
+  display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 10px 12px;
+  border: 1px dashed var(--line); border-radius: 12px;
+}
+.file-name { flex: 1; min-width: 0; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thumb { flex: none; width: 44px; height: 44px; border-radius: 8px; background: var(--bg) center / cover no-repeat; }
+.photo-preview { display: grid; place-items: center; padding: 6px 0; }
+.photo-note { text-align: center; }
+.photo-buttons { display: flex; justify-content: center; gap: 8px; margin-top: 6px; }
+.import-result { max-height: 180px; overflow-y: auto; padding: 10px 12px; border-radius: 10px; background: var(--bg); font-size: 14px; }
+.import-result ul { margin: 6px 0 0; padding-left: 18px; color: var(--pill-red-fg); }
+
+/* ---- the New ticket form: every field lines up on one grid ---- */
+.form-dialog { width: min(560px, calc(100vw - 24px)); }
+.form-dialog form { gap: 18px; padding: 26px; }
+.form-dialog label { margin-top: 0; }
+.dialog-head { display: flex; align-items: center; gap: 14px; }
+.dialog-head h2 { margin: 0; font-size: 22px; line-height: 1.2; }
+.dialog-badge {
+  display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px;
+  background: linear-gradient(135deg, #9aeed2, #3dd1bc); color: #12263f; box-shadow: 0 8px 20px rgba(61, 209, 188, 0.35);
+}
+
+.reporter-chip {
+  display: flex; align-items: center; gap: 10px; margin: 0; padding: 9px 12px; border-radius: 12px;
+  background: var(--tint); font-size: 14px;
+}
+
+/* Building and Room: two equal columns. The label row has the same height in both, so the boxes always line up. */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.form-dialog .dialog-field { display: grid; gap: 7px; align-content: start; min-width: 0; }
+.form-dialog .dialog-field > label {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 22px;
+  font-size: 14px; font-weight: 600;
+}
+.form-dialog input, .form-dialog textarea { height: 46px; }
+.form-dialog textarea { height: auto; min-height: 92px; line-height: 1.4; }
+.field-lock, .char-count { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.field-lock::before {
+  content: ""; width: 12px; height: 12px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 11V8a5 5 0 0 1 10 0v3'/%3E%3Cpath d='M5 11h14v10H5z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 11V8a5 5 0 0 1 10 0v3'/%3E%3Cpath d='M5 11h14v10H5z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.is-locked { background: var(--bg); color: var(--muted); cursor: not-allowed; }
+
+/* Priority: four tiles instead of a drop-down list */
+.priority-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.priority-picker legend { padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+.pp {
+  position: relative; display: flex; align-items: center; gap: 12px; margin: 0; padding: 11px 14px; cursor: pointer;
+  border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface);
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.pp input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pp:hover { transform: translateY(-2px); border-color: var(--pc); }
+.pp-dot { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--pc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pc) 20%, transparent); }
+.pp-text { display: grid; line-height: 1.25; }
+.pp-text strong { font-size: 14px; }
+.pp-text small { font-size: 12px; color: var(--muted); }
+.pp:has(input:checked) {
+  border-color: var(--pc); background: color-mix(in srgb, var(--pc) 11%, var(--surface));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pc) 22%, transparent);
+}
+.pp:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.form-dialog .file-row { margin-top: 0; }
+.form-dialog .form-error { margin: -6px 0 -6px; min-height: 18px; }
+.form-dialog .dialog-actions { margin-top: 0; }
+
+/* Drop-down lists inside pop-ups look like the text boxes, with an arrow */
+dialog select.select {
+  width: 100%; height: 46px; padding: 0 40px 0 12px; cursor: pointer; appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%238a97a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 12px;
+}
+dialog select.select:disabled { cursor: not-allowed; opacity: 1; }

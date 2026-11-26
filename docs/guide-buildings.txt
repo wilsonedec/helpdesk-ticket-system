@@ -1,0 +1,53 @@
+PAANO MAG-EDIT NG LISTAHAN NG BUILDINGS
+
+Ang listahan ng buildings na pinipili sa New ticket at sa Add faculty ay galing sa isang text file na tinatawag na buildings.txt.
+Isang building sa bawat linya. Ang laman ngayon ay ang mga opisina ng CMDI.
+
+
+====================================================
+SA PYTHONANYWHERE (LIVE)
+====================================================
+1. Mag-login sa pythonanywhere.com.
+2. Pindutin ang "Files" sa taas, tapos ang folder na "helpdesk_data".
+3. Pindutin ang file na "buildings.txt". Magbubukas ito sa editor.
+4. Magdagdag, mag-edit o magbura ng linya. Isang building kada linya.
+5. Pindutin ang "Save". Sa site mo, i-refresh ang page (F5). Hindi na kailangan ng Reload.
+
+SA PC MO (LOCALHOST): database\buildings.txt. Buksan sa Notepad, i-edit, i-save, i-refresh ang browser.
+
+
+====================================================
+ANG LAMAN NGAYON
+====================================================
+# Ang linyang may # sa unahan ay hindi binabasa
+Auditorium
+Library
+Comlab
+Finance
+OSAS
+Registrar
+Clinic
+Activity area
+Guidance
+DEAN Office
+Court room
+NSTP Room
+Tourism Lab
+
+
+====================================================
+KUNG LUMA PA ANG LISTAHAN SA LIVE SITE MO
+====================================================
+Kung hindi mo pa nae-edit ang buildings.txt, awtomatiko itong papalitan ng bagong listahan ng CMDI sa
+unang bukas ng bagong version. Kung na-edit mo na ito dati, hindi ito gagalawin ng system.
+Sa ganoong kaso, burahin mo ang file na buildings.txt (sa helpdesk_data), i-refresh ang site, at
+gagawa ito ulit ng bagong listahan, o kopyahin mo ang listahan sa itaas.
+
+
+====================================================
+MGA TANDAAN
+====================================================
+- Isang building sa isang linya. Huwag lagyan ng comma.
+- Ang mga blangkong linya at linyang may # ay hindi binabasa.
+- Kapag nagbura ka ng building sa listahan, hindi mabubura ang mga ticket na gumagamit na nito.
+- Hindi ito nao-overwrite ng bagong zip kapag in-edit mo na. Ligtas ang mga edit mo sa pag-update.

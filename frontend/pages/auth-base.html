@@ -1,0 +1,40 @@
+{# The frame of the login, create account, forgot password and setup pages.
+   Each page fills in the blocks title, card (the card on the right) and scripts. #}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="{{ url_for('static', filename='js/shared/theme.js') }}"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dialogs.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.ico') }}" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo.svg') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
+  <meta name="theme-color" content="#1a46a8">
+  <title>{% block title %}{% endblock %} | Helpdesk Ticket System</title>
+</head>
+<body class="auth">
+  <canvas id="network-bg" aria-hidden="true"></canvas>
+  {% include "partials/brand-panel.html" %}
+  <main class="auth-main">
+    <button type="button" class="btn-icon auth-theme" data-theme-toggle aria-label="Switch between light and dark mode" title="Switch theme"><span data-icon="moon"></span></button>
+    <div class="auth-tilt {% block tilt_class %}{% endblock %}">
+      <div class="auth-card">
+        {% block card %}{% endblock %}
+      </div>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/shared/icons.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/auth/auth-network.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/auth/auth-3d.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/shared/helpers.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/shared/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/shared/dialogs.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/auth/password-hints.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

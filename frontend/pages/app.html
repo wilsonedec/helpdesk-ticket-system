@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.ico') }}" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo.svg') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
+  <meta name="theme-color" content="#12315a">
+  <title>Helpdesk Ticket System</title>
+  <script src="{{ url_for('static', filename='js/shared/theme.js') }}"></script>
+
+  <!-- CSS: one file for each part of the page. The order matters. -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app-layout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tickets.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin-pages.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dialogs.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR: logo, navigation, queue numbers, and the account box.  (CSS: app-shell.css | JS: app/nav.js) -->
+  <aside class="sidebar">
+    <div class="brand">
+      <img class="brand-logo" src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="44" height="44">
+      <div><div class="brand-name">Helpdesk</div><div class="brand-sub">Ticket System</div></div>
+    </div>
+    <nav id="nav" class="nav" aria-label="Main"></nav>
+    <div id="queue-card" class="queue-card"></div>
+    <div id="sidebar-user" class="sidebar-user"></div>
+  </aside>
+
+  <div class="main">
+
+    <!-- PAGE HEADER: the title and the buttons.  (CSS: app-shell.css | JS: app/nav.js, app/notifications.js) -->
+    <header class="page-header">
+      <div class="page-title">
+        <h1 id="page-title"></h1>
+        <p id="page-subtitle" class="muted"></p>
+      </div>
+      <div class="page-actions">
+        <form id="search-form" class="search" role="search">
+          <label for="search-input" class="sr-only">Search by ticket ID or keyword</label>
+          <input id="search-input" type="search" placeholder="Search by ID or keyword" autocomplete="off">
+          <button class="btn" type="submit">Search</button>
+        </form>
+        <div id="history-btns" class="history-btns" hidden>
+          <button id="undo-btn" class="btn btn-history" type="button" data-action="undo"><span data-icon="undo" data-size="16"></span>Undo</button>
+          <button id="redo-btn" class="btn btn-history" type="button" data-action="redo"><span data-icon="redo" data-size="16"></span>Redo</button>
+        </div>
+        <div id="bell-wrap" class="bell-wrap" hidden>
+          <button id="bell-btn" class="btn-icon bell-btn" type="button" data-action="toggle-bell" aria-label="Notifications" aria-expanded="false"></button>
+          <div id="bell-panel" class="bell-panel" hidden></div>
+        </div>
+        <button id="new-btn" class="btn btn-primary" type="button" data-action="new-ticket">New ticket</button>
+        <button id="add-staff-btn" class="btn btn-primary" type="button" data-action="add-staff" hidden>Add staff</button>
+        <button id="import-btn" class="btn" type="button" data-action="import-roster" hidden>Import CSV</button>
+        <button id="cmdi-btn" class="btn" type="button" data-action="load-cmdi" hidden>Load CMDI list</button>
+        <button id="add-faculty-btn" class="btn btn-primary" type="button" data-action="add-faculty" hidden>Add faculty</button>
+        <select id="audit-filter" class="select" aria-label="Filter the audit trail" hidden>
+          <option value="all">All events</option>
+          <option value="ticket">Ticket events</option>
+          <option value="account">Account events</option>
+        </select>
+        <button id="audit-csv-btn" class="btn" type="button" data-action="export-audit" data-format="csv" hidden>Export CSV</button>
+        <button id="audit-pdf-btn" class="btn btn-primary" type="button" data-action="export-audit" data-format="pdf" hidden>Export PDF</button>
+      </div>
+    </header>
+
+    <main class="page">
+
+      <!-- VIEW: DASHBOARD.  (CSS: dashboard.css, tickets.css | JS: app/render-dashboard.js, render-tickets.js, render-details.js) -->
+      <div id="view-dashboard">
+        <section id="kpis" class="kpis">
+          <div class="kpi skeleton"></div><div class="kpi skeleton"></div><div class="kpi skeleton"></div><div class="kpi skeleton"></div>
+        </section>
+
+        <section id="staff-top" class="panels">
+          <div id="next-up" class="banner" aria-live="polite"></div>
+          <div id="priority-card" class="card donut-card"></div>
+        </section>
+
+        <section id="staff-insights" class="panels">
+          <div id="hourly-card" class="card chart-card"></div>
+          <div id="longest-card" class="card longest-card"></div>
+        </section>
+
+        <section class="work">
+          <div class="list-panel">
+            <div class="list-top">
+              <div id="tabs" class="tabs" role="tablist" aria-label="Ticket lists"></div>
+              <div id="list-tools" class="list-tools" hidden>
+                <button class="btn btn-small" type="button" data-action="export-tickets" data-format="csv">Export CSV</button>
+                <button class="btn btn-small" type="button" data-action="export-tickets" data-format="pdf">Export PDF</button>
+              </div>
+            </div>
+            <div class="list-filters">
+              <div id="chips" class="chips" aria-label="Filter by priority"></div>
+              <select id="building-filter" class="select select-small" aria-label="Filter by building" hidden></select>
+            </div>
+            <div id="list-heading" class="list-heading" hidden></div>
+            <div class="table-wrap"><table id="ticket-table"></table></div>
+            <div id="pager" class="pager"></div>
+          </div>
+          <aside class="side">
+            <section id="detail" class="card" aria-live="polite"></section>
+            <section id="activity-card" class="card">
+              <div class="card-head">
+                <h2 class="card-title">Recent activity</h2>
+                <span class="muted small">From the start. Scroll for more.</span>
+              </div>
+              <div id="activity-scroll" class="activity-scroll" tabindex="0" aria-label="Recent activity">
+                <ol id="activity" class="activity"></ol>
+                <p id="activity-end" class="activity-end muted small"></p>
+              </div>
+            </section>
+          </aside>
+        </section>
+      </div>
+
+      <!-- VIEW: USERS (administrator): staff accounts and the faculty roster.  (CSS: admin.css | JS: app/render-people.js) -->
+      <div id="view-users" hidden>
+        <div class="segmented" role="tablist" aria-label="Users">
+          <button type="button" role="tab" data-action="users-tab" data-tab="accounts" aria-selected="true">Accounts</button>
+          <button type="button" role="tab" data-action="users-tab" data-tab="roster" aria-selected="false">Faculty roster</button>
+        </div>
+        <div id="roster-summary" class="roster-summary card" hidden></div>
+        <div class="card flush"><table id="users-table" class="data-table"></table></div>
+      </div>
+
+      <!-- VIEW: AUDIT TRAIL (administrator). -->
+      <div id="view-audit" hidden>
+        <div class="card flush">
+          <table id="audit-table" class="data-table"></table>
+          <div id="audit-pager" class="pager"></div>
+        </div>
+      </div>
+
+      <!-- VIEW: TOOLS (administrator). -->
+      <div id="view-tools" hidden>
+        <div class="card tools">
+          <p class="tools-intro">
+            Waiting tickets sit in a min-heap, so the most urgent one is always at position 0.
+            Tickets with the same priority are served in the order they arrived.
+            A hash table finds any ticket, account or roster entry by its ID without checking the others.
+            Undo uses a stack, the recent activity list is a doubly linked list, and the keyword search uses the KMP algorithm.
+          </p>
+          <div id="inside" class="inside"></div>
+          <div class="tool-groups">
+            <section class="tool-group">
+              <h3>Sample data</h3>
+              <p class="muted small">For testing only. The sample tickets are marked, so you can delete just them later and keep your real tickets.</p>
+              <div class="tool-buttons">
+                <button class="btn" type="button" data-action="seed">Load 1,000 sample tickets</button>
+                <button id="remove-samples-btn" class="btn btn-danger" type="button" data-action="remove-samples" disabled>Delete sample tickets</button>
+              </div>
+            </section>
+            <section class="tool-group">
+              <h3>Building list</h3>
+              <p class="muted small">People pick from these buildings. To change the list, edit the file <strong>buildings.txt</strong> (one building on each line), save it, and refresh this page.</p>
+              <div id="building-info"></div>
+            </section>
+            <section class="tool-group">
+              <h3>Email (Gmail)</h3>
+              <p class="muted small">Sends the codes for Create account and Forgot password. To set it up, fill in <strong>mail_settings.txt</strong> (see docs/guide-gmail.txt).</p>
+              <div id="mail-info"></div>
+              <div class="tool-buttons"><button class="btn" type="button" data-action="mail-test">Send a test email to me</button></div>
+            </section>
+            <section class="tool-group">
+              <h3>Maintenance</h3>
+              <p class="muted small">Check the speed, tidy the files, or start over with an empty system.</p>
+              <div class="tool-buttons">
+                <button class="btn" type="button" data-action="bench">Run performance test</button>
+                <button class="btn" type="button" data-action="cleanup">Clean up the database</button>
+                <button class="btn btn-danger" type="button" data-action="reset">Reset all tickets</button>
+              </div>
+            </section>
+          </div>
+          <div id="bench" class="bench"></div>
+        </div>
+        <div class="card shortcuts">
+          <h2 class="card-title">Keyboard shortcuts</h2>
+          <p class="muted"><kbd>/</kbd> jump to search &nbsp; <kbd>n</kbd> new ticket</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Hidden file choosers. The buttons in the page open them. -->
+<input id="picture-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<input id="csv-input" type="file" accept=".csv,text/csv" hidden>
+
+<!-- NEW TICKET (popup).  (CSS: dialogs.css | JS: app/forms.js) -->
+<dialog id="ticket-dialog" class="form-dialog ticket-dialog" aria-labelledby="ticket-dialog-title">
+  <form id="ticket-form" novalidate>
+    <header class="dialog-head">
+      <span class="dialog-badge" data-icon="plus" data-size="22"></span>
+      <div>
+        <h2 id="ticket-dialog-title">New ticket</h2>
+        <p class="muted small">Tell the IT staff what is wrong and where it is.</p>
+      </div>
+    </header>
+
+    <p id="reporter-chip" class="reporter-chip" hidden></p>
+
+    <div class="form-grid">
+      <div class="dialog-field">
+        <label for="f-building"><span>Building</span><span id="f-building-note" class="field-lock" hidden>From your account</span></label>
+        <select id="f-building" class="select"></select>
+      </div>
+      <div class="dialog-field">
+        <label for="f-room"><span>Room</span></label>
+        <input id="f-room" type="text" maxlength="20" autocomplete="off" placeholder="Example: Room 305">
+      </div>
+    </div>
+
+    <div class="dialog-field">
+      <label for="f-issue"><span>What is the problem?</span><span class="char-count"><span id="f-issue-count">0</span>/200</span></label>
+      <textarea id="f-issue" rows="3" maxlength="200" placeholder="Example: The projector shows no image"></textarea>
+    </div>
+
+    <div id="reporter-field" class="dialog-field">
+      <label for="f-reporter"><span>Reported by</span></label>
+      <input id="f-reporter" type="text" maxlength="60" placeholder="Example: Prof. Santos" autocomplete="off">
+    </div>
+
+    <fieldset class="priority-picker">
+      <legend>Priority</legend>
+      <label class="pp" data-p="1"><input type="radio" name="f-priority" value="1"><span class="pp-dot"></span><span class="pp-text"><strong>Urgent</strong><small>Work cannot continue</small></span></label>
+      <label class="pp" data-p="2"><input type="radio" name="f-priority" value="2"><span class="pp-dot"></span><span class="pp-text"><strong>High</strong><small>Affects many people</small></span></label>
+      <label class="pp" data-p="3"><input type="radio" name="f-priority" value="3" checked><span class="pp-dot"></span><span class="pp-text"><strong>Normal</strong><small>Regular problem</small></span></label>
+      <label class="pp" data-p="4"><input type="radio" name="f-priority" value="4"><span class="pp-dot"></span><span class="pp-text"><strong>Low</strong><small>Can wait</small></span></label>
+    </fieldset>
+
+    <div class="file-row">
+      <span id="f-picture-thumb" class="thumb" hidden></span>
+      <span id="f-picture-name" class="file-name muted">No picture chosen (optional)</span>
+      <button type="button" class="btn btn-small" data-action="choose-ticket-picture">Add picture</button>
+    </div>
+    <p id="ticket-error" class="form-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" data-action="close-dialog">Cancel</button>
+      <button type="submit" class="btn btn-primary">Add ticket</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ADD STAFF (popup, administrator). -->
+<dialog id="staff-dialog" aria-labelledby="staff-dialog-title">
+  <form id="staff-form" novalidate>
+    <h2 id="staff-dialog-title">Add IT staff</h2>
+    <label for="s-name">Full name</label>
+    <input id="s-name" type="text" maxlength="60" autocomplete="off">
+    <label for="s-username">Username</label>
+    <input id="s-username" type="text" maxlength="20" autocomplete="off" placeholder="Letters, numbers and underscores">
+    <label for="s-email">Email (for Forgot password)</label>
+    <input id="s-email" type="email" maxlength="120" autocomplete="off" placeholder="Example: name@gmail.com">
+    <label for="s-password">Password</label>
+    <input id="s-password" type="password" autocomplete="new-password" maxlength="128">
+    <ul id="s-hints" class="hints" aria-live="polite"></ul>
+    <label for="s-confirm">Confirm password</label>
+    <input id="s-confirm" type="password" autocomplete="new-password" maxlength="128">
+    <p id="s-match" class="match-hint" aria-live="polite"></p>
+    <p id="staff-error" class="form-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" data-action="close-dialog">Cancel</button>
+      <button type="submit" class="btn btn-primary">Add staff</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ADD FACULTY TO THE ROSTER (popup, administrator). -->
+<dialog id="faculty-dialog" class="form-dialog" aria-labelledby="faculty-dialog-title">
+  <form id="faculty-form" novalidate>
+    <header class="dialog-head">
+      <span class="dialog-badge" data-icon="users" data-size="22"></span>
+      <div><h2 id="faculty-dialog-title">Add faculty to the roster</h2>
+        <p class="muted small">Only people in the roster can create an account.</p></div>
+    </header>
+    <input id="fa-key" type="hidden">
+    <div class="dialog-field"><label for="fa-name"><span>Full name</span></label><input id="fa-name" type="text" maxlength="60" autocomplete="off"></div>
+    <div class="form-grid">
+      <div class="dialog-field"><label for="fa-building"><span>Office (building)</span></label><select id="fa-building" class="select"></select></div>
+      <div class="dialog-field"><label for="fa-position"><span>Position</span></label><input id="fa-position" type="text" maxlength="40" autocomplete="off" placeholder="Example: Librarian"></div>
+    </div>
+    <div class="dialog-field"><label for="fa-email"><span>Email</span><span class="char-count">for the sign up code</span></label>
+      <input id="fa-email" type="email" maxlength="120" autocomplete="off" placeholder="Example: name@gmail.com"></div>
+    <p id="faculty-error" class="form-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" data-action="close-dialog">Cancel</button>
+      <button id="fa-submit" type="submit" class="btn btn-primary">Add to roster</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- SET SOMEONE'S EMAIL (popup, administrator). The reset codes of Forgot password go to this email. -->
+<dialog id="email-dialog" class="form-dialog" aria-labelledby="email-dialog-title">
+  <form id="email-form" novalidate>
+    <header class="dialog-head">
+      <span class="dialog-badge" data-icon="key" data-size="22"></span>
+      <div><h2 id="email-dialog-title">Set email</h2><p id="email-who" class="muted small"></p></div>
+    </header>
+    <div class="dialog-field"><label for="em-email"><span>Email address</span></label>
+      <input id="em-email" type="email" maxlength="120" autocomplete="off" placeholder="Example: name@gmail.com"></div>
+    <p class="muted small">Leave it empty to remove the email. The person can then not use Forgot password.</p>
+    <p id="email-error" class="form-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" data-action="close-dialog">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save email</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- IMPORT THE ROSTER FROM A CSV FILE (popup, administrator). -->
+<dialog id="import-dialog" aria-labelledby="import-dialog-title">
+  <form id="import-form" novalidate>
+    <h2 id="import-dialog-title">Import the faculty roster</h2>
+    <p class="muted small">Choose a CSV file. It needs the column <code>full_name</code>. The columns <code>building</code>, <code>position</code> and <code>email</code> are optional. Good rows are added, and rows with a problem are listed so you can fix them.</p>
+    <div class="file-row">
+      <span id="import-name" class="file-name muted">No file chosen</span>
+      <button type="button" class="btn btn-small" data-action="choose-csv">Choose file</button>
+    </div>
+    <div id="import-result" class="import-result" hidden></div>
+    <p id="import-error" class="form-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" data-action="close-dialog">Close</button>
+      <button id="import-submit" type="submit" class="btn btn-primary" disabled>Import</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- RESET SOMEONE'S PASSWORD (popup, administrator). -->
+<dialog id="reset-dialog" aria-labelledby="reset-dialog-title">
+  <form id="reset-form" novalidate>
+    <h2 id="reset-dialog-title">Reset password</h2>
+    <p id="reset-who" class="muted small"></p>
+    <label for="r-password">New password</label>
+    <input id="r-password" type="password" autocomplete="new-password" maxlength="128">
+    <ul id="r-hints" class="hints" aria-live="polite"></ul>
+    <label for="r-confirm">Confirm new password</label>
+    <input id="r-confirm" type="password" autocomplete="new-password" maxlength="128">
+    <p id="r-match" class="match-hint" aria-live="polite"></p>
+    <p id="reset-error" class="form-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" data-action="close-dialog">Cancel</button>
+      <button type="submit" class="btn btn-primary">Reset password</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- EDIT MY NAME (popup). -->
+<dialog id="name-dialog" class="form-dialog" aria-labelledby="name-dialog-title">
+  <form id="name-form" novalidate>
+    <header class="dialog-head">
+      <span class="dialog-badge" data-icon="edit" data-size="22"></span>
+      <div>
+        <h2 id="name-dialog-title">Edit your name</h2>
+        <p class="muted small">This is the name other people see.</p>
+      </div>
+    </header>
+    <div class="dialog-field">
+      <label for="n-name"><span>Full name</span></label>
+      <input id="n-name" type="text" maxlength="60" autocomplete="name">
+    </div>
+    <p class="muted small">Tickets you already handled keep the name they were saved with.</p>
+    <p id="name-error" class="form-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" data-action="close-dialog">Cancel</button>
+      <button type="submit" class="btn btn-primary">Save name</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- CHANGE MY PASSWORD (popup). -->
+<dialog id="password-dialog" aria-labelledby="password-dialog-title">
+  <form id="password-form" novalidate>
+    <h2 id="password-dialog-title">Change password</h2>
+    <label for="p-current">Current password</label>
+    <input id="p-current" type="password" autocomplete="current-password" maxlength="128">
+    <label for="p-new">New password</label>
+    <input id="p-new" type="password" autocomplete="new-password" maxlength="128">
+    <ul id="p-hints" class="hints" aria-live="polite"></ul>
+    <label for="p-confirm">Confirm new password</label>
+    <input id="p-confirm" type="password" autocomplete="new-password" maxlength="128">
+    <p id="p-match" class="match-hint" aria-live="polite"></p>
+    <p id="password-error" class="form-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" data-action="close-dialog">Cancel</button>
+      <button type="submit" class="btn btn-primary">Change password</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- CHANGE MY PHOTO (popup). -->
+<dialog id="photo-dialog" aria-labelledby="photo-dialog-title">
+  <form id="photo-form" novalidate>
+    <h2 id="photo-dialog-title">Change your photo</h2>
+    <div id="photo-preview" class="photo-preview"></div>
+    <p class="muted small photo-note">Use a JPG, PNG or WebP picture. It is resized to fit.</p>
+    <div class="photo-buttons">
+      <button type="button" class="btn" data-action="choose-photo">Choose picture</button>
+      <button id="photo-remove" type="button" class="btn btn-danger" data-action="remove-photo">Remove</button>
+    </div>
+    <p id="photo-error" class="form-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" data-action="close-dialog">Cancel</button>
+      <button id="photo-save" type="submit" class="btn btn-primary" disabled>Save photo</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- JAVASCRIPT: shared files first, then the app files. The order matters. -->
+<script src="{{ url_for('static', filename='js/shared/icons.js') }}"></script>
+<script src="{{ url_for('static', filename='js/shared/helpers.js') }}"></script>
+<script src="{{ url_for('static', filename='js/shared/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/shared/dialogs.js') }}"></script>
+<script src="{{ url_for('static', filename='js/shared/pictures.js') }}"></script>
+<script src="{{ url_for('static', filename='js/auth/password-hints.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/core/state.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/core/nav.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/profile/notifications.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/dashboard/render-dashboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/tickets/render-tickets.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/tickets/render-details.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/people/render-people.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/tools/render-tools.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/audit/render-audit.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/core/render.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/core/actions.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/tickets/actions-tickets.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/people/actions-people.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/tools/actions-tools.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/audit/actions-audit.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/tickets/ticket-form.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/people/people-forms.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/profile/profile-forms.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/core/init-forms.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/core/tilt.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app/core/main.js') }}"></script>
+</body>
+</html>

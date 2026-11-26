@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Your data and your secrets. NEVER put these on GitHub.
+database/*.db
+database/uploads/
+database/buildings.txt
+database/mail_settings.txt
+
+# Editor and build files
+.vscode/
+.idea/
+dist/
+build/
+*.spec
+settings.json

@@ -1,0 +1,36 @@
+{% extends "auth-base.html" %}
+{% block title %}Create account{% endblock %}
+{% block card %}
+        <div class="auth-badge"><span data-icon="users" data-size="26"></span></div>
+        <h1>Create your account</h1>
+
+        <!-- Step 1: the email. A code is sent to it. -->
+        <section id="step-email">
+          <p class="muted">For faculty and staff of CMDI. We send a 6 digit code to your email to check that it is yours.</p>
+          <form id="email-form" novalidate>
+            <div class="field"><label for="email">Your email</label><input id="email" type="email" autocomplete="email" maxlength="120" placeholder="Example: name@gmail.com" autofocus></div>
+            <p id="email-error" class="form-error" role="alert"></p>
+            <button id="send-btn" class="btn btn-primary btn-block" type="submit">Send me a code</button>
+          </form>
+        </section>
+
+        <!-- Step 2: the name from the list, the code, and a password. -->
+        <section id="step-details" hidden>
+          <p class="muted">A code was sent to <strong id="sent-to"></strong>. <button type="button" class="link-btn" id="change-email">Use a different email</button></p>
+          <form id="details-form" novalidate>
+            <div class="field-row">
+              <div class="field"><label for="person">Your name</label><select id="person" class="select"></select></div>
+              <div class="field"><label for="code">6 digit code</label><input id="code" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></div>
+            </div>
+            {% include "partials/password-fields.html" %}
+            <p id="form-error" class="form-error" role="alert"></p>
+            <button id="submit-btn" class="btn btn-primary btn-block" type="submit">Create account</button>
+            <button type="button" class="link-btn center-link" id="resend-btn">Send the code again</button>
+          </form>
+        </section>
+        <p class="auth-switch">Already have an account? <a href="/login">Log in</a></p>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/auth/code-steps.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/auth/create-account-page.js') }}"></script>
+{% endblock %}

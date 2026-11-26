@@ -1,0 +1,250 @@
+/* AUTH: the login, create account and setup pages.
+   The left panel is a slow moving gradient with floating ticket cards. The right panel is a card that rises in.
+   The responsive rules for these pages are at the bottom of this file. */
+
+body.auth {
+  --net-rgb: 18, 38, 63;                         /* the color of the network lines (light mode) */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  height: 100vh; height: 100dvh; overflow: hidden;           /* the page never scrolls on a computer screen */
+  display: grid; grid-template-columns: minmax(320px, 5fr) 7fr;
+}
+
+[data-theme="dark"] body.auth { --net-rgb: 190, 220, 255; }
+#network-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.auth-aside, .auth-main { position: relative; z-index: 1; }
+
+@keyframes authGradient { 0%, 100% { background-position: 0% 30%; } 50% { background-position: 100% 70%; } }
+@keyframes authFloat { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-22px, 26px) scale(1.08); } }
+@keyframes authRise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes authCardIn { from { opacity: 0; transform: translateY(46px) rotateX(18deg) scale(0.95); } to { opacity: 1; transform: none; } }
+@keyframes authSlide { from { opacity: 0; transform: translateX(-34px); } to { opacity: 1; transform: none; } }
+@keyframes authBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes authShake { 0%, 100% { transform: none; } 18% { transform: translateX(-9px); } 36% { transform: translateX(8px); } 54% { transform: translateX(-6px); } 72% { transform: translateX(4px); } }
+@keyframes authSpin { to { transform: rotate(360deg); } }
+@keyframes authPop { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
+
+/* ---------------------------------------------------------------- left panel */
+.auth-aside {
+  overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+  padding: clamp(20px, 5vh, 48px) clamp(24px, 3.4vw, 48px); color: var(--on-navy);
+  background: linear-gradient(155deg, rgba(8, 30, 84, 0.93) 0%, rgba(22, 64, 160, 0.84) 52%, rgba(10, 128, 138, 0.78) 100%);
+  background-size: 190% 190%; animation: authGradient 18s ease-in-out infinite;
+}
+.auth-aside > * { position: relative; z-index: 1; }
+.auth-aside::after {
+  content: ""; position: absolute; right: -140px; bottom: -140px; width: 380px; height: 380px;
+  border-radius: 50%; border: 56px solid rgba(122, 226, 192, 0.07); pointer-events: none;
+}
+
+.auth-aside .brand { animation: authSlide 0.8s var(--ease) both; }
+.auth-headline { font-size: clamp(24px, 5vh, 38px); line-height: 1.12; font-weight: 600; max-width: 14ch; animation: authRise 0.9s var(--ease) 0.15s both; }
+.auth-points { list-style: none; padding: 0; margin: clamp(12px, 3vh, 26px) 0 0; display: grid; gap: clamp(8px, 2vh, 16px); color: #cbd8e5; }
+.auth-points li { display: flex; align-items: center; gap: 14px; animation: authSlide 0.8s var(--ease) both; }
+.auth-points li:nth-child(1) { animation-delay: 0.35s; }
+.auth-points li:nth-child(2) { animation-delay: 0.5s; }
+.auth-points li:nth-child(3) { animation-delay: 0.65s; }
+.icon-chip {
+  display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 10px;
+  background: rgba(122, 226, 192, 0.14); color: var(--mint); transition: transform 0.4s var(--ease-spring), background-color 0.3s;
+}
+.auth-points li:hover .icon-chip { transform: rotate(-8deg) scale(1.12); background: rgba(122, 226, 192, 0.24); }
+.auth-footnote { font-size: 13px; color: var(--on-navy-muted); animation: authRise 0.9s var(--ease) 0.9s both; }
+
+/* ---- the 3D scene: tickets floating at different depths, and a spinning logo ----
+   --mx and --my (-1 to 1) come from js/auth/auth-3d.js and follow the mouse. */
+.auth-scene { perspective: 900px; margin-top: clamp(64px, 9vh, 88px); padding: 8px 0 14px; }
+.scene-stack {
+  position: relative; display: grid; gap: 14px; max-width: 330px; transform-style: preserve-3d;
+  transform: rotateX(calc(var(--my, 0) * -9deg + 6deg)) rotateY(calc(var(--mx, 0) * 13deg - 12deg));
+  transition: transform 0.25s ease-out;
+}
+.scene-ticket {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  animation: authSlide 0.9s var(--ease) both, sceneFloat 6s ease-in-out infinite;
+}
+.scene-ticket:nth-child(1) { --z: 70px; margin-right: 30px; animation-delay: 0.7s, 1.6s; }
+.scene-ticket:nth-child(2) { --z: 35px; margin-left: 26px; animation-delay: 0.85s, 2.6s; }
+.scene-ticket:nth-child(3) { --z: 0px; margin-right: 12px; animation-delay: 1s, 3.6s; }
+@keyframes sceneFloat {
+  0%, 100% { transform: translateZ(var(--z)) translateY(0); }
+  50% { transform: translateZ(calc(var(--z) + 18px)) translateY(-8px); }
+}
+.scene-coin {
+  position: absolute; right: 8px; top: -50px; width: 72px; height: 72px; border-radius: 20px;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.45));
+  animation: authPop 1s var(--ease-spring) 1.1s both, coinSpin 12s linear 2s infinite;
+}
+@keyframes coinSpin {
+  from { transform: translateZ(120px) rotateY(0deg); }
+  to { transform: translateZ(120px) rotateY(360deg); }
+}
+.mini-dot { width: 11px; height: 11px; flex: none; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 28%, transparent); }
+.mini-lines { display: grid; gap: 6px; flex: 1; }
+.mini-lines i { display: block; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.24); }
+.mini-lines i:last-child { width: 55%; background: rgba(255, 255, 255, 0.12); }
+.mini-tag { font-size: 12px; font-weight: 600; color: var(--c); }
+.scene-ticket[data-p="1"] { --c: #ff7b72; }
+.scene-ticket[data-p="2"] { --c: #ffb454; }
+.scene-ticket[data-p="3"] { --c: #6db3ff; }
+
+/* ---------------------------------------------------------------- right panel */
+.auth-main {
+  min-height: 0; overflow-x: hidden; overflow-y: auto;       /* the rings below are cut at the edge, so there is no sideways scrollbar */
+  display: flex; align-items: center; justify-content: center; padding: 12px 24px;
+  background:                                                  /* no solid color here: the moving network is drawn behind this panel */
+    radial-gradient(620px 420px at 100% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+    radial-gradient(540px 440px at 0% 100%, color-mix(in srgb, var(--focus) 13%, transparent), transparent 70%);
+}
+.auth-main::before, .auth-main::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; animation: authFloat 15s ease-in-out infinite; }
+.auth-main::before { width: 340px; height: 340px; right: -130px; top: 10%; border: 46px solid color-mix(in srgb, var(--accent) 10%, transparent); }
+.auth-main::after { width: 240px; height: 240px; left: -90px; bottom: 6%; border: 34px solid color-mix(in srgb, var(--focus) 10%, transparent); animation-delay: -6s; }
+.auth-theme { position: absolute; top: 20px; right: 20px; z-index: 2; }
+
+/* The card tilts toward the mouse. The tilt is on this wrapper, because the card itself already has the entrance animation. */
+.auth-tilt {
+  position: relative; z-index: 1; width: min(470px, 100%); transform-style: preserve-3d;
+  transform: perspective(1200px) rotateX(calc(var(--my, 0) * -5deg)) rotateY(calc(var(--mx, 0) * 6deg));
+  transition: transform 0.2s ease-out;
+}
+.auth-tilt::after {            /* a soft shine that follows the mouse */
+  content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 24px; pointer-events: none;
+  background: radial-gradient(280px circle at var(--shine-x, 50%) var(--shine-y, 0%), rgba(255, 255, 255, 0.16), transparent 62%);
+  mix-blend-mode: soft-light;
+}
+.auth-card {
+  position: relative; z-index: 1; width: 100%; padding: clamp(18px, 3.6vh, 34px) 34px clamp(16px, 3vh, 26px);
+  background: var(--surface);
+  border: 1px solid var(--line); border-radius: 24px;
+  box-shadow: 0 34px 80px rgba(18, 38, 63, 0.16), 0 2px 6px rgba(18, 38, 63, 0.06);
+  animation: authCardIn 0.9s var(--ease) both;
+}
+.auth-card.shake { animation: authShake 0.5s ease; }
+.auth-card > *, .auth-card form > * { animation: authRise 0.8s var(--ease) both; }
+.auth-card > :nth-child(1) { animation-delay: 0.20s; }
+.auth-card > :nth-child(2) { animation-delay: 0.28s; }
+.auth-card > :nth-child(3) { animation-delay: 0.36s; }
+.auth-card > :nth-child(4) { animation-delay: 0.44s; }
+.auth-card > :nth-child(5) { animation-delay: 0.52s; }
+.auth-card form > :nth-child(1) { animation-delay: 0.40s; }
+.auth-card form > :nth-child(2) { animation-delay: 0.50s; }
+.auth-card form > :nth-child(3) { animation-delay: 0.60s; }
+.auth-card form > :nth-child(4) { animation-delay: 0.70s; }
+.auth-card form > :nth-child(5) { animation-delay: 0.78s; }
+
+.auth-badge {
+  display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: clamp(8px, 1.6vh, 14px); border-radius: 16px; color: #12263f;
+  background: linear-gradient(135deg, #9aeed2, #3dd1bc); box-shadow: 0 12px 26px rgba(61, 209, 188, 0.38);
+  animation: authPop 0.8s var(--ease-spring) 0.1s both !important;
+}
+.auth-card h1 { font-size: 26px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.01em; }
+.auth-note {
+  margin: 14px 0 16px; padding: 10px 14px; border-radius: 12px; font-size: 14px;
+  background: var(--pill-green-bg); color: var(--pill-green-fg);
+}
+.auth-card input, .auth-card .select {
+  height: 44px; padding: 0 14px; border-radius: 12px;
+  transition: border-color 0.3s var(--ease), box-shadow 0.3s var(--ease), background-color 0.3s;
+}
+.auth-card input:hover { border-color: color-mix(in srgb, var(--focus) 45%, var(--line)); }
+.auth-card input:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 4px color-mix(in srgb, var(--focus) 20%, transparent); }
+.auth-card .field label { transition: color 0.3s; }
+.auth-card .field:focus-within label { color: var(--focus); }
+.auth-card .field-password input { padding-right: 70px; }
+
+.auth-card .btn-block {
+  position: relative; overflow: hidden; width: 100%; height: 46px; margin-top: 8px; font-size: 15px; font-weight: 600;
+  border: 0; border-radius: 12px; color: #fff; cursor: pointer;
+  background: linear-gradient(135deg, #17375f, #0f6f78);
+  box-shadow: 0 12px 26px rgba(15, 111, 120, 0.34);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), filter 0.3s;
+}
+.auth-card .btn-block::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent); transform: skewX(-20deg);
+  transition: left 0.9s var(--ease);
+}
+.auth-card .btn-block:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 18px 34px rgba(15, 111, 120, 0.45); }
+.auth-card .btn-block:hover:not(:disabled)::after { left: 130%; }
+.auth-card .btn-block:active:not(:disabled) { transform: translateY(0); }
+.auth-card .btn-block:disabled { cursor: not-allowed; filter: saturate(0.6) brightness(0.95); }
+.auth-card .btn-block.is-loading { color: transparent; pointer-events: none; }
+.auth-card .btn-block.is-loading::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  border: 3px solid rgba(255, 255, 255, 0.35); border-top-color: #fff; border-radius: 50%; animation: authSpin 0.8s linear infinite;
+}
+
+.auth-switch { margin-top: clamp(10px, 2vh, 18px); text-align: center; color: var(--muted); font-size: 14px; }
+.auth-switch a { color: var(--text); font-weight: 600; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 0.35s var(--ease); }
+.auth-switch a:hover { background-size: 100% 2px; }
+
+/* The employee ID check on the Create account page */
+.lookup-result { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; font-size: 14px; animation: authPop 0.45s var(--ease-spring) both; }
+.lookup-result.ok { background: var(--pill-green-bg); color: var(--pill-green-fg); }
+.lookup-result.bad { background: var(--pill-red-bg); color: var(--pill-red-fg); }
+.lookup-text { display: grid; gap: 1px; }
+.lookup-text strong { color: var(--text); }
+
+/* ---------------------------------------------------------------- phone and tablet */
+@media (max-width: 960px) {
+  body.auth { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .auth-aside { padding: 22px 22px 26px; gap: 12px; animation-duration: 18s; }
+  .auth-scene, .auth-points, .auth-footnote { display: none; }
+  .auth-headline { font-size: 22px; max-width: none; }
+  .auth-main { align-items: flex-start; padding: 26px 16px 44px; }
+  .auth-theme { top: 12px; right: 12px; }
+  .auth-main::before { width: 240px; height: 240px; }
+}
+@media (max-width: 480px) {
+  .auth-card { padding: 28px 20px 22px; border-radius: 20px; }
+  .auth-card h1 { font-size: 25px; }
+  .auth-badge { width: 48px; height: 48px; margin-bottom: 14px; }
+  .auth-aside { padding: 18px 18px 20px; }
+  .auth-headline { font-size: 20px; }
+}
+/* a short laptop screen (or a phone turned sideways): tighter spacing so nothing is cut off */
+@media (max-height: 760px) and (min-width: 961px) {
+  .auth-aside { padding: 34px 40px; gap: 18px; }
+  .auth-scene { display: none; }
+  .auth-card { padding: 30px 32px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-aside, .auth-main::before, .auth-main::after, .scene-ticket, .scene-coin { animation: none; }
+  .auth-tilt, .scene-stack { transform: none; }
+}
+
+/* ---------------------------------------------------------------- fields of the account pages */
+.auth-card p.muted { margin: 0 0 clamp(8px, 1.6vh, 14px); font-size: 14px; }
+.auth-card .field { margin: 0 0 clamp(6px, 1.3vh, 10px); }
+.auth-card .field label, .auth-card .label-row label { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 600; }
+.field-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; }
+.field-row:has(.code-input) { grid-template-columns: minmax(0, 1fr) 150px; }   /* name + 6 digit code row */
+.auth-card .field-row .select { width: 100%; min-width: 0; }                   /* a long name no longer pushes over the code box */
+.label-row { display: flex; align-items: baseline; justify-content: space-between; }
+.forgot-link { font-size: 12.5px; font-weight: 600; color: var(--focus); text-decoration: none; }
+.forgot-link:hover { text-decoration: underline; }
+.code-input { font-size: 18px; font-weight: 600; letter-spacing: 0.35em; text-align: center; font-family: var(--mono); }
+.center-link { display: block; margin: 8px auto 0; font-size: 13px; }
+.center-link:disabled { opacity: 0.55; cursor: default; }
+.auth-card .hints { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; margin: 0 0 4px; padding: 0; font-size: 12px; list-style: none; }
+.auth-card .match-hint { min-height: 16px; margin: 0 0 2px; font-size: 12px; }
+.auth-card .form-error { min-height: 18px; margin: 4px 0 0; font-size: 13px; }
+.auth-card #step-details[hidden], .auth-card #step-email[hidden] { display: none; }
+@media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+
+/* ---------------------------------------------------------------- the setup page: a wider card, bigger boxes and text */
+.auth-wide { width: min(640px, 100%); }
+.auth-wide .auth-card { padding: clamp(22px, 4.4vh, 42px) clamp(26px, 3.2vw, 48px) clamp(20px, 3.4vh, 34px); border-radius: 26px; }
+.auth-wide .auth-badge { width: 52px; height: 52px; }
+.auth-wide h1 { font-size: 32px; }
+.auth-wide .auth-card p.muted { font-size: 15px; }
+.auth-wide .field-row { gap: 0 16px; }
+.auth-wide .field { margin-bottom: clamp(8px, 1.6vh, 14px); }
+.auth-wide .field label { font-size: 14px; }
+.auth-wide input { height: 50px; font-size: 15.5px; }
+.auth-wide .auth-card .btn-block { height: 52px; margin-top: 12px; font-size: 16px; }
+.auth-wide .hints, .auth-wide .match-hint { font-size: 13px; }
+@media (max-height: 700px) { .auth-wide input { height: 46px; } .auth-wide h1 { font-size: 28px; } }

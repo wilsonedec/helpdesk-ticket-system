@@ -1,0 +1,72 @@
+PAANO MAG-UPLOAD NG PROJECT SA GITHUB
+(Kailangan ito ng "Recommended Technology Stack": Git at GitHub)
+
+
+====================================================
+A. ISANG BESES LANG (isa sa grupo ang gumagawa nito)
+====================================================
+1. Mag-install ng Git:  git-scm.com/downloads  (i-next lang ang lahat).
+2. Gumawa ng account sa github.com (kung wala pa).
+3. Pindutin ang "+" sa taas > "New repository".
+   - Repository name:  helpdesk-ticket-system
+   - Piliin ang Private kung gusto ninyong hindi makita ng iba (idagdag ang instructor bilang collaborator).
+   - HUWAG lagyan ng check ang "Add a README" at ".gitignore" (meron na sa project).
+   - Pindutin ang "Create repository".
+4. Kopyahin ang link na lalabas, halimbawa  https://github.com/pangalan-mo/helpdesk-ticket-system.git
+
+
+====================================================
+B. I-UPLOAD ANG PROJECT
+====================================================
+5. Buksan ang folder ng project (kung saan nandoon ang run.bat), i-click ang address bar, i-type ang  cmd  at Enter.
+6. I-type ang mga ito, isa-isa:
+
+   git init
+   git add .
+   git commit -m "First version of the Helpdesk Ticket System"
+   git branch -M main
+   git remote add origin PASTE-ANG-LINK-DITO
+   git push -u origin main
+
+   (Sa unang push, hihingi ng login sa GitHub. Sundin ang lalabas na window.)
+7. I-refresh ang page ng repository sa GitHub. Dapat nandoon na ang mga file.
+   Wala dapat dito ang  helpdesk.db,  buildings.txt  at  mail_settings.txt  (nasa .gitignore ang mga iyon).
+   Kung may nakita kang mail_settings.txt sa GitHub, burahin agad at palitan ang App password.
+
+
+====================================================
+C. ARAW-ARAW NA GAMIT
+====================================================
+Pagkatapos mag-edit ng code:
+
+   git add .
+   git commit -m "Maikling sabi kung ano ang binago"
+   git push
+
+Para makuha ang ginawa ng kasama mo:
+
+   git pull
+
+
+====================================================
+D. PARA SA 3 NA MAGKAKASAMA (Edec, Tizon, Recio)
+====================================================
+- Idagdag ang dalawa bilang collaborators: Settings > Collaborators > Add people.
+- Bawat isa ay gumawa ng sariling branch para sa ginagawa niya:
+
+   git checkout -b pangalan-ng-feature
+   (mag-edit, tapos)
+   git add .
+   git commit -m "Ano ang binago"
+   git push -u origin pangalan-ng-feature
+
+  Sa GitHub, pindutin ang "Compare & pull request", at ang isa sa inyo ang mag-a-approve at "Merge".
+- Mag-commit nang madalas, na may malinaw na mensahe (hindi "update" o "asdf").
+  Makikita ng instructor sa history kung sino ang gumawa ng ano.
+- Huwag mag-commit ng database o password.
+
+
+====================================================
+E. LINK PARA SA INSTRUCTOR
+====================================================
+Ilagay ang link ng repository sa README sa itaas, at ibigay ito sa instructor.

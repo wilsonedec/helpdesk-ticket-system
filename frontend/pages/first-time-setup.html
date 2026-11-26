@@ -1,0 +1,21 @@
+{% extends "auth-base.html" %}
+{% block title %}Set up{% endblock %}
+{% block tilt_class %}auth-wide{% endblock %}
+{% block card %}
+        <div class="auth-badge"><span data-icon="key" data-size="26"></span></div>
+        <h1>Set up your helpdesk</h1>
+        <p class="muted">Create the administrator account. You only do this once.</p>
+        <form id="account-form" novalidate>
+          <div class="field-row">
+            <div class="field"><label for="full-name">Full name</label><input id="full-name" type="text" autocomplete="name" maxlength="60" placeholder="Example: Maria Santos"></div>
+            <div class="field"><label for="username">Username</label><input id="username" type="text" autocomplete="username" maxlength="20" placeholder="Letters, numbers, _"></div>
+          </div>
+          <div class="field"><label for="email">Email (for Forgot password)</label><input id="email" type="email" autocomplete="email" maxlength="120" placeholder="Example: name@gmail.com"></div>
+          {% include "partials/password-fields.html" %}
+          <p id="form-error" class="form-error" role="alert"></p>
+          <button id="submit-btn" class="btn btn-primary btn-block" type="submit">Create administrator account</button>
+        </form>
+{% endblock %}
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/auth/setup-page.js') }}"></script>
+{% endblock %}

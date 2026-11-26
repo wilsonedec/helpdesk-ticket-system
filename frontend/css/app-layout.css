@@ -1,0 +1,92 @@
+/* APP SHELL: the sidebar on the left, and the page header on top of every view. */
+
+.app { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+
+/* ---- sidebar: always as tall as the screen, so there is never an empty gap ---- */
+.sidebar {
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 24px;
+  padding: 24px 16px; background: var(--sidebar-bg); color: var(--on-navy);
+}
+.sidebar .brand { padding: 0 8px; }
+
+.nav { display: flex; flex-direction: column; gap: 4px; }
+.nav-link {
+  display: flex; align-items: center; gap: 12px; padding: 11px 12px;
+  border-radius: 10px; text-decoration: none; font-size: 15px; color: #c5d1df;
+  transition: background 0.15s;
+}
+.nav-link:hover { background: rgba(255, 255, 255, 0.07); }
+.nav-link.active { background: var(--navy-2); color: #fff; }
+.nav-link svg { flex: none; }
+
+.queue-card { border-radius: 12px; background: rgba(255, 255, 255, 0.06); padding: 14px; }
+.queue-head { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: var(--on-navy-muted); margin-bottom: 10px; }
+.queue-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; text-align: center; }
+.queue-stats strong { display: block; font-size: 22px; line-height: 1.1; }
+.queue-stats span { display: block; font-size: 11px; color: var(--on-navy-muted); white-space: nowrap; }
+
+.live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--mint); }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(122, 226, 192, 0.6); } 70% { box-shadow: 0 0 0 7px rgba(122, 226, 192, 0); } 100% { box-shadow: 0 0 0 0 rgba(122, 226, 192, 0); } }
+
+.sidebar-user { margin-top: auto; border-radius: 12px; background: var(--navy-2); padding: 14px; display: grid; gap: 12px; }
+.user-card { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.user-meta { min-width: 0; }
+.user-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-role { font-size: 13px; color: var(--on-navy-muted); }
+.user-actions { display: flex; gap: 8px; }
+.logout-btn {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 10px; background: transparent;
+  color: var(--on-navy); font: inherit; font-size: 14px; cursor: pointer;
+}
+.logout-btn:hover { background: rgba(255, 255, 255, 0.08); }
+
+/* ---- main column ---- */
+.main { min-width: 0; }
+.page-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1240px; margin: 0 auto; padding: 28px 32px 8px;
+}
+.page-title h1 { font-size: 28px; font-weight: 600; line-height: 1.2; }
+.page-title p { margin-top: 4px; }
+.page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.search { display: flex; gap: 8px; }
+.search input { width: 270px; }
+.page { max-width: 1240px; margin: 0 auto; padding: 18px 32px 56px; }
+
+/* The round photo in the sidebar opens the Change photo pop-up */
+.avatar-btn { position: relative; flex: none; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.avatar-btn .avatar { width: 48px; height: 48px; }
+.avatar-badge {
+  position: absolute; right: -3px; bottom: -3px; width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center; background: #fff; color: #12263f; border: 2px solid var(--navy-2);
+}
+
+/* The bell */
+.bell-wrap { position: relative; }
+.bell-btn { position: relative; width: 44px; height: 44px; }
+.bell-count {
+  position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+  background: var(--p1); color: #fff; font-size: 11px; font-weight: 600; display: grid; place-items: center;
+}
+.bell-panel {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: 340px; max-height: 420px; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 8px;
+  box-shadow: 0 18px 40px rgba(10, 17, 29, 0.25);
+}
+.bell-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; }
+.bell-item {
+  display: grid; gap: 2px; width: 100%; padding: 10px; border: 0; border-radius: 10px; background: none;
+  color: inherit; font: inherit; font-size: 14px; text-align: left; cursor: pointer;
+}
+.bell-item:hover { background: var(--hover); }
+.bell-item time { font-size: 12px; color: var(--muted); }
+.bell-empty, .bell-more { padding: 14px 10px; text-align: center; }
+
+/* The name in the sidebar is a button: click it to edit your name */
+.user-name { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.user-name-edit { display: grid; place-items: center; opacity: 0; transition: opacity 0.3s; }
+.user-name:hover .user-name-edit, .user-name:focus-visible .user-name-edit { opacity: 0.8; }
+.user-name { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.25; text-align: left; }

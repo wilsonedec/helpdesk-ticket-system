@@ -1,0 +1,68 @@
+HELPDESK TICKET SYSTEM - PAANO MAG-UPDATE SA PYTHONANYWHERE
+
+Site: https://markedec.pythonanywhere.com        Username: markedec
+
+
+====================================================
+A. I-UPLOAD ANG BAGONG ZIP
+====================================================
+1. I-download ang bagong HelpdeskTicketSystem.zip sa PC.
+2. Mag-login sa pythonanywhere.com > "Files" > siguraduhing nasa /home/markedec/
+3. (Optional pero ligtas) Backup ng database: Consoles > Bash, i-type:
+
+   cp /home/markedec/helpdesk_data/helpdesk.db /home/markedec/helpdesk_backup.db
+
+4. Pindutin ang "Upload a file" at piliin ang zip.
+
+
+====================================================
+B. I-UNZIP
+====================================================
+5. IMPORTANTE SA UPDATE NA ITO: may nagbago sa pangalan at lugar ng mga file (backend/services/tickets,
+   accounts, frontend/pages, atbp.). Kaya burahin muna ang mga lumang folder bago mag-unzip, para walang
+   natirang lumang file. Consoles > Bash, i-type ang mga ito, isa-isa:
+
+   cd /home/markedec
+   rm -rf HelpdeskTicketSystem/backend HelpdeskTicketSystem/frontend
+   unzip -o HelpdeskTicketSystem.zip
+
+   (Ang helpdesk_data ay hindi nasa loob ng HelpdeskTicketSystem, kaya ligtas. Hindi nito ginagalaw
+   ang database, pictures, buildings.txt at mail_settings.txt.)
+
+
+====================================================
+C. I-RELOAD
+====================================================
+6. "Web" tab > pindutin ang berdeng "Reload markedec.pythonanywhere.com".
+
+
+====================================================
+D. I-CHECK
+====================================================
+7. Buksan ang https://markedec.pythonanywhere.com at pindutin ang Ctrl + F5.
+8. Kung may error: Web tab > "Log files" > "Error log", at ipakita ang huling mga linya.
+
+
+====================================================
+E. PARA SA EMAIL (isang beses lang)
+====================================================
+9. Sundin ang  docs/guide-gmail.txt  para sa mail_settings.txt.
+10. Mag-login bilang admin, pumunta sa Users > roster > "Load CMDI list" para ilagay ang mga pangalan,
+    tapos "Edit" sa bawat isa para ilagay ang email nila.
+
+
+====================================================
+HUWAG BURAHIN
+====================================================
+- HelpdeskTicketSystem/   (ang code)
+- helpdesk_data/          (database, pictures, buildings.txt, mail_settings.txt. Hindi na ito maibabalik kapag nabura)
+- Mga file na may tuldok sa unahan (.bashrc, .profile, atbp.)
+
+
+====================================================
+MGA DAPAT TANDAAN
+====================================================
+1. KADA BUWAN: Web tab > pindutin ang dilaw na "Run until 1 month from today" button, kung hindi ay mamamatay ang site.
+2. BACKUP: i-download paminsan-minsan ang helpdesk_data/helpdesk.db.
+3. Huwag mag-upload ng database file kapag mag-uupdate.
+4. Ang oras ng system ay naka-set sa Asia/Manila.

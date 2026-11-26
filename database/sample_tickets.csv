@@ -1,0 +1,1001 @@
+id,issue,building,room,reporter,priority,priority_label,status,created_at
+T-1001,Fire alarm panel shows a fault,Clinic,Clinic Office,Allan Garcia,1,Urgent,Waiting,2026-10-01T08:03:00
+T-1002,Keyboard keys not working,Library,Reading Area,Prof. Pascual,4,Low,Waiting,2026-10-01T08:06:00
+T-1003,Fire alarm panel shows a fault,IT Building,Server Room,Prof. Pascual,1,Urgent,Waiting,2026-10-01T08:09:00
+T-1004,Extension cord needed,Library,Front Desk,Ramon Dela Cruz,4,Low,Waiting,2026-10-01T08:12:00
+T-1005,Smart TV will not connect,Science Building,Room 310,Mark Cruz,3,Normal,Waiting,2026-10-01T08:15:00
+T-1006,Speakers have no sound,IT Building,Lab 1,Carlo Villanueva,4,Low,Waiting,2026-10-01T08:18:00
+T-1007,Monitor keeps flickering,Clinic,Clinic Office,Carlo Lopez,3,Normal,Waiting,2026-10-01T08:21:00
+T-1008,Monitor keeps flickering,Science Building,Faculty Room,Joel Navarro,3,Normal,Waiting,2026-10-01T08:24:00
+T-1009,Smart TV will not connect,Clinic,Clinic Office,Jose Ramos,3,Normal,Waiting,2026-10-01T08:27:00
+T-1010,Mouse is not responding,Main Building,Admissions,Juan Lopez,4,Low,Waiting,2026-10-01T08:30:00
+T-1011,Speakers have no sound,Clinic,Clinic Office,Mark Dela Cruz,3,Normal,Waiting,2026-10-01T08:33:00
+T-1012,Monitor keeps flickering,Science Building,Room 305,Prof. Dela Cruz,3,Normal,Waiting,2026-10-01T08:36:00
+T-1013,Request to install new software,Library,Reading Area,Ramon Rivera,4,Low,Waiting,2026-10-01T08:39:00
+T-1014,CCTV camera is offline,Library,Front Desk,Joel Rivera,2,High,Waiting,2026-10-01T08:42:00
+T-1015,Printer paper jam,IT Building,Server Room,Juan Bautista,4,Low,Waiting,2026-10-01T08:45:00
+T-1016,Smart TV will not connect,Main Building,Room 101,Joel Navarro,3,Normal,Waiting,2026-10-01T08:48:00
+T-1017,Request to install new software,Library,Front Desk,Prof. Villanueva,4,Low,Waiting,2026-10-01T08:51:00
+T-1018,Projector shows no image,IT Building,Lab 1,Prof. Cruz,2,High,Waiting,2026-10-01T08:54:00
+T-1019,Mouse is not responding,Main Building,Registrar,Dennis Garcia,4,Low,Waiting,2026-10-01T08:57:00
+T-1020,Extension cord needed,Science Building,Faculty Room,Prof. Mendoza,4,Low,Waiting,2026-10-01T09:00:00
+T-1021,Keyboard keys not working,Library,Reading Area,Joel Mendoza,4,Low,Waiting,2026-10-01T09:03:00
+T-1022,Mouse is not responding,Clinic,Clinic Office,Prof. Bautista,4,Low,Waiting,2026-10-01T09:06:00
+T-1023,Projector shows no image,Clinic,Clinic Office,Bea Bautista,2,High,Waiting,2026-10-01T09:09:00
+T-1024,Smart TV will not connect,Library,Reading Area,Bea Santos,3,Normal,Waiting,2026-10-01T09:12:00
+T-1025,Server is down,Science Building,Room 310,Prof. Santos,1,Urgent,Waiting,2026-10-01T09:15:00
+T-1026,Wi-Fi is very slow,Library,Front Desk,Joel Aquino,3,Normal,Waiting,2026-10-01T09:18:00
+T-1027,Keyboard keys not working,Main Building,Accounting Office,Liza Mendoza,4,Low,Waiting,2026-10-01T09:21:00
+T-1028,Mouse is not responding,Clinic,Clinic Office,Ana Ramos,4,Low,Waiting,2026-10-01T09:24:00
+T-1029,Server is down,Main Building,Accounting Office,Jose Reyes,1,Urgent,Waiting,2026-10-01T09:27:00
+T-1030,Request to install new software,IT Building,Lab 2,Liza Mendoza,4,Low,Waiting,2026-10-01T09:30:00
+T-1031,Computer will not turn on,Main Building,Accounting Office,Dennis Castillo,2,High,Waiting,2026-10-01T09:33:00
+T-1032,Student records system is not loading,Main Building,Accounting Office,Prof. Villanueva,1,Urgent,Waiting,2026-10-01T09:36:00
+T-1033,Biometric attendance is not scanning,Library,Front Desk,Jenny Bautista,3,Normal,Waiting,2026-10-01T09:39:00
+T-1034,Speakers have no sound,IT Building,Lab 1,Prof. Flores,4,Low,Waiting,2026-10-01T09:42:00
+T-1035,Speakers have no sound,Library,Reading Area,Ramon Torres,3,Normal,Waiting,2026-10-01T09:45:00
+T-1036,Printer is out of toner,Clinic,Clinic Office,Prof. Flores,3,Normal,Waiting,2026-10-01T09:48:00
+T-1037,Printer paper jam,Main Building,Room 204,Dennis Bautista,4,Low,Waiting,2026-10-01T09:51:00
+T-1038,Fire alarm panel shows a fault,IT Building,Lab 1,Prof. Navarro,1,Urgent,Waiting,2026-10-01T09:54:00
+T-1039,Printer is out of toner,Main Building,Guidance Office,Grace Garcia,3,Normal,Waiting,2026-10-01T09:57:00
+T-1040,Student records system is not loading,Science Building,Room 305,Ana Torres,1,Urgent,Waiting,2026-10-01T10:00:00
+T-1041,Password reset needed,Science Building,Room 305,Jose Navarro,3,Normal,Waiting,2026-10-01T10:03:00
+T-1042,Door access card reader not working,IT Building,Lab 1,Nina Villanueva,1,Urgent,Waiting,2026-10-01T10:06:00
+T-1043,Monitor keeps flickering,Main Building,Admissions,Juan Pascual,3,Normal,Waiting,2026-10-01T10:09:00
+T-1044,Printer is out of toner,Science Building,Room 305,Ramon Castillo,3,Normal,Waiting,2026-10-01T10:12:00
+T-1045,Password reset needed,Science Building,Room 310,Juan Aquino,3,Normal,Waiting,2026-10-01T10:15:00
+T-1046,Password reset needed,IT Building,Lab 1,Prof. Aquino,3,Normal,Waiting,2026-10-01T10:18:00
+T-1047,Fire alarm panel shows a fault,IT Building,Lab 3,Prof. Garcia,1,Urgent,Waiting,2026-10-01T10:21:00
+T-1048,Mouse is not responding,Science Building,Room 310,Carla Santos,4,Low,Waiting,2026-10-01T10:24:00
+T-1049,Password reset needed,Main Building,Room 204,Carla Navarro,3,Normal,Waiting,2026-10-01T10:27:00
+T-1050,Printer paper jam,Science Building,Room 305,Prof. Mendoza,4,Low,Waiting,2026-10-01T10:30:00
+T-1051,CCTV camera is offline,Library,Reading Area,Carla Dela Cruz,2,High,Waiting,2026-10-01T10:33:00
+T-1052,Computer will not turn on,Clinic,Clinic Office,Mika Dela Cruz,2,High,Waiting,2026-10-01T10:36:00
+T-1053,Server is down,IT Building,Lab 2,Paolo Ramos,1,Urgent,Waiting,2026-10-01T10:39:00
+T-1054,Monitor keeps flickering,Science Building,Room 310,Grace Ramos,3,Normal,Waiting,2026-10-01T10:42:00
+T-1055,Email account is locked,Library,Front Desk,Joel Pascual,2,High,Waiting,2026-10-01T10:45:00
+T-1056,Email account is locked,Library,Front Desk,Maria Mendoza,2,High,Waiting,2026-10-01T10:48:00
+T-1057,Smart TV will not connect,IT Building,Lab 3,Prof. Torres,3,Normal,Waiting,2026-10-01T10:51:00
+T-1058,Printer paper jam,Main Building,Guidance Office,Maria Garcia,4,Low,Waiting,2026-10-01T10:54:00
+T-1059,Email account is locked,Clinic,Clinic Office,Bea Bautista,2,High,Waiting,2026-10-01T10:57:00
+T-1060,Printer paper jam,Clinic,Clinic Office,Juan Torres,4,Low,Waiting,2026-10-01T11:00:00
+T-1061,Projector shows no image,Science Building,Faculty Room,Rhea Dela Cruz,2,High,Waiting,2026-10-01T11:03:00
+T-1062,Email account is locked,Science Building,Room 305,Ramon Bautista,2,High,Waiting,2026-10-01T11:06:00
+T-1063,Monitor keeps flickering,IT Building,Lab 2,Ramon Lopez,3,Normal,Waiting,2026-10-01T11:09:00
+T-1064,Smart TV will not connect,Clinic,Clinic Office,Prof. Mendoza,4,Low,Waiting,2026-10-01T11:12:00
+T-1065,Smart TV will not connect,IT Building,Lab 3,Prof. Villanueva,3,Normal,Waiting,2026-10-01T11:15:00
+T-1066,Email account is locked,Clinic,Clinic Office,Prof. Ramos,2,High,Waiting,2026-10-01T11:18:00
+T-1067,Biometric attendance is not scanning,Library,Front Desk,Juan Dela Cruz,2,High,Waiting,2026-10-01T11:21:00
+T-1068,Biometric attendance is not scanning,IT Building,Lab 3,Prof. Rivera,3,Normal,Waiting,2026-10-01T11:24:00
+T-1069,Extension cord needed,Clinic,Clinic Office,Prof. Villanueva,4,Low,Waiting,2026-10-01T11:27:00
+T-1070,Biometric attendance is not scanning,Science Building,Room 310,Prof. Ramos,3,Normal,Waiting,2026-10-01T11:30:00
+T-1071,Smart TV will not connect,Science Building,Room 305,Miguel Lopez,3,Normal,Waiting,2026-10-01T11:33:00
+T-1072,Speakers have no sound,Science Building,Room 310,Rhea Villanueva,3,Normal,Waiting,2026-10-01T11:36:00
+T-1073,Email account is locked,Clinic,Clinic Office,Jenny Mendoza,2,High,Waiting,2026-10-01T11:39:00
+T-1074,Wi-Fi is very slow,Library,Front Desk,Prof. Dela Cruz,3,Normal,Waiting,2026-10-01T11:42:00
+T-1075,Door access card reader not working,Main Building,Accounting Office,Rhea Garcia,2,High,Waiting,2026-10-01T11:45:00
+T-1076,Request to install new software,IT Building,Lab 1,Jenny Aquino,4,Low,Waiting,2026-10-01T11:48:00
+T-1077,Extension cord needed,Library,Front Desk,Prof. Rivera,4,Low,Waiting,2026-10-01T11:51:00
+T-1078,Request to install new software,Library,Front Desk,Prof. Torres,4,Low,Waiting,2026-10-01T11:54:00
+T-1079,Projector shows no image,Clinic,Clinic Office,Joel Navarro,2,High,Waiting,2026-10-01T11:57:00
+T-1080,Wi-Fi is very slow,IT Building,Server Room,Liza Dela Cruz,2,High,Waiting,2026-10-01T12:00:00
+T-1081,Smart TV will not connect,Science Building,Faculty Room,Liza Cruz,3,Normal,Waiting,2026-10-01T12:03:00
+T-1082,No internet connection,Main Building,Room 204,Nina Aquino,1,Urgent,Waiting,2026-10-01T12:06:00
+T-1083,Mouse is not responding,Science Building,Faculty Room,Mika Cruz,4,Low,Waiting,2026-10-01T12:09:00
+T-1084,Keyboard keys not working,IT Building,Lab 1,Carlo Santos,4,Low,Waiting,2026-10-01T12:12:00
+T-1085,Computer will not turn on,Clinic,Clinic Office,Joel Ramos,2,High,Waiting,2026-10-01T12:15:00
+T-1086,Wi-Fi is very slow,Clinic,Clinic Office,Jenny Lopez,3,Normal,Waiting,2026-10-01T12:18:00
+T-1087,Server is down,Main Building,Registrar,Ramon Santos,1,Urgent,Waiting,2026-10-01T12:21:00
+T-1088,Speakers have no sound,Science Building,Room 310,Bea Rivera,3,Normal,Waiting,2026-10-01T12:24:00
+T-1089,Email account is locked,Library,Front Desk,Mika Cruz,2,High,Waiting,2026-10-01T12:27:00
+T-1090,Biometric attendance is not scanning,Clinic,Clinic Office,Joel Rivera,3,Normal,Waiting,2026-10-01T12:30:00
+T-1091,Extension cord needed,Main Building,Registrar,Miguel Cruz,4,Low,Waiting,2026-10-01T12:33:00
+T-1092,Smart TV will not connect,Library,Reading Area,Liza Garcia,3,Normal,Waiting,2026-10-01T12:36:00
+T-1093,Speakers have no sound,Library,Reading Area,Carla Rivera,3,Normal,Waiting,2026-10-01T12:39:00
+T-1094,CCTV camera is offline,Library,Front Desk,Jenny Mendoza,2,High,Waiting,2026-10-01T12:42:00
+T-1095,Request to install new software,Clinic,Clinic Office,Prof. Flores,4,Low,Waiting,2026-10-01T12:45:00
+T-1096,Projector shows no image,IT Building,Lab 2,Miguel Dela Cruz,1,Urgent,Waiting,2026-10-01T12:48:00
+T-1097,CCTV camera is offline,Science Building,Faculty Room,Miguel Mendoza,2,High,Waiting,2026-10-01T12:51:00
+T-1098,Server is down,Main Building,Guidance Office,Joel Navarro,1,Urgent,Waiting,2026-10-01T12:54:00
+T-1099,No internet connection,Clinic,Clinic Office,Ana Villanueva,1,Urgent,Waiting,2026-10-01T12:57:00
+T-1100,Extension cord needed,Main Building,Guidance Office,Prof. Aquino,4,Low,Waiting,2026-10-01T13:00:00
+T-1101,Server is down,IT Building,Lab 3,Grace Garcia,1,Urgent,Waiting,2026-10-01T13:03:00
+T-1102,No internet connection,Main Building,Room 204,Carlo Cruz,1,Urgent,Waiting,2026-10-01T13:06:00
+T-1103,Computer will not turn on,Library,Front Desk,Dennis Flores,2,High,Waiting,2026-10-01T13:09:00
+T-1104,Password reset needed,Science Building,Faculty Room,Nina Flores,3,Normal,Waiting,2026-10-01T13:12:00
+T-1105,Mouse is not responding,Main Building,Room 101,Prof. Flores,4,Low,Waiting,2026-10-01T13:15:00
+T-1106,Printer is out of toner,Clinic,Clinic Office,Prof. Torres,3,Normal,Waiting,2026-10-01T13:18:00
+T-1107,Request to install new software,Library,Front Desk,Carla Santos,4,Low,Waiting,2026-10-01T13:21:00
+T-1108,Cannot log in to the school portal,Library,Front Desk,Nina Santos,3,Normal,Waiting,2026-10-01T13:24:00
+T-1109,Printer is out of toner,Main Building,Room 204,Dennis Garcia,3,Normal,Waiting,2026-10-01T13:27:00
+T-1110,Printer is out of toner,Clinic,Clinic Office,Dennis Reyes,3,Normal,Waiting,2026-10-01T13:30:00
+T-1111,CCTV camera is offline,IT Building,Lab 1,Dennis Pascual,2,High,Waiting,2026-10-01T13:33:00
+T-1112,CCTV camera is offline,IT Building,Server Room,Prof. Reyes,2,High,Waiting,2026-10-01T13:36:00
+T-1113,Keyboard keys not working,Clinic,Clinic Office,Carla Lopez,4,Low,Waiting,2026-10-01T13:39:00
+T-1114,Projector shows no image,IT Building,Lab 1,Grace Torres,3,Normal,Waiting,2026-10-01T13:42:00
+T-1115,Server is down,IT Building,Lab 3,Prof. Rivera,1,Urgent,Waiting,2026-10-01T13:45:00
+T-1116,Projector shows no image,Library,Reading Area,Nina Ramos,2,High,Waiting,2026-10-01T13:48:00
+T-1117,Monitor keeps flickering,Science Building,Room 305,Prof. Navarro,3,Normal,Waiting,2026-10-01T13:51:00
+T-1118,Mouse is not responding,Main Building,Accounting Office,Rhea Garcia,4,Low,Waiting,2026-10-01T13:54:00
+T-1119,Biometric attendance is not scanning,Library,Front Desk,Jose Flores,3,Normal,Waiting,2026-10-01T13:57:00
+T-1120,Projector shows no image,Clinic,Clinic Office,Carlo Aquino,2,High,Waiting,2026-10-01T14:00:00
+T-1121,Printer is out of toner,Clinic,Clinic Office,Juan Torres,3,Normal,Waiting,2026-10-01T14:03:00
+T-1122,Email account is locked,Clinic,Clinic Office,Juan Torres,2,High,Waiting,2026-10-01T14:06:00
+T-1123,Password reset needed,IT Building,Lab 3,Prof. Ramos,3,Normal,Waiting,2026-10-01T14:09:00
+T-1124,Computer will not turn on,Science Building,Room 305,Jose Cruz,2,High,Waiting,2026-10-01T14:12:00
+T-1125,Request to install new software,Clinic,Clinic Office,Dennis Garcia,4,Low,Waiting,2026-10-01T14:15:00
+T-1126,Printer is out of toner,Library,Reading Area,Jose Rivera,3,Normal,Waiting,2026-10-01T14:18:00
+T-1127,Request to install new software,Library,Reading Area,Miguel Reyes,4,Low,Waiting,2026-10-01T14:21:00
+T-1128,CCTV camera is offline,Science Building,Room 305,Grace Reyes,2,High,Waiting,2026-10-01T14:24:00
+T-1129,Printer paper jam,Clinic,Clinic Office,Jose Ramos,4,Low,Waiting,2026-10-01T14:27:00
+T-1130,Door access card reader not working,Library,Reading Area,Prof. Cruz,2,High,Waiting,2026-10-01T14:30:00
+T-1131,Password reset needed,IT Building,Lab 2,Miguel Pascual,3,Normal,Waiting,2026-10-01T14:33:00
+T-1132,Door access card reader not working,Main Building,Registrar,Bea Rivera,2,High,Waiting,2026-10-01T14:36:00
+T-1133,Request to install new software,Library,Reading Area,Prof. Cruz,4,Low,Waiting,2026-10-01T14:39:00
+T-1134,Projector shows no image,Clinic,Clinic Office,Joel Rivera,2,High,Waiting,2026-10-01T14:42:00
+T-1135,Extension cord needed,Main Building,Room 101,Carla Lopez,4,Low,Waiting,2026-10-01T14:45:00
+T-1136,Monitor keeps flickering,Library,Reading Area,Ramon Aquino,4,Low,Waiting,2026-10-01T14:48:00
+T-1137,Extension cord needed,Science Building,Room 305,Prof. Ramos,4,Low,Waiting,2026-10-01T14:51:00
+T-1138,Cannot log in to the school portal,Clinic,Clinic Office,Dennis Torres,3,Normal,Waiting,2026-10-01T14:54:00
+T-1139,No internet connection,Main Building,Admissions,Paolo Pascual,1,Urgent,Waiting,2026-10-01T14:57:00
+T-1140,Biometric attendance is not scanning,Main Building,Room 101,Joel Rivera,3,Normal,Waiting,2026-10-01T15:00:00
+T-1141,Student records system is not loading,Main Building,Accounting Office,Maria Navarro,2,High,Waiting,2026-10-01T15:03:00
+T-1142,Mouse is not responding,Main Building,Accounting Office,Maria Castillo,4,Low,Waiting,2026-10-01T15:06:00
+T-1143,Keyboard keys not working,Science Building,Room 310,Bea Pascual,3,Normal,Waiting,2026-10-01T15:09:00
+T-1144,Speakers have no sound,Science Building,Room 310,Allan Dela Cruz,3,Normal,Waiting,2026-10-01T15:12:00
+T-1145,Biometric attendance is not scanning,Science Building,Faculty Room,Prof. Torres,3,Normal,Waiting,2026-10-01T15:15:00
+T-1146,No internet connection,Science Building,Faculty Room,Prof. Castillo,1,Urgent,Waiting,2026-10-01T15:18:00
+T-1147,Extension cord needed,IT Building,Lab 3,Allan Ramos,4,Low,Waiting,2026-10-01T15:21:00
+T-1148,Request to install new software,Main Building,Accounting Office,Dennis Bautista,4,Low,Waiting,2026-10-01T15:24:00
+T-1149,CCTV camera is offline,Library,Front Desk,Prof. Ramos,2,High,Waiting,2026-10-01T15:27:00
+T-1150,Server is down,Main Building,Accounting Office,Prof. Bautista,1,Urgent,Waiting,2026-10-01T15:30:00
+T-1151,Extension cord needed,Library,Front Desk,Jose Castillo,4,Low,Waiting,2026-10-01T15:33:00
+T-1152,Server is down,Clinic,Clinic Office,Carlo Aquino,1,Urgent,Waiting,2026-10-01T15:36:00
+T-1153,Request to install new software,Clinic,Clinic Office,Allan Bautista,4,Low,Waiting,2026-10-01T15:39:00
+T-1154,Printer is out of toner,Clinic,Clinic Office,Prof. Ramos,3,Normal,Waiting,2026-10-01T15:42:00
+T-1155,Monitor keeps flickering,Science Building,Room 310,Bea Ramos,3,Normal,Waiting,2026-10-01T15:45:00
+T-1156,No internet connection,Main Building,Room 204,Joel Lopez,1,Urgent,Waiting,2026-10-01T15:48:00
+T-1157,Password reset needed,Science Building,Room 305,Juan Santos,3,Normal,Waiting,2026-10-01T15:51:00
+T-1158,Email account is locked,Library,Front Desk,Juan Villanueva,2,High,Waiting,2026-10-01T15:54:00
+T-1159,Door access card reader not working,IT Building,Lab 2,Jenny Garcia,2,High,Waiting,2026-10-01T15:57:00
+T-1160,Speakers have no sound,IT Building,Server Room,Liza Garcia,3,Normal,Waiting,2026-10-01T16:00:00
+T-1161,Wi-Fi is very slow,IT Building,Server Room,Carla Cruz,3,Normal,Waiting,2026-10-01T16:03:00
+T-1162,Speakers have no sound,IT Building,Lab 1,Carla Navarro,3,Normal,Waiting,2026-10-01T16:06:00
+T-1163,No internet connection,Library,Front Desk,Jose Cruz,1,Urgent,Waiting,2026-10-01T16:09:00
+T-1164,Biometric attendance is not scanning,IT Building,Lab 1,Carlo Reyes,3,Normal,Waiting,2026-10-01T16:12:00
+T-1165,CCTV camera is offline,Clinic,Clinic Office,Ramon Ramos,2,High,Waiting,2026-10-01T16:15:00
+T-1166,No internet connection,Clinic,Clinic Office,Carlo Bautista,1,Urgent,Waiting,2026-10-01T16:18:00
+T-1167,Door access card reader not working,IT Building,Lab 3,Ana Navarro,2,High,Waiting,2026-10-01T16:21:00
+T-1168,Wi-Fi is very slow,Clinic,Clinic Office,Prof. Bautista,3,Normal,Waiting,2026-10-01T16:24:00
+T-1169,Smart TV will not connect,IT Building,Server Room,Mark Dela Cruz,3,Normal,Waiting,2026-10-01T16:27:00
+T-1170,CCTV camera is offline,Clinic,Clinic Office,Prof. Pascual,2,High,Waiting,2026-10-01T16:30:00
+T-1171,CCTV camera is offline,Clinic,Clinic Office,Prof. Ramos,2,High,Waiting,2026-10-01T16:33:00
+T-1172,Mouse is not responding,Science Building,Faculty Room,Bea Garcia,4,Low,Waiting,2026-10-01T16:36:00
+T-1173,Password reset needed,Clinic,Clinic Office,Ramon Castillo,3,Normal,Waiting,2026-10-01T16:39:00
+T-1174,Extension cord needed,Science Building,Room 310,Ramon Castillo,4,Low,Waiting,2026-10-01T16:42:00
+T-1175,Printer is out of toner,Library,Reading Area,Nina Santos,3,Normal,Waiting,2026-10-01T16:45:00
+T-1176,Mouse is not responding,Clinic,Clinic Office,Prof. Reyes,4,Low,Waiting,2026-10-01T16:48:00
+T-1177,Password reset needed,Science Building,Room 305,Prof. Dela Cruz,3,Normal,Waiting,2026-10-01T16:51:00
+T-1178,Server is down,IT Building,Server Room,Allan Villanueva,1,Urgent,Waiting,2026-10-01T16:54:00
+T-1179,Fire alarm panel shows a fault,Clinic,Clinic Office,Jose Rivera,1,Urgent,Waiting,2026-10-01T16:57:00
+T-1180,Projector shows no image,Main Building,Room 101,Ana Garcia,3,Normal,Waiting,2026-10-01T17:00:00
+T-1181,Student records system is not loading,Library,Reading Area,Prof. Reyes,1,Urgent,Waiting,2026-10-01T17:03:00
+T-1182,Cannot log in to the school portal,Science Building,Room 305,Prof. Pascual,3,Normal,Waiting,2026-10-01T17:06:00
+T-1183,Password reset needed,Science Building,Room 305,Jose Torres,3,Normal,Waiting,2026-10-01T17:09:00
+T-1184,Speakers have no sound,Library,Reading Area,Carla Lopez,3,Normal,Waiting,2026-10-01T17:12:00
+T-1185,Cannot log in to the school portal,IT Building,Server Room,Grace Mendoza,3,Normal,Waiting,2026-10-01T17:15:00
+T-1186,Smart TV will not connect,Main Building,Admissions,Prof. Aquino,3,Normal,Waiting,2026-10-01T17:18:00
+T-1187,Cannot log in to the school portal,Main Building,Accounting Office,Ramon Pascual,2,High,Waiting,2026-10-01T17:21:00
+T-1188,Student records system is not loading,IT Building,Lab 3,Ana Villanueva,1,Urgent,Waiting,2026-10-01T17:24:00
+T-1189,Printer paper jam,Science Building,Faculty Room,Prof. Dela Cruz,4,Low,Waiting,2026-10-01T17:27:00
+T-1190,Printer paper jam,Main Building,Room 204,Carla Pascual,3,Normal,Waiting,2026-10-01T17:30:00
+T-1191,Projector shows no image,Science Building,Faculty Room,Rhea Garcia,2,High,Waiting,2026-10-01T17:33:00
+T-1192,Biometric attendance is not scanning,Main Building,Room 101,Joel Torres,3,Normal,Waiting,2026-10-01T17:36:00
+T-1193,Request to install new software,Clinic,Clinic Office,Dennis Bautista,4,Low,Waiting,2026-10-01T17:39:00
+T-1194,Printer paper jam,Main Building,Registrar,Jose Dela Cruz,4,Low,Waiting,2026-10-01T17:42:00
+T-1195,Projector shows no image,Library,Reading Area,Prof. Garcia,2,High,Waiting,2026-10-01T17:45:00
+T-1196,CCTV camera is offline,Library,Front Desk,Mark Cruz,2,High,Waiting,2026-10-01T17:48:00
+T-1197,Projector shows no image,IT Building,Lab 1,Carlo Cruz,2,High,Waiting,2026-10-01T17:51:00
+T-1198,Email account is locked,Clinic,Clinic Office,Prof. Santos,2,High,Waiting,2026-10-01T17:54:00
+T-1199,Email account is locked,IT Building,Server Room,Mika Dela Cruz,3,Normal,Waiting,2026-10-01T17:57:00
+T-1200,Extension cord needed,Clinic,Clinic Office,Prof. Ramos,4,Low,Waiting,2026-10-01T18:00:00
+T-1201,Extension cord needed,Library,Front Desk,Jenny Reyes,4,Low,Waiting,2026-10-01T18:03:00
+T-1202,Email account is locked,Science Building,Faculty Room,Bea Rivera,2,High,Waiting,2026-10-01T18:06:00
+T-1203,Student records system is not loading,IT Building,Lab 1,Jose Navarro,1,Urgent,Waiting,2026-10-01T18:09:00
+T-1204,Biometric attendance is not scanning,Library,Reading Area,Ramon Garcia,4,Low,Waiting,2026-10-01T18:12:00
+T-1205,CCTV camera is offline,Main Building,Accounting Office,Liza Flores,3,Normal,Waiting,2026-10-01T18:15:00
+T-1206,Extension cord needed,Clinic,Clinic Office,Bea Lopez,3,Normal,Waiting,2026-10-01T18:18:00
+T-1207,Email account is locked,Science Building,Room 310,Carlo Torres,2,High,Waiting,2026-10-01T18:21:00
+T-1208,Password reset needed,Clinic,Clinic Office,Prof. Navarro,3,Normal,Waiting,2026-10-01T18:24:00
+T-1209,Monitor keeps flickering,Main Building,Admissions,Jenny Lopez,3,Normal,Waiting,2026-10-01T18:27:00
+T-1210,Door access card reader not working,Science Building,Room 305,Grace Cruz,2,High,Waiting,2026-10-01T18:30:00
+T-1211,Student records system is not loading,Main Building,Accounting Office,Allan Ramos,1,Urgent,Waiting,2026-10-01T18:33:00
+T-1212,Speakers have no sound,IT Building,Lab 1,Mark Dela Cruz,3,Normal,Waiting,2026-10-01T18:36:00
+T-1213,Request to install new software,Science Building,Faculty Room,Mika Cruz,4,Low,Waiting,2026-10-01T18:39:00
+T-1214,Password reset needed,Library,Front Desk,Prof. Cruz,3,Normal,Waiting,2026-10-01T18:42:00
+T-1215,Fire alarm panel shows a fault,Clinic,Clinic Office,Prof. Mendoza,1,Urgent,Waiting,2026-10-01T18:45:00
+T-1216,Keyboard keys not working,Main Building,Room 101,Grace Dela Cruz,4,Low,Waiting,2026-10-01T18:48:00
+T-1217,Extension cord needed,Main Building,Accounting Office,Grace Dela Cruz,4,Low,Waiting,2026-10-01T18:51:00
+T-1218,Smart TV will not connect,IT Building,Server Room,Grace Mendoza,3,Normal,Waiting,2026-10-01T18:54:00
+T-1219,No internet connection,IT Building,Lab 1,Dennis Villanueva,1,Urgent,Waiting,2026-10-01T18:57:00
+T-1220,Printer paper jam,IT Building,Lab 1,Carla Reyes,3,Normal,Waiting,2026-10-01T19:00:00
+T-1221,No internet connection,IT Building,Lab 2,Jose Garcia,1,Urgent,Waiting,2026-10-01T19:03:00
+T-1222,Mouse is not responding,Main Building,Accounting Office,Prof. Ramos,4,Low,Waiting,2026-10-01T19:06:00
+T-1223,Server is down,Science Building,Room 310,Joel Rivera,1,Urgent,Waiting,2026-10-01T19:09:00
+T-1224,Smart TV will not connect,IT Building,Lab 1,Bea Navarro,3,Normal,Waiting,2026-10-01T19:12:00
+T-1225,Fire alarm panel shows a fault,Main Building,Room 101,Prof. Villanueva,1,Urgent,Waiting,2026-10-01T19:15:00
+T-1226,Computer will not turn on,IT Building,Lab 2,Maria Reyes,1,Urgent,Waiting,2026-10-01T19:18:00
+T-1227,No internet connection,Science Building,Room 305,Nina Torres,1,Urgent,Waiting,2026-10-01T19:21:00
+T-1228,Password reset needed,Science Building,Faculty Room,Prof. Villanueva,3,Normal,Waiting,2026-10-01T19:24:00
+T-1229,Door access card reader not working,IT Building,Lab 1,Jose Mendoza,2,High,Waiting,2026-10-01T19:27:00
+T-1230,Projector shows no image,Library,Front Desk,Prof. Lopez,2,High,Waiting,2026-10-01T19:30:00
+T-1231,Biometric attendance is not scanning,Main Building,Guidance Office,Prof. Torres,3,Normal,Waiting,2026-10-01T19:33:00
+T-1232,Student records system is not loading,Main Building,Accounting Office,Carla Flores,1,Urgent,Waiting,2026-10-01T19:36:00
+T-1233,Extension cord needed,Clinic,Clinic Office,Prof. Navarro,4,Low,Waiting,2026-10-01T19:39:00
+T-1234,Projector shows no image,Clinic,Clinic Office,Joel Garcia,2,High,Waiting,2026-10-01T19:42:00
+T-1235,Extension cord needed,Science Building,Room 305,Jenny Aquino,4,Low,Waiting,2026-10-01T19:45:00
+T-1236,Password reset needed,Main Building,Accounting Office,Prof. Aquino,3,Normal,Waiting,2026-10-01T19:48:00
+T-1237,Password reset needed,Clinic,Clinic Office,Jenny Mendoza,3,Normal,Waiting,2026-10-01T19:51:00
+T-1238,Email account is locked,IT Building,Lab 2,Nina Mendoza,2,High,Waiting,2026-10-01T19:54:00
+T-1239,Monitor keeps flickering,Library,Reading Area,Mika Castillo,3,Normal,Waiting,2026-10-01T19:57:00
+T-1240,Keyboard keys not working,IT Building,Lab 3,Carla Rivera,3,Normal,Waiting,2026-10-01T20:00:00
+T-1241,Projector shows no image,IT Building,Lab 2,Prof. Bautista,2,High,Waiting,2026-10-01T20:03:00
+T-1242,Smart TV will not connect,Library,Front Desk,Allan Santos,3,Normal,Waiting,2026-10-01T20:06:00
+T-1243,Server is down,IT Building,Server Room,Dennis Rivera,1,Urgent,Waiting,2026-10-01T20:09:00
+T-1244,No internet connection,Science Building,Room 305,Dennis Garcia,1,Urgent,Waiting,2026-10-01T20:12:00
+T-1245,Fire alarm panel shows a fault,Main Building,Guidance Office,Bea Aquino,1,Urgent,Waiting,2026-10-01T20:15:00
+T-1246,Printer is out of toner,Library,Reading Area,Joel Flores,3,Normal,Waiting,2026-10-01T20:18:00
+T-1247,Speakers have no sound,IT Building,Server Room,Prof. Rivera,3,Normal,Waiting,2026-10-01T20:21:00
+T-1248,Request to install new software,Main Building,Room 101,Bea Rivera,3,Normal,Waiting,2026-10-01T20:24:00
+T-1249,Speakers have no sound,Main Building,Accounting Office,Rhea Flores,2,High,Waiting,2026-10-01T20:27:00
+T-1250,Mouse is not responding,Main Building,Accounting Office,Prof. Dela Cruz,4,Low,Waiting,2026-10-01T20:30:00
+T-1251,Cannot log in to the school portal,Science Building,Room 305,Prof. Aquino,3,Normal,Waiting,2026-10-01T20:33:00
+T-1252,Printer is out of toner,Library,Reading Area,Joel Flores,2,High,Waiting,2026-10-01T20:36:00
+T-1253,Biometric attendance is not scanning,Main Building,Admissions,Prof. Dela Cruz,2,High,Waiting,2026-10-01T20:39:00
+T-1254,Printer is out of toner,Clinic,Clinic Office,Prof. Villanueva,4,Low,Waiting,2026-10-01T20:42:00
+T-1255,Printer paper jam,Science Building,Room 310,Prof. Dela Cruz,3,Normal,Waiting,2026-10-01T20:45:00
+T-1256,Student records system is not loading,Main Building,Room 101,Miguel Torres,1,Urgent,Waiting,2026-10-01T20:48:00
+T-1257,Printer is out of toner,IT Building,Lab 1,Juan Villanueva,3,Normal,Waiting,2026-10-01T20:51:00
+T-1258,CCTV camera is offline,Main Building,Room 204,Mika Dela Cruz,2,High,Waiting,2026-10-01T20:54:00
+T-1259,Cannot log in to the school portal,Clinic,Clinic Office,Mika Mendoza,2,High,Waiting,2026-10-01T20:57:00
+T-1260,Request to install new software,Science Building,Room 305,Carla Mendoza,3,Normal,Waiting,2026-10-01T21:00:00
+T-1261,Computer will not turn on,Clinic,Clinic Office,Prof. Castillo,2,High,Waiting,2026-10-01T21:03:00
+T-1262,Biometric attendance is not scanning,Science Building,Room 310,Miguel Santos,3,Normal,Waiting,2026-10-01T21:06:00
+T-1263,Monitor keeps flickering,Science Building,Room 305,Grace Bautista,3,Normal,Waiting,2026-10-01T21:09:00
+T-1264,Speakers have no sound,IT Building,Lab 3,Joel Torres,3,Normal,Waiting,2026-10-01T21:12:00
+T-1265,CCTV camera is offline,Library,Front Desk,Grace Castillo,2,High,Waiting,2026-10-01T21:15:00
+T-1266,Student records system is not loading,Main Building,Registrar,Ramon Castillo,1,Urgent,Waiting,2026-10-01T21:18:00
+T-1267,No internet connection,Library,Front Desk,Maria Villanueva,1,Urgent,Waiting,2026-10-01T21:21:00
+T-1268,Server is down,Science Building,Faculty Room,Prof. Ramos,1,Urgent,Waiting,2026-10-01T21:24:00
+T-1269,Speakers have no sound,Clinic,Clinic Office,Joel Torres,3,Normal,Waiting,2026-10-01T21:27:00
+T-1270,Fire alarm panel shows a fault,Science Building,Room 310,Allan Dela Cruz,2,High,Waiting,2026-10-01T21:30:00
+T-1271,Server is down,Library,Front Desk,Prof. Torres,1,Urgent,Waiting,2026-10-01T21:33:00
+T-1272,Printer paper jam,Main Building,Accounting Office,Maria Navarro,4,Low,Waiting,2026-10-01T21:36:00
+T-1273,Wi-Fi is very slow,Clinic,Clinic Office,Carlo Castillo,3,Normal,Waiting,2026-10-01T21:39:00
+T-1274,Printer paper jam,IT Building,Lab 2,Miguel Ramos,3,Normal,Waiting,2026-10-01T21:42:00
+T-1275,Server is down,Clinic,Clinic Office,Jenny Pascual,1,Urgent,Waiting,2026-10-01T21:45:00
+T-1276,Mouse is not responding,IT Building,Server Room,Prof. Santos,4,Low,Waiting,2026-10-01T21:48:00
+T-1277,Password reset needed,IT Building,Lab 2,Carla Torres,3,Normal,Waiting,2026-10-01T21:51:00
+T-1278,No internet connection,IT Building,Lab 2,Carlo Cruz,1,Urgent,Waiting,2026-10-01T21:54:00
+T-1279,Mouse is not responding,Science Building,Room 305,Mika Torres,4,Low,Waiting,2026-10-01T21:57:00
+T-1280,Server is down,Main Building,Room 101,Liza Dela Cruz,1,Urgent,Waiting,2026-10-01T22:00:00
+T-1281,Speakers have no sound,Science Building,Room 310,Bea Navarro,3,Normal,Waiting,2026-10-01T22:03:00
+T-1282,Email account is locked,Main Building,Accounting Office,Joel Garcia,2,High,Waiting,2026-10-01T22:06:00
+T-1283,Speakers have no sound,IT Building,Lab 3,Prof. Bautista,3,Normal,Waiting,2026-10-01T22:09:00
+T-1284,Email account is locked,Science Building,Faculty Room,Allan Bautista,2,High,Waiting,2026-10-01T22:12:00
+T-1285,Monitor keeps flickering,Science Building,Faculty Room,Prof. Torres,3,Normal,Waiting,2026-10-01T22:15:00
+T-1286,Keyboard keys not working,Main Building,Admissions,Prof. Torres,3,Normal,Waiting,2026-10-01T22:18:00
+T-1287,Password reset needed,Clinic,Clinic Office,Miguel Navarro,3,Normal,Waiting,2026-10-01T22:21:00
+T-1288,Speakers have no sound,Main Building,Room 101,Prof. Rivera,3,Normal,Waiting,2026-10-01T22:24:00
+T-1289,Computer will not turn on,Science Building,Faculty Room,Prof. Lopez,2,High,Waiting,2026-10-01T22:27:00
+T-1290,No internet connection,Main Building,Room 204,Prof. Villanueva,1,Urgent,Waiting,2026-10-01T22:30:00
+T-1291,Server is down,Main Building,Accounting Office,Jenny Aquino,1,Urgent,Waiting,2026-10-01T22:33:00
+T-1292,Keyboard keys not working,Library,Reading Area,Bea Garcia,4,Low,Waiting,2026-10-01T22:36:00
+T-1293,Cannot log in to the school portal,Library,Front Desk,Grace Reyes,3,Normal,Waiting,2026-10-01T22:39:00
+T-1294,No internet connection,IT Building,Lab 3,Allan Cruz,1,Urgent,Waiting,2026-10-01T22:42:00
+T-1295,Password reset needed,Science Building,Room 305,Jose Bautista,4,Low,Waiting,2026-10-01T22:45:00
+T-1296,Speakers have no sound,Clinic,Clinic Office,Prof. Aquino,3,Normal,Waiting,2026-10-01T22:48:00
+T-1297,Printer paper jam,IT Building,Lab 3,Ana Flores,3,Normal,Waiting,2026-10-01T22:51:00
+T-1298,Password reset needed,Clinic,Clinic Office,Mika Flores,2,High,Waiting,2026-10-01T22:54:00
+T-1299,Mouse is not responding,Clinic,Clinic Office,Prof. Navarro,4,Low,Waiting,2026-10-01T22:57:00
+T-1300,Student records system is not loading,Science Building,Room 310,Ana Dela Cruz,2,High,Waiting,2026-10-01T23:00:00
+T-1301,Fire alarm panel shows a fault,Library,Reading Area,Paolo Villanueva,1,Urgent,Waiting,2026-10-01T23:03:00
+T-1302,Student records system is not loading,Science Building,Faculty Room,Jose Bautista,1,Urgent,Waiting,2026-10-01T23:06:00
+T-1303,Mouse is not responding,Main Building,Guidance Office,Mika Cruz,4,Low,Waiting,2026-10-01T23:09:00
+T-1304,Server is down,Clinic,Clinic Office,Prof. Aquino,1,Urgent,Waiting,2026-10-01T23:12:00
+T-1305,Cannot log in to the school portal,Library,Front Desk,Prof. Ramos,3,Normal,Waiting,2026-10-01T23:15:00
+T-1306,Request to install new software,Library,Front Desk,Juan Aquino,4,Low,Waiting,2026-10-01T23:18:00
+T-1307,Smart TV will not connect,Science Building,Room 310,Mark Mendoza,3,Normal,Waiting,2026-10-01T23:21:00
+T-1308,Smart TV will not connect,Clinic,Clinic Office,Prof. Rivera,4,Low,Waiting,2026-10-01T23:24:00
+T-1309,Printer is out of toner,Science Building,Room 310,Carla Navarro,3,Normal,Waiting,2026-10-01T23:27:00
+T-1310,Computer will not turn on,Science Building,Faculty Room,Prof. Navarro,2,High,Waiting,2026-10-01T23:30:00
+T-1311,Password reset needed,Science Building,Room 305,Bea Santos,3,Normal,Waiting,2026-10-01T23:33:00
+T-1312,Email account is locked,Science Building,Room 305,Mark Santos,2,High,Waiting,2026-10-01T23:36:00
+T-1313,Password reset needed,Clinic,Clinic Office,Liza Garcia,3,Normal,Waiting,2026-10-01T23:39:00
+T-1314,Student records system is not loading,IT Building,Lab 1,Prof. Dela Cruz,1,Urgent,Waiting,2026-10-01T23:42:00
+T-1315,Biometric attendance is not scanning,Library,Front Desk,Dennis Pascual,3,Normal,Waiting,2026-10-01T23:45:00
+T-1316,Request to install new software,Clinic,Clinic Office,Grace Santos,4,Low,Waiting,2026-10-01T23:48:00
+T-1317,Smart TV will not connect,IT Building,Lab 1,Grace Ramos,3,Normal,Waiting,2026-10-01T23:51:00
+T-1318,Password reset needed,Science Building,Room 310,Juan Navarro,3,Normal,Waiting,2026-10-01T23:54:00
+T-1319,Email account is locked,Science Building,Faculty Room,Juan Dela Cruz,2,High,Waiting,2026-10-01T23:57:00
+T-1320,Server is down,Science Building,Room 310,Juan Castillo,1,Urgent,Waiting,2026-10-02T00:00:00
+T-1321,Projector shows no image,Science Building,Room 305,Ana Castillo,2,High,Waiting,2026-10-02T00:03:00
+T-1322,Projector shows no image,IT Building,Lab 3,Grace Torres,2,High,Waiting,2026-10-02T00:06:00
+T-1323,Projector shows no image,Science Building,Faculty Room,Ramon Santos,2,High,Waiting,2026-10-02T00:09:00
+T-1324,Speakers have no sound,Library,Front Desk,Bea Cruz,3,Normal,Waiting,2026-10-02T00:12:00
+T-1325,Smart TV will not connect,Clinic,Clinic Office,Juan Castillo,3,Normal,Waiting,2026-10-02T00:15:00
+T-1326,Mouse is not responding,Science Building,Room 310,Carlo Aquino,4,Low,Waiting,2026-10-02T00:18:00
+T-1327,No internet connection,Science Building,Faculty Room,Liza Bautista,1,Urgent,Waiting,2026-10-02T00:21:00
+T-1328,Extension cord needed,Library,Front Desk,Prof. Lopez,4,Low,Waiting,2026-10-02T00:24:00
+T-1329,Smart TV will not connect,IT Building,Lab 3,Grace Castillo,3,Normal,Waiting,2026-10-02T00:27:00
+T-1330,Smart TV will not connect,Library,Front Desk,Liza Pascual,3,Normal,Waiting,2026-10-02T00:30:00
+T-1331,Request to install new software,Main Building,Guidance Office,Prof. Mendoza,4,Low,Waiting,2026-10-02T00:33:00
+T-1332,Student records system is not loading,Main Building,Registrar,Prof. Reyes,1,Urgent,Waiting,2026-10-02T00:36:00
+T-1333,Speakers have no sound,Science Building,Room 310,Prof. Rivera,3,Normal,Waiting,2026-10-02T00:39:00
+T-1334,Speakers have no sound,Science Building,Room 305,Rhea Bautista,3,Normal,Waiting,2026-10-02T00:42:00
+T-1335,No internet connection,Clinic,Clinic Office,Liza Torres,2,High,Waiting,2026-10-02T00:45:00
+T-1336,Projector shows no image,Library,Front Desk,Juan Dela Cruz,2,High,Waiting,2026-10-02T00:48:00
+T-1337,Email account is locked,IT Building,Server Room,Liza Garcia,2,High,Waiting,2026-10-02T00:51:00
+T-1338,Request to install new software,Main Building,Accounting Office,Mark Castillo,4,Low,Waiting,2026-10-02T00:54:00
+T-1339,Student records system is not loading,Library,Reading Area,Prof. Flores,1,Urgent,Waiting,2026-10-02T00:57:00
+T-1340,Computer will not turn on,Science Building,Faculty Room,Prof. Villanueva,2,High,Waiting,2026-10-02T01:00:00
+T-1341,Biometric attendance is not scanning,Main Building,Registrar,Grace Torres,3,Normal,Waiting,2026-10-02T01:03:00
+T-1342,No internet connection,IT Building,Lab 2,Mika Navarro,1,Urgent,Waiting,2026-10-02T01:06:00
+T-1343,Cannot log in to the school portal,Main Building,Room 204,Liza Garcia,3,Normal,Waiting,2026-10-02T01:09:00
+T-1344,Wi-Fi is very slow,Clinic,Clinic Office,Juan Flores,3,Normal,Waiting,2026-10-02T01:12:00
+T-1345,Mouse is not responding,Library,Reading Area,Mark Bautista,4,Low,Waiting,2026-10-02T01:15:00
+T-1346,Wi-Fi is very slow,Library,Front Desk,Prof. Castillo,3,Normal,Waiting,2026-10-02T01:18:00
+T-1347,Student records system is not loading,Science Building,Faculty Room,Prof. Mendoza,1,Urgent,Waiting,2026-10-02T01:21:00
+T-1348,Cannot log in to the school portal,Library,Front Desk,Ana Villanueva,3,Normal,Waiting,2026-10-02T01:24:00
+T-1349,Computer will not turn on,Clinic,Clinic Office,Ramon Aquino,2,High,Waiting,2026-10-02T01:27:00
+T-1350,Computer will not turn on,IT Building,Lab 2,Ramon Reyes,2,High,Waiting,2026-10-02T01:30:00
+T-1351,Printer paper jam,Library,Front Desk,Mark Villanueva,4,Low,Waiting,2026-10-02T01:33:00
+T-1352,No internet connection,IT Building,Lab 1,Prof. Rivera,1,Urgent,Waiting,2026-10-02T01:36:00
+T-1353,Request to install new software,Science Building,Room 310,Ramon Castillo,3,Normal,Waiting,2026-10-02T01:39:00
+T-1354,Speakers have no sound,Main Building,Guidance Office,Mika Flores,3,Normal,Waiting,2026-10-02T01:42:00
+T-1355,Smart TV will not connect,IT Building,Lab 3,Prof. Torres,3,Normal,Waiting,2026-10-02T01:45:00
+T-1356,CCTV camera is offline,IT Building,Lab 2,Miguel Rivera,2,High,Waiting,2026-10-02T01:48:00
+T-1357,Door access card reader not working,Science Building,Room 310,Prof. Flores,2,High,Waiting,2026-10-02T01:51:00
+T-1358,Keyboard keys not working,IT Building,Lab 2,Prof. Navarro,4,Low,Waiting,2026-10-02T01:54:00
+T-1359,Projector shows no image,Science Building,Room 310,Prof. Aquino,2,High,Waiting,2026-10-02T01:57:00
+T-1360,Cannot log in to the school portal,Main Building,Registrar,Grace Dela Cruz,3,Normal,Waiting,2026-10-02T02:00:00
+T-1361,Extension cord needed,Clinic,Clinic Office,Ramon Aquino,4,Low,Waiting,2026-10-02T02:03:00
+T-1362,Mouse is not responding,Clinic,Clinic Office,Liza Cruz,4,Low,Waiting,2026-10-02T02:06:00
+T-1363,Student records system is not loading,Clinic,Clinic Office,Prof. Pascual,1,Urgent,Waiting,2026-10-02T02:09:00
+T-1364,Speakers have no sound,Library,Front Desk,Prof. Rivera,3,Normal,Waiting,2026-10-02T02:12:00
+T-1365,Smart TV will not connect,IT Building,Lab 2,Juan Aquino,3,Normal,Waiting,2026-10-02T02:15:00
+T-1366,Extension cord needed,IT Building,Lab 2,Rhea Mendoza,4,Low,Waiting,2026-10-02T02:18:00
+T-1367,Wi-Fi is very slow,Main Building,Admissions,Prof. Pascual,3,Normal,Waiting,2026-10-02T02:21:00
+T-1368,Biometric attendance is not scanning,Clinic,Clinic Office,Dennis Santos,3,Normal,Waiting,2026-10-02T02:24:00
+T-1369,Computer will not turn on,Main Building,Registrar,Grace Mendoza,2,High,Waiting,2026-10-02T02:27:00
+T-1370,Computer will not turn on,Main Building,Registrar,Maria Navarro,2,High,Waiting,2026-10-02T02:30:00
+T-1371,Email account is locked,IT Building,Lab 1,Prof. Lopez,3,Normal,Waiting,2026-10-02T02:33:00
+T-1372,CCTV camera is offline,Main Building,Registrar,Juan Torres,2,High,Waiting,2026-10-02T02:36:00
+T-1373,Projector shows no image,Library,Front Desk,Nina Aquino,2,High,Waiting,2026-10-02T02:39:00
+T-1374,Extension cord needed,Main Building,Guidance Office,Prof. Navarro,4,Low,Waiting,2026-10-02T02:42:00
+T-1375,Extension cord needed,IT Building,Lab 2,Ramon Rivera,4,Low,Waiting,2026-10-02T02:45:00
+T-1376,Smart TV will not connect,Main Building,Accounting Office,Nina Santos,3,Normal,Waiting,2026-10-02T02:48:00
+T-1377,Server is down,Main Building,Room 101,Joel Cruz,1,Urgent,Waiting,2026-10-02T02:51:00
+T-1378,Monitor keeps flickering,Clinic,Clinic Office,Bea Castillo,4,Low,Waiting,2026-10-02T02:54:00
+T-1379,CCTV camera is offline,Clinic,Clinic Office,Paolo Pascual,2,High,Waiting,2026-10-02T02:57:00
+T-1380,Password reset needed,IT Building,Lab 1,Carlo Pascual,3,Normal,Waiting,2026-10-02T03:00:00
+T-1381,Email account is locked,Main Building,Accounting Office,Rhea Flores,2,High,Waiting,2026-10-02T03:03:00
+T-1382,Monitor keeps flickering,Clinic,Clinic Office,Jenny Ramos,4,Low,Waiting,2026-10-02T03:06:00
+T-1383,Speakers have no sound,Science Building,Room 305,Liza Bautista,3,Normal,Waiting,2026-10-02T03:09:00
+T-1384,Request to install new software,Science Building,Faculty Room,Bea Ramos,4,Low,Waiting,2026-10-02T03:12:00
+T-1385,Email account is locked,Science Building,Room 305,Prof. Castillo,3,Normal,Waiting,2026-10-02T03:15:00
+T-1386,Fire alarm panel shows a fault,Main Building,Guidance Office,Prof. Flores,1,Urgent,Waiting,2026-10-02T03:18:00
+T-1387,Computer will not turn on,Science Building,Faculty Room,Prof. Bautista,2,High,Waiting,2026-10-02T03:21:00
+T-1388,Request to install new software,IT Building,Lab 1,Prof. Villanueva,4,Low,Waiting,2026-10-02T03:24:00
+T-1389,Password reset needed,Library,Front Desk,Mark Santos,3,Normal,Waiting,2026-10-02T03:27:00
+T-1390,Extension cord needed,IT Building,Server Room,Prof. Pascual,4,Low,Waiting,2026-10-02T03:30:00
+T-1391,Printer is out of toner,Library,Front Desk,Jenny Torres,2,High,Waiting,2026-10-02T03:33:00
+T-1392,Wi-Fi is very slow,Library,Reading Area,Jose Mendoza,4,Low,Waiting,2026-10-02T03:36:00
+T-1393,Student records system is not loading,Library,Front Desk,Nina Castillo,1,Urgent,Waiting,2026-10-02T03:39:00
+T-1394,Email account is locked,Library,Front Desk,Allan Castillo,2,High,Waiting,2026-10-02T03:42:00
+T-1395,Student records system is not loading,Clinic,Clinic Office,Ana Lopez,1,Urgent,Waiting,2026-10-02T03:45:00
+T-1396,CCTV camera is offline,IT Building,Lab 2,Maria Rivera,2,High,Waiting,2026-10-02T03:48:00
+T-1397,Biometric attendance is not scanning,Library,Reading Area,Miguel Bautista,3,Normal,Waiting,2026-10-02T03:51:00
+T-1398,Cannot log in to the school portal,Clinic,Clinic Office,Prof. Santos,3,Normal,Waiting,2026-10-02T03:54:00
+T-1399,Fire alarm panel shows a fault,Clinic,Clinic Office,Dennis Bautista,1,Urgent,Waiting,2026-10-02T03:57:00
+T-1400,Biometric attendance is not scanning,Main Building,Registrar,Allan Navarro,3,Normal,Waiting,2026-10-02T04:00:00
+T-1401,Printer is out of toner,Science Building,Room 310,Joel Flores,3,Normal,Waiting,2026-10-02T04:03:00
+T-1402,Cannot log in to the school portal,Science Building,Room 310,Prof. Torres,2,High,Waiting,2026-10-02T04:06:00
+T-1403,Server is down,Main Building,Room 101,Ramon Navarro,1,Urgent,Waiting,2026-10-02T04:09:00
+T-1404,Mouse is not responding,Science Building,Room 310,Prof. Lopez,4,Low,Waiting,2026-10-02T04:12:00
+T-1405,Password reset needed,Main Building,Guidance Office,Grace Lopez,3,Normal,Waiting,2026-10-02T04:15:00
+T-1406,Extension cord needed,Clinic,Clinic Office,Carla Garcia,4,Low,Waiting,2026-10-02T04:18:00
+T-1407,Computer will not turn on,Main Building,Accounting Office,Maria Garcia,2,High,Waiting,2026-10-02T04:21:00
+T-1408,Printer paper jam,Library,Reading Area,Grace Bautista,4,Low,Waiting,2026-10-02T04:24:00
+T-1409,Printer paper jam,Science Building,Room 305,Prof. Aquino,4,Low,Waiting,2026-10-02T04:27:00
+T-1410,Request to install new software,IT Building,Lab 1,Jenny Dela Cruz,4,Low,Waiting,2026-10-02T04:30:00
+T-1411,Keyboard keys not working,IT Building,Lab 2,Prof. Dela Cruz,4,Low,Waiting,2026-10-02T04:33:00
+T-1412,Printer paper jam,Main Building,Room 204,Dennis Cruz,4,Low,Waiting,2026-10-02T04:36:00
+T-1413,Mouse is not responding,Science Building,Faculty Room,Juan Castillo,4,Low,Waiting,2026-10-02T04:39:00
+T-1414,Password reset needed,IT Building,Lab 1,Juan Santos,3,Normal,Waiting,2026-10-02T04:42:00
+T-1415,Door access card reader not working,Main Building,Registrar,Nina Bautista,2,High,Waiting,2026-10-02T04:45:00
+T-1416,Email account is locked,IT Building,Server Room,Allan Torres,3,Normal,Waiting,2026-10-02T04:48:00
+T-1417,Request to install new software,Library,Front Desk,Mika Villanueva,4,Low,Waiting,2026-10-02T04:51:00
+T-1418,Printer paper jam,IT Building,Lab 2,Prof. Rivera,3,Normal,Waiting,2026-10-02T04:54:00
+T-1419,Email account is locked,IT Building,Server Room,Grace Navarro,1,Urgent,Waiting,2026-10-02T04:57:00
+T-1420,Biometric attendance is not scanning,Library,Front Desk,Prof. Navarro,2,High,Waiting,2026-10-02T05:00:00
+T-1421,Request to install new software,Main Building,Room 204,Ramon Reyes,4,Low,Waiting,2026-10-02T05:03:00
+T-1422,Email account is locked,IT Building,Lab 1,Prof. Castillo,2,High,Waiting,2026-10-02T05:06:00
+T-1423,CCTV camera is offline,Science Building,Room 310,Prof. Flores,2,High,Waiting,2026-10-02T05:09:00
+T-1424,No internet connection,Main Building,Admissions,Prof. Cruz,1,Urgent,Waiting,2026-10-02T05:12:00
+T-1425,Server is down,Library,Reading Area,Prof. Navarro,1,Urgent,Waiting,2026-10-02T05:15:00
+T-1426,Request to install new software,Science Building,Room 305,Dennis Ramos,4,Low,Waiting,2026-10-02T05:18:00
+T-1427,Wi-Fi is very slow,IT Building,Lab 1,Jose Lopez,3,Normal,Waiting,2026-10-02T05:21:00
+T-1428,CCTV camera is offline,Library,Front Desk,Prof. Navarro,2,High,Waiting,2026-10-02T05:24:00
+T-1429,Printer is out of toner,Science Building,Faculty Room,Prof. Cruz,3,Normal,Waiting,2026-10-02T05:27:00
+T-1430,Printer paper jam,Library,Reading Area,Prof. Torres,4,Low,Waiting,2026-10-02T05:30:00
+T-1431,Wi-Fi is very slow,Clinic,Clinic Office,Joel Ramos,3,Normal,Waiting,2026-10-02T05:33:00
+T-1432,Monitor keeps flickering,Main Building,Guidance Office,Carla Flores,3,Normal,Waiting,2026-10-02T05:36:00
+T-1433,Wi-Fi is very slow,Main Building,Registrar,Miguel Bautista,2,High,Waiting,2026-10-02T05:39:00
+T-1434,Cannot log in to the school portal,IT Building,Lab 2,Prof. Dela Cruz,3,Normal,Waiting,2026-10-02T05:42:00
+T-1435,Wi-Fi is very slow,Library,Reading Area,Prof. Mendoza,3,Normal,Waiting,2026-10-02T05:45:00
+T-1436,Wi-Fi is very slow,Clinic,Clinic Office,Prof. Castillo,3,Normal,Waiting,2026-10-02T05:48:00
+T-1437,Email account is locked,Science Building,Room 305,Juan Mendoza,3,Normal,Waiting,2026-10-02T05:51:00
+T-1438,Fire alarm panel shows a fault,Library,Front Desk,Jenny Mendoza,1,Urgent,Waiting,2026-10-02T05:54:00
+T-1439,Server is down,Library,Front Desk,Prof. Pascual,2,High,Waiting,2026-10-02T05:57:00
+T-1440,Fire alarm panel shows a fault,IT Building,Lab 3,Bea Garcia,1,Urgent,Waiting,2026-10-02T06:00:00
+T-1441,Cannot log in to the school portal,Clinic,Clinic Office,Allan Dela Cruz,3,Normal,Waiting,2026-10-02T06:03:00
+T-1442,Biometric attendance is not scanning,Science Building,Faculty Room,Paolo Santos,2,High,Waiting,2026-10-02T06:06:00
+T-1443,Keyboard keys not working,Science Building,Room 310,Rhea Ramos,4,Low,Waiting,2026-10-02T06:09:00
+T-1444,Mouse is not responding,Clinic,Clinic Office,Ana Santos,3,Normal,Waiting,2026-10-02T06:12:00
+T-1445,Biometric attendance is not scanning,Clinic,Clinic Office,Prof. Mendoza,3,Normal,Waiting,2026-10-02T06:15:00
+T-1446,No internet connection,Science Building,Room 310,Maria Cruz,1,Urgent,Waiting,2026-10-02T06:18:00
+T-1447,Extension cord needed,Science Building,Room 305,Prof. Reyes,4,Low,Waiting,2026-10-02T06:21:00
+T-1448,Keyboard keys not working,Science Building,Room 305,Prof. Mendoza,4,Low,Waiting,2026-10-02T06:24:00
+T-1449,Request to install new software,Clinic,Clinic Office,Prof. Dela Cruz,4,Low,Waiting,2026-10-02T06:27:00
+T-1450,Cannot log in to the school portal,Library,Reading Area,Prof. Bautista,4,Low,Waiting,2026-10-02T06:30:00
+T-1451,Cannot log in to the school portal,Library,Front Desk,Paolo Santos,3,Normal,Waiting,2026-10-02T06:33:00
+T-1452,Wi-Fi is very slow,IT Building,Lab 1,Prof. Reyes,3,Normal,Waiting,2026-10-02T06:36:00
+T-1453,No internet connection,Library,Front Desk,Jose Aquino,1,Urgent,Waiting,2026-10-02T06:39:00
+T-1454,No internet connection,IT Building,Server Room,Liza Garcia,1,Urgent,Waiting,2026-10-02T06:42:00
+T-1455,Mouse is not responding,IT Building,Lab 2,Prof. Santos,4,Low,Waiting,2026-10-02T06:45:00
+T-1456,Biometric attendance is not scanning,Main Building,Guidance Office,Jenny Mendoza,4,Low,Waiting,2026-10-02T06:48:00
+T-1457,Keyboard keys not working,IT Building,Lab 2,Rhea Dela Cruz,4,Low,Waiting,2026-10-02T06:51:00
+T-1458,Request to install new software,IT Building,Lab 1,Maria Flores,3,Normal,Waiting,2026-10-02T06:54:00
+T-1459,Request to install new software,Library,Reading Area,Jose Dela Cruz,4,Low,Waiting,2026-10-02T06:57:00
+T-1460,Smart TV will not connect,Science Building,Room 310,Bea Flores,3,Normal,Waiting,2026-10-02T07:00:00
+T-1461,Fire alarm panel shows a fault,Science Building,Faculty Room,Carlo Castillo,1,Urgent,Waiting,2026-10-02T07:03:00
+T-1462,Extension cord needed,Clinic,Clinic Office,Nina Villanueva,4,Low,Waiting,2026-10-02T07:06:00
+T-1463,Password reset needed,Main Building,Accounting Office,Joel Garcia,3,Normal,Waiting,2026-10-02T07:09:00
+T-1464,Projector shows no image,Science Building,Faculty Room,Ramon Lopez,2,High,Waiting,2026-10-02T07:12:00
+T-1465,Server is down,IT Building,Lab 2,Prof. Ramos,1,Urgent,Waiting,2026-10-02T07:15:00
+T-1466,Cannot log in to the school portal,Clinic,Clinic Office,Allan Ramos,3,Normal,Waiting,2026-10-02T07:18:00
+T-1467,Wi-Fi is very slow,Library,Front Desk,Grace Flores,4,Low,Waiting,2026-10-02T07:21:00
+T-1468,No internet connection,Science Building,Faculty Room,Jenny Flores,1,Urgent,Waiting,2026-10-02T07:24:00
+T-1469,Monitor keeps flickering,IT Building,Lab 3,Prof. Reyes,3,Normal,Waiting,2026-10-02T07:27:00
+T-1470,Server is down,IT Building,Lab 1,Prof. Torres,1,Urgent,Waiting,2026-10-02T07:30:00
+T-1471,Smart TV will not connect,Library,Front Desk,Prof. Reyes,3,Normal,Waiting,2026-10-02T07:33:00
+T-1472,Door access card reader not working,Science Building,Faculty Room,Carla Bautista,2,High,Waiting,2026-10-02T07:36:00
+T-1473,Password reset needed,Science Building,Room 305,Prof. Pascual,3,Normal,Waiting,2026-10-02T07:39:00
+T-1474,Server is down,Library,Front Desk,Bea Garcia,1,Urgent,Waiting,2026-10-02T07:42:00
+T-1475,No internet connection,Main Building,Admissions,Ana Navarro,1,Urgent,Waiting,2026-10-02T07:45:00
+T-1476,Speakers have no sound,Library,Front Desk,Mika Castillo,2,High,Waiting,2026-10-02T07:48:00
+T-1477,Cannot log in to the school portal,Main Building,Registrar,Mika Lopez,3,Normal,Waiting,2026-10-02T07:51:00
+T-1478,Printer paper jam,Main Building,Registrar,Joel Bautista,4,Low,Waiting,2026-10-02T07:54:00
+T-1479,Printer is out of toner,Main Building,Room 204,Jose Dela Cruz,3,Normal,Waiting,2026-10-02T07:57:00
+T-1480,Email account is locked,Main Building,Room 204,Ana Castillo,2,High,Waiting,2026-10-02T08:00:00
+T-1481,Fire alarm panel shows a fault,Science Building,Room 305,Prof. Lopez,1,Urgent,Waiting,2026-10-02T08:03:00
+T-1482,CCTV camera is offline,Clinic,Clinic Office,Grace Garcia,2,High,Waiting,2026-10-02T08:06:00
+T-1483,Smart TV will not connect,Main Building,Room 204,Jenny Mendoza,3,Normal,Waiting,2026-10-02T08:09:00
+T-1484,Mouse is not responding,Clinic,Clinic Office,Miguel Flores,4,Low,Waiting,2026-10-02T08:12:00
+T-1485,Monitor keeps flickering,Main Building,Registrar,Prof. Garcia,3,Normal,Waiting,2026-10-02T08:15:00
+T-1486,Fire alarm panel shows a fault,Library,Front Desk,Nina Santos,1,Urgent,Waiting,2026-10-02T08:18:00
+T-1487,Printer is out of toner,Main Building,Room 101,Miguel Cruz,3,Normal,Waiting,2026-10-02T08:21:00
+T-1488,CCTV camera is offline,Library,Reading Area,Prof. Garcia,2,High,Waiting,2026-10-02T08:24:00
+T-1489,Extension cord needed,Clinic,Clinic Office,Bea Aquino,4,Low,Waiting,2026-10-02T08:27:00
+T-1490,CCTV camera is offline,Library,Front Desk,Jose Mendoza,2,High,Waiting,2026-10-02T08:30:00
+T-1491,Wi-Fi is very slow,Clinic,Clinic Office,Mika Aquino,3,Normal,Waiting,2026-10-02T08:33:00
+T-1492,CCTV camera is offline,Main Building,Accounting Office,Dennis Ramos,2,High,Waiting,2026-10-02T08:36:00
+T-1493,Fire alarm panel shows a fault,Main Building,Admissions,Bea Aquino,1,Urgent,Waiting,2026-10-02T08:39:00
+T-1494,Monitor keeps flickering,Clinic,Clinic Office,Nina Aquino,3,Normal,Waiting,2026-10-02T08:42:00
+T-1495,Email account is locked,Science Building,Room 310,Dennis Ramos,2,High,Waiting,2026-10-02T08:45:00
+T-1496,Door access card reader not working,Library,Front Desk,Prof. Reyes,2,High,Waiting,2026-10-02T08:48:00
+T-1497,Fire alarm panel shows a fault,Science Building,Room 305,Ramon Navarro,1,Urgent,Waiting,2026-10-02T08:51:00
+T-1498,Monitor keeps flickering,Clinic,Clinic Office,Dennis Garcia,3,Normal,Waiting,2026-10-02T08:54:00
+T-1499,Projector shows no image,Science Building,Room 305,Ana Cruz,3,Normal,Waiting,2026-10-02T08:57:00
+T-1500,No internet connection,Science Building,Room 310,Prof. Santos,1,Urgent,Waiting,2026-10-02T09:00:00
+T-1501,Fire alarm panel shows a fault,Main Building,Guidance Office,Prof. Ramos,1,Urgent,Waiting,2026-10-02T09:03:00
+T-1502,Computer will not turn on,IT Building,Lab 1,Mark Santos,2,High,Waiting,2026-10-02T09:06:00
+T-1503,Wi-Fi is very slow,Science Building,Room 310,Mika Bautista,3,Normal,Waiting,2026-10-02T09:09:00
+T-1504,No internet connection,IT Building,Lab 2,Nina Castillo,1,Urgent,Waiting,2026-10-02T09:12:00
+T-1505,Fire alarm panel shows a fault,Science Building,Faculty Room,Prof. Villanueva,1,Urgent,Waiting,2026-10-02T09:15:00
+T-1506,Fire alarm panel shows a fault,Main Building,Registrar,Prof. Santos,1,Urgent,Waiting,2026-10-02T09:18:00
+T-1507,Cannot log in to the school portal,IT Building,Lab 1,Mark Garcia,2,High,Waiting,2026-10-02T09:21:00
+T-1508,Printer is out of toner,Science Building,Room 305,Mark Mendoza,3,Normal,Waiting,2026-10-02T09:24:00
+T-1509,Extension cord needed,Clinic,Clinic Office,Maria Lopez,4,Low,Waiting,2026-10-02T09:27:00
+T-1510,Fire alarm panel shows a fault,Science Building,Faculty Room,Dennis Lopez,1,Urgent,Waiting,2026-10-02T09:30:00
+T-1511,Speakers have no sound,Clinic,Clinic Office,Grace Dela Cruz,3,Normal,Waiting,2026-10-02T09:33:00
+T-1512,Computer will not turn on,Library,Front Desk,Carlo Garcia,2,High,Waiting,2026-10-02T09:36:00
+T-1513,Student records system is not loading,Clinic,Clinic Office,Rhea Villanueva,1,Urgent,Waiting,2026-10-02T09:39:00
+T-1514,Door access card reader not working,Science Building,Faculty Room,Ana Rivera,3,Normal,Waiting,2026-10-02T09:42:00
+T-1515,Biometric attendance is not scanning,IT Building,Lab 3,Prof. Reyes,3,Normal,Waiting,2026-10-02T09:45:00
+T-1516,CCTV camera is offline,Clinic,Clinic Office,Dennis Castillo,2,High,Waiting,2026-10-02T09:48:00
+T-1517,Extension cord needed,IT Building,Lab 1,Grace Villanueva,4,Low,Waiting,2026-10-02T09:51:00
+T-1518,Email account is locked,Main Building,Accounting Office,Allan Garcia,3,Normal,Waiting,2026-10-02T09:54:00
+T-1519,Door access card reader not working,Library,Reading Area,Prof. Castillo,2,High,Waiting,2026-10-02T09:57:00
+T-1520,Request to install new software,IT Building,Server Room,Mika Dela Cruz,4,Low,Waiting,2026-10-02T10:00:00
+T-1521,Student records system is not loading,Main Building,Registrar,Ana Dela Cruz,1,Urgent,Waiting,2026-10-02T10:03:00
+T-1522,Speakers have no sound,Clinic,Clinic Office,Prof. Reyes,3,Normal,Waiting,2026-10-02T10:06:00
+T-1523,Server is down,Clinic,Clinic Office,Juan Ramos,1,Urgent,Waiting,2026-10-02T10:09:00
+T-1524,Door access card reader not working,Main Building,Room 204,Rhea Lopez,2,High,Waiting,2026-10-02T10:12:00
+T-1525,Biometric attendance is not scanning,Science Building,Faculty Room,Miguel Ramos,3,Normal,Waiting,2026-10-02T10:15:00
+T-1526,Smart TV will not connect,Library,Reading Area,Jose Rivera,3,Normal,Waiting,2026-10-02T10:18:00
+T-1527,Request to install new software,Science Building,Room 310,Jose Mendoza,4,Low,Waiting,2026-10-02T10:21:00
+T-1528,Biometric attendance is not scanning,Science Building,Room 305,Prof. Dela Cruz,3,Normal,Waiting,2026-10-02T10:24:00
+T-1529,Mouse is not responding,Science Building,Room 305,Allan Santos,4,Low,Waiting,2026-10-02T10:27:00
+T-1530,Keyboard keys not working,Main Building,Room 204,Juan Ramos,4,Low,Waiting,2026-10-02T10:30:00
+T-1531,Student records system is not loading,IT Building,Server Room,Ramon Reyes,1,Urgent,Waiting,2026-10-02T10:33:00
+T-1532,CCTV camera is offline,Library,Reading Area,Carlo Garcia,2,High,Waiting,2026-10-02T10:36:00
+T-1533,Fire alarm panel shows a fault,Clinic,Clinic Office,Prof. Villanueva,1,Urgent,Waiting,2026-10-02T10:39:00
+T-1534,CCTV camera is offline,Main Building,Registrar,Jenny Santos,2,High,Waiting,2026-10-02T10:42:00
+T-1535,Student records system is not loading,Main Building,Admissions,Dennis Villanueva,1,Urgent,Waiting,2026-10-02T10:45:00
+T-1536,Cannot log in to the school portal,IT Building,Lab 2,Prof. Torres,3,Normal,Waiting,2026-10-02T10:48:00
+T-1537,Speakers have no sound,Library,Reading Area,Joel Torres,3,Normal,Waiting,2026-10-02T10:51:00
+T-1538,Student records system is not loading,Science Building,Room 305,Ramon Dela Cruz,2,High,Waiting,2026-10-02T10:54:00
+T-1539,Computer will not turn on,Clinic,Clinic Office,Joel Torres,2,High,Waiting,2026-10-02T10:57:00
+T-1540,Smart TV will not connect,Library,Front Desk,Prof. Torres,2,High,Waiting,2026-10-02T11:00:00
+T-1541,Fire alarm panel shows a fault,Science Building,Room 305,Carlo Aquino,1,Urgent,Waiting,2026-10-02T11:03:00
+T-1542,Printer paper jam,Main Building,Admissions,Prof. Torres,3,Normal,Waiting,2026-10-02T11:06:00
+T-1543,CCTV camera is offline,Library,Front Desk,Jenny Aquino,2,High,Waiting,2026-10-02T11:09:00
+T-1544,Door access card reader not working,Science Building,Room 305,Juan Mendoza,2,High,Waiting,2026-10-02T11:12:00
+T-1545,No internet connection,IT Building,Lab 2,Liza Mendoza,2,High,Waiting,2026-10-02T11:15:00
+T-1546,Student records system is not loading,Science Building,Room 305,Jenny Aquino,1,Urgent,Waiting,2026-10-02T11:18:00
+T-1547,Request to install new software,Clinic,Clinic Office,Prof. Mendoza,4,Low,Waiting,2026-10-02T11:21:00
+T-1548,Smart TV will not connect,Main Building,Registrar,Mika Lopez,3,Normal,Waiting,2026-10-02T11:24:00
+T-1549,Server is down,Main Building,Room 204,Carla Torres,1,Urgent,Waiting,2026-10-02T11:27:00
+T-1550,Smart TV will not connect,Clinic,Clinic Office,Liza Reyes,3,Normal,Waiting,2026-10-02T11:30:00
+T-1551,CCTV camera is offline,Science Building,Room 305,Prof. Torres,2,High,Waiting,2026-10-02T11:33:00
+T-1552,Email account is locked,IT Building,Server Room,Grace Aquino,2,High,Waiting,2026-10-02T11:36:00
+T-1553,Keyboard keys not working,Science Building,Faculty Room,Prof. Dela Cruz,4,Low,Waiting,2026-10-02T11:39:00
+T-1554,Request to install new software,Clinic,Clinic Office,Mark Santos,4,Low,Waiting,2026-10-02T11:42:00
+T-1555,Password reset needed,Science Building,Room 305,Miguel Cruz,3,Normal,Waiting,2026-10-02T11:45:00
+T-1556,Speakers have no sound,Main Building,Registrar,Jose Castillo,3,Normal,Waiting,2026-10-02T11:48:00
+T-1557,Smart TV will not connect,Library,Front Desk,Dennis Cruz,3,Normal,Waiting,2026-10-02T11:51:00
+T-1558,Server is down,Science Building,Room 310,Mark Cruz,1,Urgent,Waiting,2026-10-02T11:54:00
+T-1559,Server is down,Science Building,Faculty Room,Prof. Dela Cruz,1,Urgent,Waiting,2026-10-02T11:57:00
+T-1560,Student records system is not loading,Main Building,Accounting Office,Prof. Villanueva,1,Urgent,Waiting,2026-10-02T12:00:00
+T-1561,Fire alarm panel shows a fault,Science Building,Room 310,Prof. Garcia,1,Urgent,Waiting,2026-10-02T12:03:00
+T-1562,Server is down,Library,Reading Area,Prof. Santos,1,Urgent,Waiting,2026-10-02T12:06:00
+T-1563,Email account is locked,Science Building,Room 310,Mark Villanueva,1,Urgent,Waiting,2026-10-02T12:09:00
+T-1564,Keyboard keys not working,Library,Front Desk,Carlo Garcia,4,Low,Waiting,2026-10-02T12:12:00
+T-1565,Speakers have no sound,Main Building,Guidance Office,Bea Santos,3,Normal,Waiting,2026-10-02T12:15:00
+T-1566,CCTV camera is offline,Clinic,Clinic Office,Grace Rivera,2,High,Waiting,2026-10-02T12:18:00
+T-1567,Wi-Fi is very slow,Main Building,Room 101,Prof. Lopez,3,Normal,Waiting,2026-10-02T12:21:00
+T-1568,No internet connection,Library,Reading Area,Maria Mendoza,1,Urgent,Waiting,2026-10-02T12:24:00
+T-1569,Email account is locked,IT Building,Lab 2,Prof. Bautista,2,High,Waiting,2026-10-02T12:27:00
+T-1570,Projector shows no image,IT Building,Lab 2,Joel Cruz,2,High,Waiting,2026-10-02T12:30:00
+T-1571,Request to install new software,Library,Front Desk,Bea Ramos,4,Low,Waiting,2026-10-02T12:33:00
+T-1572,Request to install new software,Science Building,Faculty Room,Bea Reyes,4,Low,Waiting,2026-10-02T12:36:00
+T-1573,Student records system is not loading,Science Building,Room 310,Prof. Torres,1,Urgent,Waiting,2026-10-02T12:39:00
+T-1574,Extension cord needed,Clinic,Clinic Office,Prof. Dela Cruz,4,Low,Waiting,2026-10-02T12:42:00
+T-1575,Printer is out of toner,Main Building,Accounting Office,Grace Rivera,3,Normal,Waiting,2026-10-02T12:45:00
+T-1576,Monitor keeps flickering,Library,Front Desk,Paolo Lopez,3,Normal,Waiting,2026-10-02T12:48:00
+T-1577,CCTV camera is offline,IT Building,Lab 2,Prof. Santos,2,High,Waiting,2026-10-02T12:51:00
+T-1578,Keyboard keys not working,Science Building,Room 305,Carlo Cruz,4,Low,Waiting,2026-10-02T12:54:00
+T-1579,Printer is out of toner,Science Building,Room 305,Liza Navarro,3,Normal,Waiting,2026-10-02T12:57:00
+T-1580,Computer will not turn on,Main Building,Registrar,Prof. Santos,2,High,Waiting,2026-10-02T13:00:00
+T-1581,Keyboard keys not working,Science Building,Room 305,Joel Garcia,4,Low,Waiting,2026-10-02T13:03:00
+T-1582,Printer is out of toner,Main Building,Room 101,Juan Santos,3,Normal,Waiting,2026-10-02T13:06:00
+T-1583,Student records system is not loading,Main Building,Accounting Office,Miguel Castillo,1,Urgent,Waiting,2026-10-02T13:09:00
+T-1584,No internet connection,IT Building,Server Room,Ana Bautista,1,Urgent,Waiting,2026-10-02T13:12:00
+T-1585,Password reset needed,IT Building,Server Room,Liza Aquino,3,Normal,Waiting,2026-10-02T13:15:00
+T-1586,Email account is locked,Clinic,Clinic Office,Jose Torres,2,High,Waiting,2026-10-02T13:18:00
+T-1587,Computer will not turn on,Science Building,Faculty Room,Joel Bautista,2,High,Waiting,2026-10-02T13:21:00
+T-1588,Fire alarm panel shows a fault,Main Building,Accounting Office,Mark Lopez,1,Urgent,Waiting,2026-10-02T13:24:00
+T-1589,Projector shows no image,IT Building,Lab 3,Allan Torres,1,Urgent,Waiting,2026-10-02T13:27:00
+T-1590,Printer paper jam,Clinic,Clinic Office,Prof. Villanueva,4,Low,Waiting,2026-10-02T13:30:00
+T-1591,Printer paper jam,Science Building,Faculty Room,Dennis Dela Cruz,4,Low,Waiting,2026-10-02T13:33:00
+T-1592,Door access card reader not working,Science Building,Room 310,Mark Bautista,2,High,Waiting,2026-10-02T13:36:00
+T-1593,Extension cord needed,Science Building,Room 310,Prof. Rivera,4,Low,Waiting,2026-10-02T13:39:00
+T-1594,Door access card reader not working,Main Building,Admissions,Mark Cruz,2,High,Waiting,2026-10-02T13:42:00
+T-1595,Biometric attendance is not scanning,Clinic,Clinic Office,Prof. Dela Cruz,3,Normal,Waiting,2026-10-02T13:45:00
+T-1596,Wi-Fi is very slow,Clinic,Clinic Office,Ana Cruz,3,Normal,Waiting,2026-10-02T13:48:00
+T-1597,Monitor keeps flickering,Library,Front Desk,Prof. Lopez,3,Normal,Waiting,2026-10-02T13:51:00
+T-1598,Projector shows no image,Science Building,Faculty Room,Grace Mendoza,2,High,Waiting,2026-10-02T13:54:00
+T-1599,Door access card reader not working,Science Building,Room 305,Carlo Villanueva,2,High,Waiting,2026-10-02T13:57:00
+T-1600,No internet connection,Library,Front Desk,Liza Flores,1,Urgent,Waiting,2026-10-02T14:00:00
+T-1601,CCTV camera is offline,Clinic,Clinic Office,Jose Mendoza,2,High,Waiting,2026-10-02T14:03:00
+T-1602,Mouse is not responding,Main Building,Registrar,Dennis Aquino,4,Low,Waiting,2026-10-02T14:06:00
+T-1603,Fire alarm panel shows a fault,Science Building,Faculty Room,Dennis Flores,1,Urgent,Waiting,2026-10-02T14:09:00
+T-1604,Projector shows no image,Science Building,Faculty Room,Miguel Castillo,2,High,Waiting,2026-10-02T14:12:00
+T-1605,Printer paper jam,Science Building,Faculty Room,Dennis Torres,4,Low,Waiting,2026-10-02T14:15:00
+T-1606,Biometric attendance is not scanning,Main Building,Admissions,Miguel Flores,3,Normal,Waiting,2026-10-02T14:18:00
+T-1607,No internet connection,Main Building,Room 101,Jose Torres,1,Urgent,Waiting,2026-10-02T14:21:00
+T-1608,Extension cord needed,Clinic,Clinic Office,Ana Lopez,4,Low,Waiting,2026-10-02T14:24:00
+T-1609,Cannot log in to the school portal,Science Building,Room 305,Miguel Reyes,3,Normal,Waiting,2026-10-02T14:27:00
+T-1610,No internet connection,Main Building,Guidance Office,Ramon Pascual,1,Urgent,Waiting,2026-10-02T14:30:00
+T-1611,Biometric attendance is not scanning,Main Building,Room 101,Prof. Pascual,3,Normal,Waiting,2026-10-02T14:33:00
+T-1612,Server is down,Library,Front Desk,Dennis Garcia,1,Urgent,Waiting,2026-10-02T14:36:00
+T-1613,Extension cord needed,Library,Reading Area,Ramon Rivera,4,Low,Waiting,2026-10-02T14:39:00
+T-1614,Cannot log in to the school portal,IT Building,Lab 2,Ramon Rivera,4,Low,Waiting,2026-10-02T14:42:00
+T-1615,CCTV camera is offline,Main Building,Registrar,Prof. Santos,3,Normal,Waiting,2026-10-02T14:45:00
+T-1616,Printer paper jam,Main Building,Guidance Office,Prof. Cruz,4,Low,Waiting,2026-10-02T14:48:00
+T-1617,Smart TV will not connect,Main Building,Room 101,Prof. Bautista,3,Normal,Waiting,2026-10-02T14:51:00
+T-1618,Door access card reader not working,Main Building,Registrar,Carla Navarro,2,High,Waiting,2026-10-02T14:54:00
+T-1619,Mouse is not responding,Main Building,Room 101,Bea Mendoza,4,Low,Waiting,2026-10-02T14:57:00
+T-1620,Email account is locked,Library,Reading Area,Paolo Castillo,3,Normal,Waiting,2026-10-02T15:00:00
+T-1621,Speakers have no sound,Science Building,Room 310,Rhea Lopez,3,Normal,Waiting,2026-10-02T15:03:00
+T-1622,No internet connection,Main Building,Room 204,Liza Dela Cruz,2,High,Waiting,2026-10-02T15:06:00
+T-1623,CCTV camera is offline,Science Building,Room 305,Mika Reyes,2,High,Waiting,2026-10-02T15:09:00
+T-1624,Cannot log in to the school portal,Main Building,Registrar,Prof. Bautista,3,Normal,Waiting,2026-10-02T15:12:00
+T-1625,Password reset needed,Main Building,Registrar,Miguel Pascual,3,Normal,Waiting,2026-10-02T15:15:00
+T-1626,Printer is out of toner,Science Building,Room 310,Joel Ramos,3,Normal,Waiting,2026-10-02T15:18:00
+T-1627,No internet connection,Main Building,Guidance Office,Prof. Bautista,1,Urgent,Waiting,2026-10-02T15:21:00
+T-1628,Cannot log in to the school portal,IT Building,Lab 2,Ana Lopez,3,Normal,Waiting,2026-10-02T15:24:00
+T-1629,Keyboard keys not working,Science Building,Faculty Room,Maria Cruz,4,Low,Waiting,2026-10-02T15:27:00
+T-1630,Wi-Fi is very slow,IT Building,Lab 1,Mark Lopez,3,Normal,Waiting,2026-10-02T15:30:00
+T-1631,Speakers have no sound,Clinic,Clinic Office,Grace Reyes,3,Normal,Waiting,2026-10-02T15:33:00
+T-1632,Keyboard keys not working,Science Building,Faculty Room,Prof. Villanueva,4,Low,Waiting,2026-10-02T15:36:00
+T-1633,Password reset needed,Science Building,Faculty Room,Liza Garcia,3,Normal,Waiting,2026-10-02T15:39:00
+T-1634,Speakers have no sound,Clinic,Clinic Office,Dennis Navarro,2,High,Waiting,2026-10-02T15:42:00
+T-1635,Printer paper jam,Library,Front Desk,Rhea Torres,4,Low,Waiting,2026-10-02T15:45:00
+T-1636,Smart TV will not connect,Library,Front Desk,Carlo Reyes,3,Normal,Waiting,2026-10-02T15:48:00
+T-1637,Cannot log in to the school portal,Main Building,Registrar,Juan Dela Cruz,3,Normal,Waiting,2026-10-02T15:51:00
+T-1638,Printer is out of toner,Library,Front Desk,Allan Reyes,3,Normal,Waiting,2026-10-02T15:54:00
+T-1639,CCTV camera is offline,Main Building,Room 101,Ramon Lopez,2,High,Waiting,2026-10-02T15:57:00
+T-1640,Printer is out of toner,Science Building,Room 310,Joel Lopez,4,Low,Waiting,2026-10-02T16:00:00
+T-1641,Smart TV will not connect,Clinic,Clinic Office,Prof. Ramos,3,Normal,Waiting,2026-10-02T16:03:00
+T-1642,Mouse is not responding,IT Building,Lab 3,Mika Ramos,4,Low,Waiting,2026-10-02T16:06:00
+T-1643,Biometric attendance is not scanning,Main Building,Admissions,Paolo Ramos,3,Normal,Waiting,2026-10-02T16:09:00
+T-1644,Email account is locked,Science Building,Room 305,Mark Villanueva,2,High,Waiting,2026-10-02T16:12:00
+T-1645,Fire alarm panel shows a fault,Science Building,Room 305,Prof. Reyes,2,High,Waiting,2026-10-02T16:15:00
+T-1646,Projector shows no image,Library,Front Desk,Nina Lopez,2,High,Waiting,2026-10-02T16:18:00
+T-1647,Monitor keeps flickering,Science Building,Room 305,Miguel Villanueva,3,Normal,Waiting,2026-10-02T16:21:00
+T-1648,Extension cord needed,Library,Front Desk,Prof. Pascual,4,Low,Waiting,2026-10-02T16:24:00
+T-1649,Smart TV will not connect,Library,Reading Area,Prof. Santos,3,Normal,Waiting,2026-10-02T16:27:00
+T-1650,Printer is out of toner,Main Building,Registrar,Liza Flores,3,Normal,Waiting,2026-10-02T16:30:00
+T-1651,Fire alarm panel shows a fault,Library,Front Desk,Bea Pascual,1,Urgent,Waiting,2026-10-02T16:33:00
+T-1652,Request to install new software,IT Building,Server Room,Liza Cruz,4,Low,Waiting,2026-10-02T16:36:00
+T-1653,Monitor keeps flickering,Clinic,Clinic Office,Juan Cruz,3,Normal,Waiting,2026-10-02T16:39:00
+T-1654,Request to install new software,Main Building,Room 101,Liza Pascual,4,Low,Waiting,2026-10-02T16:42:00
+T-1655,Request to install new software,IT Building,Lab 3,Prof. Garcia,4,Low,Waiting,2026-10-02T16:45:00
+T-1656,Speakers have no sound,Science Building,Room 305,Prof. Castillo,4,Low,Waiting,2026-10-02T16:48:00
+T-1657,Monitor keeps flickering,Main Building,Registrar,Jenny Ramos,3,Normal,Waiting,2026-10-02T16:51:00
+T-1658,Student records system is not loading,Library,Reading Area,Prof. Torres,1,Urgent,Waiting,2026-10-02T16:54:00
+T-1659,Projector shows no image,Science Building,Room 310,Prof. Lopez,2,High,Waiting,2026-10-02T16:57:00
+T-1660,Cannot log in to the school portal,IT Building,Lab 2,Joel Pascual,4,Low,Waiting,2026-10-02T17:00:00
+T-1661,Smart TV will not connect,Library,Front Desk,Prof. Mendoza,4,Low,Waiting,2026-10-02T17:03:00
+T-1662,Email account is locked,Main Building,Room 101,Maria Cruz,2,High,Waiting,2026-10-02T17:06:00
+T-1663,Email account is locked,Science Building,Room 310,Ramon Villanueva,2,High,Waiting,2026-10-02T17:09:00
+T-1664,Smart TV will not connect,Science Building,Faculty Room,Jose Dela Cruz,3,Normal,Waiting,2026-10-02T17:12:00
+T-1665,Monitor keeps flickering,Clinic,Clinic Office,Bea Santos,3,Normal,Waiting,2026-10-02T17:15:00
+T-1666,Fire alarm panel shows a fault,IT Building,Server Room,Rhea Flores,1,Urgent,Waiting,2026-10-02T17:18:00
+T-1667,Password reset needed,Main Building,Room 101,Allan Villanueva,3,Normal,Waiting,2026-10-02T17:21:00
+T-1668,Printer is out of toner,IT Building,Lab 2,Nina Pascual,4,Low,Waiting,2026-10-02T17:24:00
+T-1669,Fire alarm panel shows a fault,Main Building,Accounting Office,Prof. Bautista,1,Urgent,Waiting,2026-10-02T17:27:00
+T-1670,Monitor keeps flickering,Science Building,Room 310,Dennis Flores,3,Normal,Waiting,2026-10-02T17:30:00
+T-1671,Biometric attendance is not scanning,Main Building,Guidance Office,Miguel Reyes,3,Normal,Waiting,2026-10-02T17:33:00
+T-1672,Student records system is not loading,Library,Front Desk,Prof. Santos,1,Urgent,Waiting,2026-10-02T17:36:00
+T-1673,Projector shows no image,Library,Front Desk,Carlo Flores,2,High,Waiting,2026-10-02T17:39:00
+T-1674,Door access card reader not working,Clinic,Clinic Office,Prof. Aquino,2,High,Waiting,2026-10-02T17:42:00
+T-1675,Computer will not turn on,Main Building,Room 204,Miguel Reyes,2,High,Waiting,2026-10-02T17:45:00
+T-1676,Password reset needed,IT Building,Lab 3,Prof. Santos,3,Normal,Waiting,2026-10-02T17:48:00
+T-1677,Student records system is not loading,IT Building,Lab 3,Prof. Bautista,1,Urgent,Waiting,2026-10-02T17:51:00
+T-1678,Monitor keeps flickering,Clinic,Clinic Office,Prof. Mendoza,3,Normal,Waiting,2026-10-02T17:54:00
+T-1679,Student records system is not loading,IT Building,Lab 1,Jose Mendoza,1,Urgent,Waiting,2026-10-02T17:57:00
+T-1680,Password reset needed,Main Building,Guidance Office,Carla Santos,3,Normal,Waiting,2026-10-02T18:00:00
+T-1681,No internet connection,Library,Reading Area,Prof. Bautista,1,Urgent,Waiting,2026-10-02T18:03:00
+T-1682,Printer is out of toner,Main Building,Room 101,Paolo Aquino,4,Low,Waiting,2026-10-02T18:06:00
+T-1683,Printer paper jam,IT Building,Lab 3,Prof. Lopez,4,Low,Waiting,2026-10-02T18:09:00
+T-1684,Projector shows no image,Library,Reading Area,Ramon Navarro,1,Urgent,Waiting,2026-10-02T18:12:00
+T-1685,Printer is out of toner,Library,Front Desk,Bea Garcia,3,Normal,Waiting,2026-10-02T18:15:00
+T-1686,Student records system is not loading,Library,Reading Area,Paolo Lopez,2,High,Waiting,2026-10-02T18:18:00
+T-1687,Fire alarm panel shows a fault,Science Building,Faculty Room,Prof. Garcia,1,Urgent,Waiting,2026-10-02T18:21:00
+T-1688,Monitor keeps flickering,Clinic,Clinic Office,Paolo Dela Cruz,3,Normal,Waiting,2026-10-02T18:24:00
+T-1689,Printer paper jam,Clinic,Clinic Office,Prof. Villanueva,4,Low,Waiting,2026-10-02T18:27:00
+T-1690,Biometric attendance is not scanning,Library,Reading Area,Grace Mendoza,3,Normal,Waiting,2026-10-02T18:30:00
+T-1691,Server is down,IT Building,Lab 3,Prof. Aquino,1,Urgent,Waiting,2026-10-02T18:33:00
+T-1692,CCTV camera is offline,IT Building,Lab 3,Miguel Garcia,2,High,Waiting,2026-10-02T18:36:00
+T-1693,Speakers have no sound,Library,Front Desk,Liza Santos,3,Normal,Waiting,2026-10-02T18:39:00
+T-1694,Cannot log in to the school portal,IT Building,Lab 1,Prof. Mendoza,3,Normal,Waiting,2026-10-02T18:42:00
+T-1695,Printer paper jam,Main Building,Guidance Office,Prof. Mendoza,4,Low,Waiting,2026-10-02T18:45:00
+T-1696,Monitor keeps flickering,IT Building,Lab 1,Grace Lopez,3,Normal,Waiting,2026-10-02T18:48:00
+T-1697,Fire alarm panel shows a fault,Clinic,Clinic Office,Maria Aquino,1,Urgent,Waiting,2026-10-02T18:51:00
+T-1698,Mouse is not responding,Science Building,Faculty Room,Prof. Reyes,4,Low,Waiting,2026-10-02T18:54:00
+T-1699,Cannot log in to the school portal,Clinic,Clinic Office,Paolo Torres,3,Normal,Waiting,2026-10-02T18:57:00
+T-1700,Password reset needed,Main Building,Room 101,Prof. Bautista,3,Normal,Waiting,2026-10-02T19:00:00
+T-1701,Student records system is not loading,Clinic,Clinic Office,Carla Pascual,1,Urgent,Waiting,2026-10-02T19:03:00
+T-1702,Mouse is not responding,Clinic,Clinic Office,Carlo Mendoza,4,Low,Waiting,2026-10-02T19:06:00
+T-1703,Speakers have no sound,Main Building,Admissions,Mark Aquino,4,Low,Waiting,2026-10-02T19:09:00
+T-1704,Fire alarm panel shows a fault,Science Building,Room 310,Nina Flores,1,Urgent,Waiting,2026-10-02T19:12:00
+T-1705,Student records system is not loading,Main Building,Room 101,Prof. Lopez,1,Urgent,Waiting,2026-10-02T19:15:00
+T-1706,Computer will not turn on,Clinic,Clinic Office,Prof. Ramos,2,High,Waiting,2026-10-02T19:18:00
+T-1707,Fire alarm panel shows a fault,Library,Front Desk,Grace Castillo,1,Urgent,Waiting,2026-10-02T19:21:00
+T-1708,Computer will not turn on,IT Building,Server Room,Maria Flores,2,High,Waiting,2026-10-02T19:24:00
+T-1709,No internet connection,IT Building,Lab 2,Ana Dela Cruz,1,Urgent,Waiting,2026-10-02T19:27:00
+T-1710,Projector shows no image,Clinic,Clinic Office,Jenny Mendoza,2,High,Waiting,2026-10-02T19:30:00
+T-1711,CCTV camera is offline,Clinic,Clinic Office,Allan Ramos,2,High,Waiting,2026-10-02T19:33:00
+T-1712,Projector shows no image,Library,Front Desk,Bea Pascual,2,High,Waiting,2026-10-02T19:36:00
+T-1713,Mouse is not responding,Science Building,Room 310,Liza Reyes,4,Low,Waiting,2026-10-02T19:39:00
+T-1714,Student records system is not loading,IT Building,Lab 3,Mika Santos,1,Urgent,Waiting,2026-10-02T19:42:00
+T-1715,Extension cord needed,Clinic,Clinic Office,Prof. Garcia,4,Low,Waiting,2026-10-02T19:45:00
+T-1716,Password reset needed,Main Building,Admissions,Prof. Villanueva,2,High,Waiting,2026-10-02T19:48:00
+T-1717,Server is down,IT Building,Lab 3,Grace Mendoza,1,Urgent,Waiting,2026-10-02T19:51:00
+T-1718,Mouse is not responding,Science Building,Room 310,Rhea Garcia,4,Low,Waiting,2026-10-02T19:54:00
+T-1719,No internet connection,Science Building,Room 305,Prof. Flores,1,Urgent,Waiting,2026-10-02T19:57:00
+T-1720,No internet connection,Main Building,Room 204,Liza Torres,1,Urgent,Waiting,2026-10-02T20:00:00
+T-1721,Password reset needed,Library,Front Desk,Nina Pascual,3,Normal,Waiting,2026-10-02T20:03:00
+T-1722,Request to install new software,Clinic,Clinic Office,Prof. Garcia,4,Low,Waiting,2026-10-02T20:06:00
+T-1723,Printer is out of toner,Library,Front Desk,Carlo Reyes,3,Normal,Waiting,2026-10-02T20:09:00
+T-1724,Monitor keeps flickering,Science Building,Faculty Room,Jenny Dela Cruz,3,Normal,Waiting,2026-10-02T20:12:00
+T-1725,Smart TV will not connect,Library,Reading Area,Dennis Cruz,3,Normal,Waiting,2026-10-02T20:15:00
+T-1726,Biometric attendance is not scanning,Library,Front Desk,Carla Pascual,3,Normal,Waiting,2026-10-02T20:18:00
+T-1727,Biometric attendance is not scanning,Library,Reading Area,Ana Garcia,3,Normal,Waiting,2026-10-02T20:21:00
+T-1728,Computer will not turn on,IT Building,Lab 3,Jose Garcia,1,Urgent,Waiting,2026-10-02T20:24:00
+T-1729,Extension cord needed,Main Building,Accounting Office,Prof. Navarro,4,Low,Waiting,2026-10-02T20:27:00
+T-1730,Cannot log in to the school portal,Library,Reading Area,Miguel Cruz,3,Normal,Waiting,2026-10-02T20:30:00
+T-1731,Request to install new software,Clinic,Clinic Office,Mark Bautista,4,Low,Waiting,2026-10-02T20:33:00
+T-1732,Biometric attendance is not scanning,Library,Front Desk,Grace Reyes,3,Normal,Waiting,2026-10-02T20:36:00
+T-1733,Computer will not turn on,Library,Front Desk,Prof. Torres,2,High,Waiting,2026-10-02T20:39:00
+T-1734,Email account is locked,Clinic,Clinic Office,Prof. Navarro,2,High,Waiting,2026-10-02T20:42:00
+T-1735,Smart TV will not connect,Library,Front Desk,Prof. Mendoza,3,Normal,Waiting,2026-10-02T20:45:00
+T-1736,Printer is out of toner,Library,Reading Area,Prof. Torres,3,Normal,Waiting,2026-10-02T20:48:00
+T-1737,Computer will not turn on,Clinic,Clinic Office,Dennis Cruz,2,High,Waiting,2026-10-02T20:51:00
+T-1738,Server is down,Science Building,Room 310,Mika Ramos,1,Urgent,Waiting,2026-10-02T20:54:00
+T-1739,Student records system is not loading,IT Building,Lab 2,Bea Rivera,1,Urgent,Waiting,2026-10-02T20:57:00
+T-1740,Mouse is not responding,Library,Reading Area,Miguel Santos,4,Low,Waiting,2026-10-02T21:00:00
+T-1741,Student records system is not loading,Science Building,Faculty Room,Paolo Navarro,1,Urgent,Waiting,2026-10-02T21:03:00
+T-1742,Wi-Fi is very slow,Library,Front Desk,Bea Aquino,3,Normal,Waiting,2026-10-02T21:06:00
+T-1743,Request to install new software,Science Building,Room 310,Mika Aquino,3,Normal,Waiting,2026-10-02T21:09:00
+T-1744,Keyboard keys not working,Main Building,Room 204,Paolo Bautista,4,Low,Waiting,2026-10-02T21:12:00
+T-1745,Fire alarm panel shows a fault,Library,Reading Area,Ramon Aquino,1,Urgent,Waiting,2026-10-02T21:15:00
+T-1746,Fire alarm panel shows a fault,Clinic,Clinic Office,Carla Rivera,1,Urgent,Waiting,2026-10-02T21:18:00
+T-1747,Student records system is not loading,IT Building,Server Room,Prof. Navarro,1,Urgent,Waiting,2026-10-02T21:21:00
+T-1748,Request to install new software,Clinic,Clinic Office,Prof. Garcia,4,Low,Waiting,2026-10-02T21:24:00
+T-1749,Keyboard keys not working,Science Building,Room 310,Prof. Garcia,4,Low,Waiting,2026-10-02T21:27:00
+T-1750,Server is down,Library,Reading Area,Prof. Bautista,1,Urgent,Waiting,2026-10-02T21:30:00
+T-1751,Student records system is not loading,IT Building,Lab 2,Rhea Navarro,1,Urgent,Waiting,2026-10-02T21:33:00
+T-1752,Wi-Fi is very slow,Clinic,Clinic Office,Prof. Villanueva,3,Normal,Waiting,2026-10-02T21:36:00
+T-1753,Keyboard keys not working,Science Building,Room 310,Jenny Castillo,4,Low,Waiting,2026-10-02T21:39:00
+T-1754,Server is down,Science Building,Room 305,Carlo Dela Cruz,1,Urgent,Waiting,2026-10-02T21:42:00
+T-1755,Door access card reader not working,Clinic,Clinic Office,Juan Flores,2,High,Waiting,2026-10-02T21:45:00
+T-1756,Printer is out of toner,Science Building,Faculty Room,Paolo Lopez,3,Normal,Waiting,2026-10-02T21:48:00
+T-1757,Email account is locked,Library,Reading Area,Grace Garcia,3,Normal,Waiting,2026-10-02T21:51:00
+T-1758,Student records system is not loading,Science Building,Faculty Room,Nina Torres,1,Urgent,Waiting,2026-10-02T21:54:00
+T-1759,CCTV camera is offline,Clinic,Clinic Office,Juan Dela Cruz,2,High,Waiting,2026-10-02T21:57:00
+T-1760,Printer is out of toner,Library,Reading Area,Paolo Reyes,3,Normal,Waiting,2026-10-02T22:00:00
+T-1761,Projector shows no image,IT Building,Server Room,Carlo Navarro,2,High,Waiting,2026-10-02T22:03:00
+T-1762,No internet connection,Clinic,Clinic Office,Prof. Reyes,1,Urgent,Waiting,2026-10-02T22:06:00
+T-1763,Extension cord needed,IT Building,Lab 1,Mark Bautista,4,Low,Waiting,2026-10-02T22:09:00
+T-1764,Request to install new software,Science Building,Faculty Room,Prof. Dela Cruz,4,Low,Waiting,2026-10-02T22:12:00
+T-1765,CCTV camera is offline,Main Building,Guidance Office,Mika Flores,2,High,Waiting,2026-10-02T22:15:00
+T-1766,Request to install new software,Main Building,Registrar,Allan Lopez,4,Low,Waiting,2026-10-02T22:18:00
+T-1767,Student records system is not loading,Main Building,Registrar,Jose Torres,1,Urgent,Waiting,2026-10-02T22:21:00
+T-1768,Request to install new software,Clinic,Clinic Office,Allan Pascual,4,Low,Waiting,2026-10-02T22:24:00
+T-1769,Printer is out of toner,Library,Reading Area,Maria Villanueva,3,Normal,Waiting,2026-10-02T22:27:00
+T-1770,CCTV camera is offline,Library,Front Desk,Jose Garcia,2,High,Waiting,2026-10-02T22:30:00
+T-1771,Projector shows no image,IT Building,Lab 1,Ana Garcia,2,High,Waiting,2026-10-02T22:33:00
+T-1772,Request to install new software,Main Building,Room 204,Paolo Cruz,4,Low,Waiting,2026-10-02T22:36:00
+T-1773,Fire alarm panel shows a fault,Clinic,Clinic Office,Miguel Bautista,1,Urgent,Waiting,2026-10-02T22:39:00
+T-1774,Biometric attendance is not scanning,Science Building,Room 310,Juan Santos,3,Normal,Waiting,2026-10-02T22:42:00
+T-1775,Student records system is not loading,IT Building,Lab 1,Prof. Pascual,1,Urgent,Waiting,2026-10-02T22:45:00
+T-1776,Cannot log in to the school portal,Library,Front Desk,Rhea Bautista,3,Normal,Waiting,2026-10-02T22:48:00
+T-1777,Server is down,IT Building,Lab 1,Mika Reyes,1,Urgent,Waiting,2026-10-02T22:51:00
+T-1778,Printer paper jam,Main Building,Registrar,Prof. Mendoza,4,Low,Waiting,2026-10-02T22:54:00
+T-1779,Cannot log in to the school portal,Science Building,Faculty Room,Rhea Cruz,3,Normal,Waiting,2026-10-02T22:57:00
+T-1780,Email account is locked,Science Building,Room 305,Mark Villanueva,2,High,Waiting,2026-10-02T23:00:00
+T-1781,Monitor keeps flickering,Clinic,Clinic Office,Mark Garcia,3,Normal,Waiting,2026-10-02T23:03:00
+T-1782,Fire alarm panel shows a fault,IT Building,Lab 2,Carlo Castillo,1,Urgent,Waiting,2026-10-02T23:06:00
+T-1783,Biometric attendance is not scanning,Library,Reading Area,Prof. Santos,3,Normal,Waiting,2026-10-02T23:09:00
+T-1784,Speakers have no sound,Library,Reading Area,Dennis Cruz,3,Normal,Waiting,2026-10-02T23:12:00
+T-1785,Speakers have no sound,Clinic,Clinic Office,Mika Villanueva,3,Normal,Waiting,2026-10-02T23:15:00
+T-1786,Server is down,IT Building,Lab 3,Juan Dela Cruz,1,Urgent,Waiting,2026-10-02T23:18:00
+T-1787,Mouse is not responding,Clinic,Clinic Office,Paolo Santos,4,Low,Waiting,2026-10-02T23:21:00
+T-1788,Computer will not turn on,Main Building,Accounting Office,Liza Castillo,3,Normal,Waiting,2026-10-02T23:24:00
+T-1789,Mouse is not responding,Science Building,Room 310,Prof. Reyes,4,Low,Waiting,2026-10-02T23:27:00
+T-1790,Student records system is not loading,Main Building,Admissions,Juan Aquino,2,High,Waiting,2026-10-02T23:30:00
+T-1791,CCTV camera is offline,Science Building,Room 310,Jose Cruz,2,High,Waiting,2026-10-02T23:33:00
+T-1792,Keyboard keys not working,Clinic,Clinic Office,Grace Reyes,4,Low,Waiting,2026-10-02T23:36:00
+T-1793,Email account is locked,Library,Reading Area,Miguel Dela Cruz,2,High,Waiting,2026-10-02T23:39:00
+T-1794,Cannot log in to the school portal,Main Building,Accounting Office,Liza Torres,3,Normal,Waiting,2026-10-02T23:42:00
+T-1795,Projector shows no image,Science Building,Room 305,Nina Reyes,2,High,Waiting,2026-10-02T23:45:00
+T-1796,Smart TV will not connect,Library,Reading Area,Carlo Ramos,3,Normal,Waiting,2026-10-02T23:48:00
+T-1797,Cannot log in to the school portal,Library,Reading Area,Maria Cruz,4,Low,Waiting,2026-10-02T23:51:00
+T-1798,Password reset needed,Main Building,Room 204,Ramon Cruz,3,Normal,Waiting,2026-10-02T23:54:00
+T-1799,Computer will not turn on,Main Building,Registrar,Carlo Castillo,2,High,Waiting,2026-10-02T23:57:00
+T-1800,Fire alarm panel shows a fault,Clinic,Clinic Office,Dennis Reyes,2,High,Waiting,2026-10-03T00:00:00
+T-1801,CCTV camera is offline,Science Building,Room 305,Prof. Villanueva,2,High,Waiting,2026-10-03T00:03:00
+T-1802,Cannot log in to the school portal,Science Building,Faculty Room,Maria Santos,3,Normal,Waiting,2026-10-03T00:06:00
+T-1803,No internet connection,Library,Reading Area,Jose Mendoza,1,Urgent,Waiting,2026-10-03T00:09:00
+T-1804,Door access card reader not working,Main Building,Accounting Office,Prof. Dela Cruz,2,High,Waiting,2026-10-03T00:12:00
+T-1805,Keyboard keys not working,IT Building,Lab 3,Prof. Cruz,4,Low,Waiting,2026-10-03T00:15:00
+T-1806,Speakers have no sound,Clinic,Clinic Office,Miguel Rivera,3,Normal,Waiting,2026-10-03T00:18:00
+T-1807,Biometric attendance is not scanning,Main Building,Registrar,Prof. Cruz,4,Low,Waiting,2026-10-03T00:21:00
+T-1808,Email account is locked,IT Building,Lab 2,Ana Ramos,2,High,Waiting,2026-10-03T00:24:00
+T-1809,Server is down,Library,Reading Area,Prof. Ramos,1,Urgent,Waiting,2026-10-03T00:27:00
+T-1810,Student records system is not loading,Main Building,Admissions,Paolo Mendoza,1,Urgent,Waiting,2026-10-03T00:30:00
+T-1811,Extension cord needed,Science Building,Faculty Room,Paolo Lopez,4,Low,Waiting,2026-10-03T00:33:00
+T-1812,Printer paper jam,IT Building,Server Room,Nina Lopez,4,Low,Waiting,2026-10-03T00:36:00
+T-1813,Speakers have no sound,IT Building,Lab 2,Jenny Dela Cruz,3,Normal,Waiting,2026-10-03T00:39:00
+T-1814,Student records system is not loading,Science Building,Room 310,Maria Reyes,2,High,Waiting,2026-10-03T00:42:00
+T-1815,Projector shows no image,Science Building,Room 310,Joel Bautista,2,High,Waiting,2026-10-03T00:45:00
+T-1816,Student records system is not loading,Science Building,Room 305,Carla Villanueva,1,Urgent,Waiting,2026-10-03T00:48:00
+T-1817,Computer will not turn on,Library,Reading Area,Bea Mendoza,2,High,Waiting,2026-10-03T00:51:00
+T-1818,Printer is out of toner,IT Building,Lab 2,Prof. Mendoza,4,Low,Waiting,2026-10-03T00:54:00
+T-1819,Door access card reader not working,Main Building,Room 204,Prof. Aquino,2,High,Waiting,2026-10-03T00:57:00
+T-1820,Biometric attendance is not scanning,Main Building,Room 204,Prof. Navarro,4,Low,Waiting,2026-10-03T01:00:00
+T-1821,Wi-Fi is very slow,Main Building,Accounting Office,Juan Rivera,3,Normal,Waiting,2026-10-03T01:03:00
+T-1822,Email account is locked,Library,Reading Area,Jose Torres,2,High,Waiting,2026-10-03T01:06:00
+T-1823,Extension cord needed,Library,Reading Area,Prof. Reyes,4,Low,Waiting,2026-10-03T01:09:00
+T-1824,Door access card reader not working,IT Building,Lab 3,Prof. Rivera,2,High,Waiting,2026-10-03T01:12:00
+T-1825,Mouse is not responding,Science Building,Faculty Room,Ramon Villanueva,4,Low,Waiting,2026-10-03T01:15:00
+T-1826,Smart TV will not connect,Science Building,Room 310,Jose Santos,3,Normal,Waiting,2026-10-03T01:18:00
+T-1827,Server is down,Clinic,Clinic Office,Paolo Lopez,1,Urgent,Waiting,2026-10-03T01:21:00
+T-1828,Speakers have no sound,IT Building,Server Room,Dennis Castillo,3,Normal,Waiting,2026-10-03T01:24:00
+T-1829,CCTV camera is offline,IT Building,Lab 3,Mika Torres,2,High,Waiting,2026-10-03T01:27:00
+T-1830,Door access card reader not working,Main Building,Room 101,Jenny Mendoza,2,High,Waiting,2026-10-03T01:30:00
+T-1831,Mouse is not responding,Main Building,Room 101,Prof. Rivera,4,Low,Waiting,2026-10-03T01:33:00
+T-1832,No internet connection,Library,Reading Area,Prof. Cruz,1,Urgent,Waiting,2026-10-03T01:36:00
+T-1833,Speakers have no sound,Library,Reading Area,Carla Dela Cruz,3,Normal,Waiting,2026-10-03T01:39:00
+T-1834,Keyboard keys not working,Clinic,Clinic Office,Carlo Ramos,4,Low,Waiting,2026-10-03T01:42:00
+T-1835,No internet connection,Main Building,Accounting Office,Liza Aquino,1,Urgent,Waiting,2026-10-03T01:45:00
+T-1836,Extension cord needed,IT Building,Server Room,Prof. Mendoza,4,Low,Waiting,2026-10-03T01:48:00
+T-1837,Speakers have no sound,Clinic,Clinic Office,Jenny Dela Cruz,3,Normal,Waiting,2026-10-03T01:51:00
+T-1838,Printer is out of toner,Clinic,Clinic Office,Mika Reyes,3,Normal,Waiting,2026-10-03T01:54:00
+T-1839,Biometric attendance is not scanning,Science Building,Room 305,Prof. Aquino,3,Normal,Waiting,2026-10-03T01:57:00
+T-1840,Wi-Fi is very slow,Clinic,Clinic Office,Jose Garcia,3,Normal,Waiting,2026-10-03T02:00:00
+T-1841,Wi-Fi is very slow,Science Building,Faculty Room,Prof. Castillo,3,Normal,Waiting,2026-10-03T02:03:00
+T-1842,Printer is out of toner,Clinic,Clinic Office,Prof. Torres,3,Normal,Waiting,2026-10-03T02:06:00
+T-1843,Projector shows no image,Science Building,Room 310,Mark Ramos,2,High,Waiting,2026-10-03T02:09:00
+T-1844,Fire alarm panel shows a fault,Main Building,Guidance Office,Allan Rivera,1,Urgent,Waiting,2026-10-03T02:12:00
+T-1845,Student records system is not loading,Science Building,Faculty Room,Prof. Garcia,1,Urgent,Waiting,2026-10-03T02:15:00
+T-1846,Computer will not turn on,Main Building,Accounting Office,Prof. Villanueva,2,High,Waiting,2026-10-03T02:18:00
+T-1847,Biometric attendance is not scanning,Clinic,Clinic Office,Paolo Navarro,3,Normal,Waiting,2026-10-03T02:21:00
+T-1848,Password reset needed,IT Building,Lab 2,Prof. Castillo,3,Normal,Waiting,2026-10-03T02:24:00
+T-1849,Computer will not turn on,Science Building,Faculty Room,Liza Garcia,3,Normal,Waiting,2026-10-03T02:27:00
+T-1850,Smart TV will not connect,IT Building,Lab 2,Carlo Aquino,3,Normal,Waiting,2026-10-03T02:30:00
+T-1851,Email account is locked,Library,Reading Area,Ramon Pascual,2,High,Waiting,2026-10-03T02:33:00
+T-1852,Extension cord needed,Main Building,Registrar,Jose Flores,4,Low,Waiting,2026-10-03T02:36:00
+T-1853,Smart TV will not connect,Main Building,Accounting Office,Bea Castillo,3,Normal,Waiting,2026-10-03T02:39:00
+T-1854,Monitor keeps flickering,Library,Reading Area,Rhea Dela Cruz,3,Normal,Waiting,2026-10-03T02:42:00
+T-1855,Biometric attendance is not scanning,Science Building,Room 310,Paolo Garcia,4,Low,Waiting,2026-10-03T02:45:00
+T-1856,No internet connection,Clinic,Clinic Office,Jose Lopez,1,Urgent,Waiting,2026-10-03T02:48:00
+T-1857,Password reset needed,Library,Front Desk,Nina Torres,3,Normal,Waiting,2026-10-03T02:51:00
+T-1858,Printer is out of toner,IT Building,Lab 3,Mika Bautista,3,Normal,Waiting,2026-10-03T02:54:00
+T-1859,Printer is out of toner,IT Building,Lab 1,Ramon Navarro,3,Normal,Waiting,2026-10-03T02:57:00
+T-1860,Email account is locked,Science Building,Room 310,Mika Mendoza,2,High,Waiting,2026-10-03T03:00:00
+T-1861,Keyboard keys not working,Main Building,Registrar,Prof. Flores,4,Low,Waiting,2026-10-03T03:03:00
+T-1862,Projector shows no image,Clinic,Clinic Office,Maria Flores,2,High,Waiting,2026-10-03T03:06:00
+T-1863,Fire alarm panel shows a fault,Science Building,Room 305,Prof. Villanueva,1,Urgent,Waiting,2026-10-03T03:09:00
+T-1864,Computer will not turn on,Science Building,Room 305,Bea Flores,3,Normal,Waiting,2026-10-03T03:12:00
+T-1865,No internet connection,IT Building,Server Room,Carla Bautista,1,Urgent,Waiting,2026-10-03T03:15:00
+T-1866,Speakers have no sound,Library,Front Desk,Nina Flores,3,Normal,Waiting,2026-10-03T03:18:00
+T-1867,Fire alarm panel shows a fault,Library,Front Desk,Prof. Castillo,1,Urgent,Waiting,2026-10-03T03:21:00
+T-1868,Email account is locked,IT Building,Server Room,Prof. Torres,2,High,Waiting,2026-10-03T03:24:00
+T-1869,Request to install new software,Library,Front Desk,Prof. Reyes,4,Low,Waiting,2026-10-03T03:27:00
+T-1870,Keyboard keys not working,Clinic,Clinic Office,Prof. Castillo,4,Low,Waiting,2026-10-03T03:30:00
+T-1871,Fire alarm panel shows a fault,Science Building,Room 310,Prof. Navarro,1,Urgent,Waiting,2026-10-03T03:33:00
+T-1872,No internet connection,Science Building,Room 305,Juan Cruz,1,Urgent,Waiting,2026-10-03T03:36:00
+T-1873,Printer is out of toner,Clinic,Clinic Office,Prof. Rivera,3,Normal,Waiting,2026-10-03T03:39:00
+T-1874,Printer paper jam,Library,Front Desk,Prof. Dela Cruz,4,Low,Waiting,2026-10-03T03:42:00
+T-1875,Email account is locked,Library,Front Desk,Paolo Mendoza,2,High,Waiting,2026-10-03T03:45:00
+T-1876,Email account is locked,Main Building,Accounting Office,Prof. Villanueva,2,High,Waiting,2026-10-03T03:48:00
+T-1877,Password reset needed,Library,Reading Area,Paolo Mendoza,3,Normal,Waiting,2026-10-03T03:51:00
+T-1878,Printer is out of toner,Science Building,Room 305,Prof. Villanueva,3,Normal,Waiting,2026-10-03T03:54:00
+T-1879,Request to install new software,Clinic,Clinic Office,Jenny Villanueva,4,Low,Waiting,2026-10-03T03:57:00
+T-1880,Printer paper jam,Clinic,Clinic Office,Prof. Torres,4,Low,Waiting,2026-10-03T04:00:00
+T-1881,Student records system is not loading,Library,Reading Area,Prof. Dela Cruz,1,Urgent,Waiting,2026-10-03T04:03:00
+T-1882,Wi-Fi is very slow,Clinic,Clinic Office,Prof. Villanueva,3,Normal,Waiting,2026-10-03T04:06:00
+T-1883,Mouse is not responding,IT Building,Lab 1,Prof. Pascual,4,Low,Waiting,2026-10-03T04:09:00
+T-1884,Extension cord needed,IT Building,Lab 3,Grace Villanueva,3,Normal,Waiting,2026-10-03T04:12:00
+T-1885,Door access card reader not working,Science Building,Room 310,Liza Navarro,2,High,Waiting,2026-10-03T04:15:00
+T-1886,Mouse is not responding,Clinic,Clinic Office,Prof. Pascual,4,Low,Waiting,2026-10-03T04:18:00
+T-1887,No internet connection,Science Building,Faculty Room,Dennis Garcia,1,Urgent,Waiting,2026-10-03T04:21:00
+T-1888,Monitor keeps flickering,Science Building,Room 305,Prof. Castillo,3,Normal,Waiting,2026-10-03T04:24:00
+T-1889,Smart TV will not connect,Clinic,Clinic Office,Jose Santos,3,Normal,Waiting,2026-10-03T04:27:00
+T-1890,Door access card reader not working,IT Building,Lab 1,Jenny Aquino,2,High,Waiting,2026-10-03T04:30:00
+T-1891,No internet connection,Library,Reading Area,Bea Bautista,1,Urgent,Waiting,2026-10-03T04:33:00
+T-1892,Keyboard keys not working,IT Building,Lab 3,Ramon Villanueva,4,Low,Waiting,2026-10-03T04:36:00
+T-1893,Printer paper jam,Science Building,Room 310,Prof. Castillo,4,Low,Waiting,2026-10-03T04:39:00
+T-1894,Door access card reader not working,IT Building,Lab 1,Ana Pascual,2,High,Waiting,2026-10-03T04:42:00
+T-1895,Printer paper jam,IT Building,Lab 2,Prof. Flores,4,Low,Waiting,2026-10-03T04:45:00
+T-1896,Smart TV will not connect,Science Building,Room 310,Ana Flores,3,Normal,Waiting,2026-10-03T04:48:00
+T-1897,Request to install new software,Clinic,Clinic Office,Prof. Pascual,3,Normal,Waiting,2026-10-03T04:51:00
+T-1898,Smart TV will not connect,Clinic,Clinic Office,Paolo Navarro,3,Normal,Waiting,2026-10-03T04:54:00
+T-1899,Fire alarm panel shows a fault,Main Building,Room 204,Ramon Villanueva,1,Urgent,Waiting,2026-10-03T04:57:00
+T-1900,Biometric attendance is not scanning,Science Building,Room 305,Miguel Santos,3,Normal,Waiting,2026-10-03T05:00:00
+T-1901,Computer will not turn on,Clinic,Clinic Office,Prof. Ramos,1,Urgent,Waiting,2026-10-03T05:03:00
+T-1902,Computer will not turn on,Clinic,Clinic Office,Prof. Reyes,2,High,Waiting,2026-10-03T05:06:00
+T-1903,Password reset needed,Clinic,Clinic Office,Prof. Mendoza,2,High,Waiting,2026-10-03T05:09:00
+T-1904,Smart TV will not connect,Library,Front Desk,Prof. Mendoza,3,Normal,Waiting,2026-10-03T05:12:00
+T-1905,Student records system is not loading,Main Building,Registrar,Prof. Ramos,1,Urgent,Waiting,2026-10-03T05:15:00
+T-1906,Email account is locked,Main Building,Accounting Office,Ana Garcia,2,High,Waiting,2026-10-03T05:18:00
+T-1907,Computer will not turn on,IT Building,Lab 2,Liza Bautista,2,High,Waiting,2026-10-03T05:21:00
+T-1908,Speakers have no sound,IT Building,Lab 1,Carlo Navarro,3,Normal,Waiting,2026-10-03T05:24:00
+T-1909,Cannot log in to the school portal,Clinic,Clinic Office,Mark Navarro,4,Low,Waiting,2026-10-03T05:27:00
+T-1910,Extension cord needed,IT Building,Lab 1,Prof. Navarro,4,Low,Waiting,2026-10-03T05:30:00
+T-1911,Extension cord needed,IT Building,Lab 1,Rhea Rivera,4,Low,Waiting,2026-10-03T05:33:00
+T-1912,Printer is out of toner,Science Building,Room 305,Mark Lopez,4,Low,Waiting,2026-10-03T05:36:00
+T-1913,Student records system is not loading,Science Building,Room 310,Paolo Santos,1,Urgent,Waiting,2026-10-03T05:39:00
+T-1914,Projector shows no image,Clinic,Clinic Office,Jose Aquino,2,High,Waiting,2026-10-03T05:42:00
+T-1915,Fire alarm panel shows a fault,Clinic,Clinic Office,Grace Villanueva,2,High,Waiting,2026-10-03T05:45:00
+T-1916,Email account is locked,Science Building,Faculty Room,Mika Villanueva,2,High,Waiting,2026-10-03T05:48:00
+T-1917,Request to install new software,Science Building,Room 310,Jenny Villanueva,4,Low,Waiting,2026-10-03T05:51:00
+T-1918,Request to install new software,Library,Front Desk,Jenny Ramos,4,Low,Waiting,2026-10-03T05:54:00
+T-1919,Mouse is not responding,Science Building,Room 310,Allan Mendoza,4,Low,Waiting,2026-10-03T05:57:00
+T-1920,Fire alarm panel shows a fault,Clinic,Clinic Office,Bea Lopez,1,Urgent,Waiting,2026-10-03T06:00:00
+T-1921,Cannot log in to the school portal,IT Building,Lab 1,Nina Dela Cruz,3,Normal,Waiting,2026-10-03T06:03:00
+T-1922,Extension cord needed,Main Building,Guidance Office,Paolo Dela Cruz,4,Low,Waiting,2026-10-03T06:06:00
+T-1923,Printer is out of toner,IT Building,Lab 1,Ramon Mendoza,3,Normal,Waiting,2026-10-03T06:09:00
+T-1924,Email account is locked,Science Building,Faculty Room,Prof. Reyes,2,High,Waiting,2026-10-03T06:12:00
+T-1925,CCTV camera is offline,Science Building,Room 310,Prof. Mendoza,2,High,Waiting,2026-10-03T06:15:00
+T-1926,Password reset needed,Library,Reading Area,Liza Villanueva,3,Normal,Waiting,2026-10-03T06:18:00
+T-1927,Printer is out of toner,IT Building,Lab 3,Prof. Garcia,3,Normal,Waiting,2026-10-03T06:21:00
+T-1928,Monitor keeps flickering,Main Building,Room 204,Carlo Navarro,3,Normal,Waiting,2026-10-03T06:24:00
+T-1929,Extension cord needed,IT Building,Lab 1,Prof. Mendoza,4,Low,Waiting,2026-10-03T06:27:00
+T-1930,Student records system is not loading,Clinic,Clinic Office,Carlo Torres,1,Urgent,Waiting,2026-10-03T06:30:00
+T-1931,Biometric attendance is not scanning,IT Building,Lab 1,Carlo Ramos,3,Normal,Waiting,2026-10-03T06:33:00
+T-1932,Door access card reader not working,Library,Front Desk,Mika Flores,2,High,Waiting,2026-10-03T06:36:00
+T-1933,Printer paper jam,Main Building,Accounting Office,Joel Cruz,4,Low,Waiting,2026-10-03T06:39:00
+T-1934,Student records system is not loading,IT Building,Lab 2,Miguel Bautista,1,Urgent,Waiting,2026-10-03T06:42:00
+T-1935,Server is down,Main Building,Registrar,Carla Bautista,1,Urgent,Waiting,2026-10-03T06:45:00
+T-1936,Computer will not turn on,Main Building,Accounting Office,Bea Rivera,2,High,Waiting,2026-10-03T06:48:00
+T-1937,Fire alarm panel shows a fault,Main Building,Registrar,Liza Navarro,1,Urgent,Waiting,2026-10-03T06:51:00
+T-1938,CCTV camera is offline,IT Building,Server Room,Grace Garcia,2,High,Waiting,2026-10-03T06:54:00
+T-1939,Fire alarm panel shows a fault,Clinic,Clinic Office,Prof. Flores,2,High,Waiting,2026-10-03T06:57:00
+T-1940,Biometric attendance is not scanning,Clinic,Clinic Office,Ana Rivera,3,Normal,Waiting,2026-10-03T07:00:00
+T-1941,Request to install new software,IT Building,Lab 2,Miguel Bautista,3,Normal,Waiting,2026-10-03T07:03:00
+T-1942,Wi-Fi is very slow,Library,Reading Area,Ramon Reyes,3,Normal,Waiting,2026-10-03T07:06:00
+T-1943,Projector shows no image,Clinic,Clinic Office,Allan Torres,2,High,Waiting,2026-10-03T07:09:00
+T-1944,Password reset needed,Library,Reading Area,Ana Cruz,4,Low,Waiting,2026-10-03T07:12:00
+T-1945,Keyboard keys not working,Science Building,Room 305,Maria Rivera,4,Low,Waiting,2026-10-03T07:15:00
+T-1946,Extension cord needed,IT Building,Server Room,Mark Ramos,4,Low,Waiting,2026-10-03T07:18:00
+T-1947,Password reset needed,Library,Reading Area,Ana Castillo,3,Normal,Waiting,2026-10-03T07:21:00
+T-1948,No internet connection,IT Building,Server Room,Grace Dela Cruz,1,Urgent,Waiting,2026-10-03T07:24:00
+T-1949,Cannot log in to the school portal,Science Building,Room 305,Prof. Villanueva,2,High,Waiting,2026-10-03T07:27:00
+T-1950,Projector shows no image,Clinic,Clinic Office,Joel Pascual,2,High,Waiting,2026-10-03T07:30:00
+T-1951,Printer paper jam,IT Building,Server Room,Carlo Santos,4,Low,Waiting,2026-10-03T07:33:00
+T-1952,No internet connection,Library,Reading Area,Prof. Cruz,1,Urgent,Waiting,2026-10-03T07:36:00
+T-1953,Monitor keeps flickering,Clinic,Clinic Office,Bea Castillo,3,Normal,Waiting,2026-10-03T07:39:00
+T-1954,Printer is out of toner,Main Building,Room 101,Liza Bautista,2,High,Waiting,2026-10-03T07:42:00
+T-1955,Extension cord needed,Science Building,Room 305,Ana Aquino,4,Low,Waiting,2026-10-03T07:45:00
+T-1956,Request to install new software,Library,Reading Area,Bea Rivera,4,Low,Waiting,2026-10-03T07:48:00
+T-1957,Speakers have no sound,Main Building,Room 204,Mark Garcia,3,Normal,Waiting,2026-10-03T07:51:00
+T-1958,Projector shows no image,IT Building,Server Room,Allan Castillo,2,High,Waiting,2026-10-03T07:54:00
+T-1959,Door access card reader not working,Science Building,Faculty Room,Liza Garcia,3,Normal,Waiting,2026-10-03T07:57:00
+T-1960,Keyboard keys not working,IT Building,Lab 2,Prof. Torres,4,Low,Waiting,2026-10-03T08:00:00
+T-1961,Mouse is not responding,Main Building,Registrar,Mark Flores,4,Low,Waiting,2026-10-03T08:03:00
+T-1962,Extension cord needed,IT Building,Lab 3,Prof. Villanueva,4,Low,Waiting,2026-10-03T08:06:00
+T-1963,Speakers have no sound,Clinic,Clinic Office,Carla Santos,3,Normal,Waiting,2026-10-03T08:09:00
+T-1964,Door access card reader not working,Clinic,Clinic Office,Dennis Rivera,2,High,Waiting,2026-10-03T08:12:00
+T-1965,Wi-Fi is very slow,IT Building,Lab 3,Prof. Torres,4,Low,Waiting,2026-10-03T08:15:00
+T-1966,Fire alarm panel shows a fault,Science Building,Room 310,Paolo Lopez,1,Urgent,Waiting,2026-10-03T08:18:00
+T-1967,Biometric attendance is not scanning,Library,Front Desk,Ana Bautista,3,Normal,Waiting,2026-10-03T08:21:00
+T-1968,No internet connection,Clinic,Clinic Office,Prof. Bautista,1,Urgent,Waiting,2026-10-03T08:24:00
+T-1969,Email account is locked,Science Building,Faculty Room,Prof. Dela Cruz,2,High,Waiting,2026-10-03T08:27:00
+T-1970,Server is down,Main Building,Room 101,Ana Castillo,1,Urgent,Waiting,2026-10-03T08:30:00
+T-1971,Printer paper jam,Science Building,Room 310,Jose Pascual,4,Low,Waiting,2026-10-03T08:33:00
+T-1972,Extension cord needed,Science Building,Faculty Room,Bea Reyes,4,Low,Waiting,2026-10-03T08:36:00
+T-1973,Biometric attendance is not scanning,Clinic,Clinic Office,Grace Cruz,3,Normal,Waiting,2026-10-03T08:39:00
+T-1974,Cannot log in to the school portal,Science Building,Room 310,Prof. Villanueva,3,Normal,Waiting,2026-10-03T08:42:00
+T-1975,Email account is locked,Library,Front Desk,Bea Torres,2,High,Waiting,2026-10-03T08:45:00
+T-1976,Projector shows no image,Clinic,Clinic Office,Prof. Reyes,2,High,Waiting,2026-10-03T08:48:00
+T-1977,Request to install new software,Science Building,Room 305,Prof. Santos,4,Low,Waiting,2026-10-03T08:51:00
+T-1978,Student records system is not loading,Science Building,Faculty Room,Mika Garcia,1,Urgent,Waiting,2026-10-03T08:54:00
+T-1979,No internet connection,Science Building,Faculty Room,Juan Torres,1,Urgent,Waiting,2026-10-03T08:57:00
+T-1980,Printer is out of toner,Main Building,Registrar,Joel Santos,3,Normal,Waiting,2026-10-03T09:00:00
+T-1981,Wi-Fi is very slow,Clinic,Clinic Office,Bea Rivera,3,Normal,Waiting,2026-10-03T09:03:00
+T-1982,Password reset needed,Science Building,Faculty Room,Ana Mendoza,3,Normal,Waiting,2026-10-03T09:06:00
+T-1983,Student records system is not loading,Main Building,Accounting Office,Juan Reyes,1,Urgent,Waiting,2026-10-03T09:09:00
+T-1984,Projector shows no image,IT Building,Lab 3,Jenny Mendoza,2,High,Waiting,2026-10-03T09:12:00
+T-1985,Computer will not turn on,Library,Reading Area,Nina Villanueva,2,High,Waiting,2026-10-03T09:15:00
+T-1986,Projector shows no image,Science Building,Room 305,Paolo Dela Cruz,1,Urgent,Waiting,2026-10-03T09:18:00
+T-1987,CCTV camera is offline,Science Building,Room 310,Carla Santos,3,Normal,Waiting,2026-10-03T09:21:00
+T-1988,Password reset needed,IT Building,Lab 1,Prof. Torres,3,Normal,Waiting,2026-10-03T09:24:00
+T-1989,Printer paper jam,Main Building,Guidance Office,Miguel Cruz,4,Low,Waiting,2026-10-03T09:27:00
+T-1990,Keyboard keys not working,Clinic,Clinic Office,Carla Torres,4,Low,Waiting,2026-10-03T09:30:00
+T-1991,Door access card reader not working,Main Building,Guidance Office,Miguel Santos,2,High,Waiting,2026-10-03T09:33:00
+T-1992,Mouse is not responding,Library,Reading Area,Dennis Pascual,4,Low,Waiting,2026-10-03T09:36:00
+T-1993,Student records system is not loading,Library,Front Desk,Ramon Garcia,1,Urgent,Waiting,2026-10-03T09:39:00
+T-1994,Printer is out of toner,Clinic,Clinic Office,Prof. Reyes,3,Normal,Waiting,2026-10-03T09:42:00
+T-1995,No internet connection,Main Building,Guidance Office,Prof. Santos,1,Urgent,Waiting,2026-10-03T09:45:00
+T-1996,Projector shows no image,Library,Reading Area,Jose Dela Cruz,1,Urgent,Waiting,2026-10-03T09:48:00
+T-1997,Projector shows no image,Clinic,Clinic Office,Carlo Reyes,2,High,Waiting,2026-10-03T09:51:00
+T-1998,Computer will not turn on,Science Building,Faculty Room,Rhea Mendoza,2,High,Waiting,2026-10-03T09:54:00
+T-1999,Computer will not turn on,IT Building,Lab 2,Mark Navarro,2,High,Waiting,2026-10-03T09:57:00
+T-2000,Fire alarm panel shows a fault,Main Building,Registrar,Rhea Mendoza,1,Urgent,Waiting,2026-10-03T10:00:00
