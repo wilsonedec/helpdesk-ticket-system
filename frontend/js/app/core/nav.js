@@ -25,7 +25,8 @@ function renderNav() {
   $("#nav").innerHTML = navItems().map((item) => `
     <a href="#/${item.view}" class="nav-link ${state.view === item.view ? "active" : ""}"
        data-view="${item.view}" ${state.view === item.view ? 'aria-current="page"' : ""}>
-      ${iconSvg(item.icon)}<span>${item.label}</span>
+      ${iconSvg(item.icon)}<span>${item.label}</span>${item.view === "users" && state.pending > 0
+        ? `<span class="nav-badge" title="${state.pending} new ${state.pending === 1 ? "account is" : "accounts are"} waiting for approval" aria-label="${state.pending} waiting for approval">${state.pending}</span>` : ""}
     </a>`).join("");
 }
 
@@ -88,7 +89,7 @@ function renderHeader() {
   const view = state.view;
   const titles = {
     dashboard: [`${greeting()}, ${state.me.full_name.split(" ")[0]}`, dashboardSubtitle()],
-    users: ["Users", "The IT staff accounts, and the faculty roster (who may create an account)."],
+    users: ["Users", "The IT staff accounts, the faculty roster, and the new accounts that wait for your approval."],
     audit: ["Audit trail", "Every login, account change and ticket action."],
     tools: ["Tools", "Sample data, a performance test, and a look inside the data structures."],
   };

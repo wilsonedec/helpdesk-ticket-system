@@ -181,12 +181,38 @@ body.auth {
 .auth-switch a { color: var(--text); font-weight: 600; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 0.35s var(--ease); }
 .auth-switch a:hover { background-size: 100% 2px; }
 
-/* The employee ID check on the Create account page */
-.lookup-result { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; font-size: 14px; animation: authPop 0.45s var(--ease-spring) both; }
-.lookup-result.ok { background: var(--pill-green-bg); color: var(--pill-green-fg); }
-.lookup-result.bad { background: var(--pill-red-bg); color: var(--pill-red-fg); }
-.lookup-text { display: grid; gap: 1px; }
-.lookup-text strong { color: var(--text); }
+/* The employee ID check on the Create account page: the name fills in by itself */
+.lookup-result {
+  display: flex; align-items: center; gap: 12px; margin: 2px 0 12px; padding: 11px 14px; border-radius: 14px; font-size: 13.5px;
+  border: 1px solid transparent; animation: authPop 0.45s var(--ease-spring) both;
+}
+.lookup-result[hidden] { display: none; }
+.lookup-result.ok { background: var(--pill-green-bg); color: var(--pill-green-fg); border-color: color-mix(in srgb, var(--pill-green-fg) 22%, transparent); }
+.lookup-result.bad { background: var(--pill-red-bg); color: var(--pill-red-fg); border-color: color-mix(in srgb, var(--pill-red-fg) 22%, transparent); }
+.lookup-avatar {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.02em; color: #12263f;
+  background: linear-gradient(135deg, #9aeed2, #4aa8e8); box-shadow: 0 6px 14px rgba(61, 209, 188, 0.28);
+}
+.lookup-avatar-bad { color: #fff; background: linear-gradient(135deg, #ff8f8f, #e5484d); box-shadow: 0 6px 14px rgba(229, 72, 77, 0.28); }
+.lookup-text { display: grid; gap: 1px; min-width: 0; }
+.lookup-text strong { color: var(--text); font-size: 14.5px; }
+.name-row { display: grid; grid-template-columns: minmax(0, 1.25fr) 64px minmax(0, 1.25fr); gap: 0 12px; }
+.auth-card input[readonly] {
+  background: color-mix(in srgb, var(--hover) 70%, transparent); border-style: dashed; cursor: default; text-overflow: ellipsis;
+}
+.auth-card input[readonly]:not(:placeholder-shown) { border-style: solid; color: var(--text); font-weight: 600; }
+.auth-card input[readonly]:focus { box-shadow: none; border-color: var(--line); }
+#middle-initial { text-align: center; padding: 0 6px; }
+.who-card {
+  display: grid; gap: 2px; margin: 0 0 14px; padding: 11px 14px; border-radius: 12px; font-size: 13px; color: var(--muted);
+  background: var(--hover); border: 1px solid var(--line); border-left: 4px solid #3dd1bc;
+}
+.who-card strong { color: var(--text); font-size: 15px; }
+.approval-note {
+  margin: 12px 0 0; padding: 9px 12px; border-radius: 10px; text-align: center; font-size: 12.5px; line-height: 1.45;
+  color: var(--muted); background: var(--hover);
+}
 
 /* ---------------------------------------------------------------- phone and tablet */
 @media (max-width: 960px) {
@@ -221,8 +247,6 @@ body.auth {
 .auth-card .field { margin: 0 0 clamp(6px, 1.3vh, 10px); }
 .auth-card .field label, .auth-card .label-row label { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 600; }
 .field-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 12px; }
-.field-row:has(.code-input) { grid-template-columns: minmax(0, 1fr) 150px; }   /* name + 6 digit code row */
-.auth-card .field-row .select { width: 100%; min-width: 0; }                   /* a long name no longer pushes over the code box */
 .label-row { display: flex; align-items: baseline; justify-content: space-between; }
 .forgot-link { font-size: 12.5px; font-weight: 600; color: var(--focus); text-decoration: none; }
 .forgot-link:hover { text-decoration: underline; }
@@ -233,7 +257,11 @@ body.auth {
 .auth-card .match-hint { min-height: 16px; margin: 0 0 2px; font-size: 12px; }
 .auth-card .form-error { min-height: 18px; margin: 4px 0 0; font-size: 13px; }
 .auth-card #step-details[hidden], .auth-card #step-email[hidden] { display: none; }
-@media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .field-row { grid-template-columns: 1fr; }
+  .name-row { grid-template-columns: 64px minmax(0, 1fr); }
+  .name-row .field:first-child { grid-column: 1 / -1; }
+}
 
 /* ---------------------------------------------------------------- the setup page: a wider card, bigger boxes and text */
 .auth-wide { width: min(640px, 100%); }

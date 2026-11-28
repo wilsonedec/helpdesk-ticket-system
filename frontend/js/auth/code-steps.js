@@ -9,7 +9,7 @@ let resendTimer = null;
 function showStep(number) {
   $("#step-email").hidden = number !== 1;
   $("#step-details").hidden = number !== 2;
-  (number === 1 ? $("#email") : $("#code")).focus();
+  (number === 1 ? ($("#employee-id") || $("#email")) : $("#code")).focus();
 }
 
 /* The "Send the code again" button waits a minute, like the server does. */
@@ -31,13 +31,14 @@ function startResendTimer() {
   button.textContent = `Send the code again (${left})`;
 }
 
-/* Ask the server to email a code. `url` says for what (create account, or forgot password). */
-async function sendCode(url, email, errorBox, button) {
+/* Ask the server to email a code. `url` says for what (create account, or forgot password).
+   `what` is the email (a text), or an object with the email and anything else the page must send (the employee ID). */
+async function sendCode(url, what, errorBox, button) {
   errorBox.textContent = "";
   button.disabled = true;
   button.classList.add("is-loading");
   try {
-    await post(url, { email });
+    await post(url, typeof what === "string" ? { email: what } : what);
     return true;
   } catch (problem) {
     errorBox.textContent = problem.message;
@@ -48,10 +49,10 @@ async function sendCode(url, email, errorBox, button) {
   }
 }
 
-function initResendAndChange(url, getEmail) {
+function initResendAndChange(url, getWhat) {
   $("#change-email").addEventListener("click", () => showStep(1));
   $("#resend-btn").addEventListener("click", async () => {
-    const sent = await sendCode(url, getEmail(), $("#form-error"), $("#resend-btn"));
+    const sent = await sendCode(url, getWhat(), $("#form-error"), $("#resend-btn"));
     if (sent) { startResendTimer(); toast("A new code was sent."); }
   });
 }

@@ -10,7 +10,7 @@ $("#account-form").addEventListener("submit", async (event) => {
   const error = $("#form-error");
   error.textContent = "";
   const data = {
-    full_name: $("#full-name").value, username: $("#username").value, email: $("#email").value,
+    first_name: $("#first-name").value, last_name: $("#last-name").value, username: $("#username").value, email: $("#email").value,
     password: $("#password").value, confirm: $("#confirm").value,
   };
   const problem = passwordProblem();

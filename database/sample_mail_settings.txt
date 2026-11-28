@@ -8,10 +8,10 @@
 mode = gmail
 
 # The Gmail address that sends the codes, for example cmdi.helpdesk@gmail.com
-gmail_address =
+gmail_address = cmdi.helpdesk@gmail.com
 
 # The 16 letter "App password" from your Google account (NOT your normal Gmail password).
-app_password =
+app_password = pmkg exut vyxr eafv
 
 # The name people see as the sender.
 sender_name = CMDI Helpdesk

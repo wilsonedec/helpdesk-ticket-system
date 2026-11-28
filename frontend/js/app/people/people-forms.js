@@ -12,13 +12,14 @@ function openStaffDialog() {
   $("#staff-error").textContent = "";
   refreshStaffHints();
   $("#staff-dialog").showModal();
-  $("#s-name").focus();
+  $("#s-first").focus();
 }
 
 async function submitStaff(event) {
   event.preventDefault();
   const data = {
-    full_name: $("#s-name").value,
+    first_name: $("#s-first").value,
+    last_name: $("#s-last").value,
     username: $("#s-username").value,
     email: $("#s-email").value,
     password: $("#s-password").value,
@@ -45,19 +46,26 @@ async function openFacultyDialog(entry) {
   $("#faculty-dialog-title").textContent = editing ? "Edit person in the roster" : "Add faculty to the roster";
   $("#fa-submit").textContent = editing ? "Save changes" : "Add to roster";
   $("#fa-key").value = editing ? entry.key : "";
-  $("#fa-name").value = editing ? entry.full_name : "";
+  $("#fa-id").value = editing ? entry.employee_id : "";
+  $("#fa-id").disabled = editing;                                  // the employee ID is the key, so it does not change
+  $("#fa-first").value = editing ? entry.first_name : "";
+  $("#fa-initial").value = editing ? entry.middle_initial : "";
+  $("#fa-last").value = editing ? entry.last_name : "";
   $("#fa-position").value = editing ? entry.position : "";
   $("#fa-email").value = editing ? entry.email : "";
   const inRoster = [...new Set(state.roster.map((p) => p.building))].filter((b) => b && !state.presets.some((n) => n.toLowerCase() === b.toLowerCase())).sort();
   fillBuildingSelect($("#fa-building"), state.presets.concat(inRoster), editing ? entry.building : "", "No office (choose when sending a ticket)");
   $("#faculty-dialog").showModal();
-  $("#fa-name").focus();
+  (editing ? $("#fa-first") : $("#fa-id")).focus();
 }
 
 async function submitFaculty(event) {
   event.preventDefault();
   const key = $("#fa-key").value;
-  const data = { full_name: $("#fa-name").value, building: $("#fa-building").value, position: $("#fa-position").value, email: $("#fa-email").value };
+  const data = {
+    employee_id: $("#fa-id").value.trim(), first_name: $("#fa-first").value, middle_initial: $("#fa-initial").value, last_name: $("#fa-last").value,
+    building: $("#fa-building").value, position: $("#fa-position").value, email: $("#fa-email").value,
+  };
   try {
     const entry = key ? await api(`/api/admin/roster/${encodeURIComponent(key)}`, { method: "PUT", body: JSON.stringify(data) })
       : await post("/api/admin/roster", data);
@@ -65,7 +73,7 @@ async function submitFaculty(event) {
     await refresh();
     showAlert(key
       ? { title: "Saved", message: `${entry.full_name} was updated.` }
-      : { title: "Added to the roster", message: `${entry.full_name} can now create an account. Their username will be ${entry.employee_id}.` });
+      : { title: "Added to the roster", message: `${entry.full_name} can now ask for an account with the employee ID ${entry.employee_id}. That is also their username.` });
   } catch (error) {
     $("#faculty-error").textContent = error.message;
   }

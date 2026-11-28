@@ -51,26 +51,29 @@ class ApiTestCase(unittest.TestCase):
     def admin(self):
         """Run the first-time setup. The administrator stays logged in."""
         b = self.browser()
-        response = b.post("/api/auth/setup", {"full_name": "Wilson Edec", "username": "wilson",
+        response = b.post("/api/auth/setup", {"first_name": "Wilson", "last_name": "Edec", "username": "wilson",
                                               "password": GOOD, "confirm": GOOD})
         self.assertEqual(response.status_code, 201)
         return b
 
     def staff(self, admin, username="sam"):
-        admin.post("/api/admin/staff", {"full_name": f"{username.title()} Staff", "username": username,
+        admin.post("/api/admin/staff", {"first_name": username.title(), "last_name": "Staff", "username": username,
                                         "password": GOOD, "confirm": GOOD})
         b = self.browser()
         self.assertEqual(b.post("/api/auth/login", {"username": username, "password": GOOD}).status_code, 200)
         return b
 
     def faculty(self, admin, employee_id="EMP-2041", name="Maria Santos", building="IT Building"):
-        admin.post("/api/admin/roster", {"employee_id": employee_id, "full_name": name, "building": building})
+        """Add the person to the roster, let them ask for an account with the emailed code, and approve it. Logs them in."""
+        first, _, last = name.rpartition(" ")
+        admin.post("/api/admin/roster", {"employee_id": employee_id, "first_name": first, "last_name": last, "building": building})
         b = self.browser()
         email = f"{employee_id.lower()}@school.edu"
-        self.assertEqual(b.post("/api/auth/signup/send-code", {"email": email}).status_code, 200)
+        self.assertEqual(b.post("/api/auth/signup/send-code", {"email": email, "employee_id": employee_id}).status_code, 200)
         response = b.post("/api/auth/signup", {"email": email, "code": self.mailer.last_code(), "employee_id": employee_id,
                                                "password": GOOD, "confirm": GOOD})
         self.assertEqual(response.status_code, 201)
+        self.assertEqual(admin.post(f"/api/admin/accounts/{employee_id.lower()}/approve").status_code, 200)
         self.assertEqual(b.post("/api/auth/login", {"username": employee_id, "password": GOOD}).status_code, 200)
         return b
 
@@ -101,7 +104,7 @@ class PageAndLoginTests(ApiTestCase):
         admin = self.admin()
         me = admin.get("/api/auth/me").get_json()["user"]
         self.assertEqual((me["username"], me["role"]), ("wilson", "admin"))
-        again = self.browser().post("/api/auth/setup", {"full_name": "Hacker", "username": "hacker",
+        again = self.browser().post("/api/auth/setup", {"first_name": "Hacker", "last_name": "Person", "username": "hacker",
                                                         "password": GOOD, "confirm": GOOD})
         self.assertEqual(again.status_code, 409)
 
@@ -132,68 +135,171 @@ class PageAndLoginTests(ApiTestCase):
         self.assertEqual(self.browser().post("/api/auth/login", {"username": "wilson", "password": "NewPassw0rd"}).status_code, 200)
 
 
-class SignUpTests(ApiTestCase):
-    def roster_person(self, admin, handle="maria", name="Maria Santos", email=""):
-        admin.post("/api/admin/roster", {"employee_id": handle, "full_name": name, "building": "IT Building", "email": email})
+    def test_the_name_can_be_edited_with_a_first_and_a_last_name(self):
+        admin = self.admin()
+        done = admin.post("/api/auth/name", {"first_name": "Wilson Mark", "last_name": "Edec"})
+        self.assertEqual((done.status_code, done.get_json()["user"]["full_name"]), (200, "Wilson Mark Edec"))
+        self.assertEqual(admin.get("/api/auth/me").get_json()["user"]["first_name"], "Wilson Mark")
+        self.assertEqual(admin.post("/api/auth/name", {"first_name": "Wilson"}).status_code, 400)
+        self.assertEqual(admin.post("/api/auth/name", {"full_name": "Old Style"}).status_code, 400)       # the one-box version is gone
 
-    def ask_for_code(self, guest, email="maria@gmail.com"):
-        response = guest.post("/api/auth/signup/send-code", {"email": email})
+    def test_setup_needs_a_first_name_and_a_last_name(self):
+        bad = self.browser().post("/api/auth/setup", {"first_name": "Wilson", "username": "wilson", "password": GOOD, "confirm": GOOD})
+        self.assertEqual(bad.status_code, 400)
+        self.assertIn("last name", bad.get_json()["error"])
+
+
+class SignUpTests(ApiTestCase):
+    def roster_person(self, admin, employee_id="2026-0001", first="Maria", initial="S", last="Santos", email=""):
+        response = admin.post("/api/admin/roster", {"employee_id": employee_id, "first_name": first, "middle_initial": initial,
+                                                    "last_name": last, "building": "IT Building", "email": email})
+        self.assertEqual(response.status_code, 201)
+
+    def ask_for_code(self, guest, email="maria@gmail.com", employee_id="2026-0001"):
+        response = guest.post("/api/auth/signup/send-code", {"email": email, "employee_id": employee_id})
         self.assertEqual(response.status_code, 200)
         return self.mailer.last_code()
 
-    def test_faculty_sign_up_with_an_emailed_code(self):
+    def signup(self, guest, code, employee_id="2026-0001", email="maria@gmail.com", password=GOOD):
+        return guest.post("/api/auth/signup", {"email": email, "code": code, "employee_id": employee_id,
+                                               "password": password, "confirm": password})
+
+    def test_typing_the_employee_id_fills_in_the_name(self):
         admin = self.admin()
         self.roster_person(admin)
         guest = self.browser()
-        names = guest.get("/api/auth/signup/people").get_json()["people"]
-        self.assertEqual([(p["key"], p["full_name"]) for p in names], [("maria", "Maria Santos")])
+        found = guest.get("/api/auth/signup/lookup?employee_id=2026-0001")
+        self.assertEqual(found.status_code, 200)
+        person = found.get_json()
+        self.assertEqual((person["first_name"], person["middle_initial"], person["last_name"], person["building"]),
+                         ("Maria", "S", "Santos", "IT Building"))
+        self.assertNotIn("email", person)                                  # nothing private is given away
+        missing = guest.get("/api/auth/signup/lookup?employee_id=2026-9999")
+        self.assertEqual((missing.status_code, missing.get_json()["error"]), (404, "This employee ID is not in the faculty list. Ask your administrator."))
+        self.assertEqual(guest.get("/api/auth/signup/lookup").status_code, 404)
+
+    def test_the_lookup_is_limited_so_nobody_can_try_every_id(self):
+        self.admin()
+        guest = self.browser()
+        codes = [guest.get(f"/api/auth/signup/lookup?employee_id=2026-{n:04d}").status_code for n in range(25)]
+        self.assertEqual(codes[:20], [404] * 20)
+        self.assertEqual(codes[20:], [429] * 5)
+
+    def test_faculty_sign_up_with_an_emailed_code_and_the_administrator_approves(self):
+        admin = self.admin()
+        self.roster_person(admin)
+        guest = self.browser()
         code = self.ask_for_code(guest)
-        self.assertEqual(self.mailer.sent[-1]["to"], "maria@gmail.com")
-        response = guest.post("/api/auth/signup", {"email": "maria@gmail.com", "code": code, "employee_id": "maria",
-                                                   "password": GOOD, "confirm": GOOD})
-        self.assertEqual((response.status_code, response.get_json()["user"]["role"]), (201, "faculty"))
+        message = self.mailer.sent[-1]
+        self.assertEqual(message["to"], "maria@gmail.com")
+        self.assertIn("Maria S. Santos", message["body"])                  # the email greets the person by name
+        self.assertIn(code, message["html"])
+        response = self.signup(guest, code)
+        self.assertEqual((response.status_code, response.get_json()["user"]["role"], response.get_json()["pending"]), (201, "faculty", True))
+        self.assertEqual(self.mailer.sent[-1]["subject"], "We received your CMDI Helpdesk account request")
         self.assertEqual(guest.get("/api/auth/me").status_code, 401)            # signing up does not log you in
-        self.assertEqual(guest.post("/api/auth/login", {"username": "maria", "password": GOOD}).status_code, 200)
-        self.assertEqual(guest.post("/api/auth/login", {"username": "Maria@Gmail.com", "password": GOOD}).status_code, 200)
-        self.assertEqual(guest.get("/api/auth/signup/people").get_json()["people"], [])        # the name is taken now
+        refused = guest.post("/api/auth/login", {"username": "2026-0001", "password": GOOD})
+        self.assertEqual(refused.status_code, 401)
+        self.assertIn("waiting for the administrator", refused.get_json()["error"])
+        self.assertEqual(admin.get("/api/admin/pending-count").get_json(), {"count": 1})
+        self.assertEqual(admin.get("/api/admin/roster").get_json()[0]["status"], "Waiting for approval")
+        approved = admin.post("/api/admin/accounts/2026-0001/approve").get_json()
+        self.assertEqual((approved["user"]["approved"], approved["emailed"]), (True, True))
+        self.assertEqual(self.mailer.sent[-1]["to"], "maria@gmail.com")
+        self.assertEqual(self.mailer.sent[-1]["subject"], "Your CMDI Helpdesk account is ready")
+        self.assertIn("2026-0001", self.mailer.sent[-1]["body"])
+        self.assertEqual(admin.get("/api/admin/pending-count").get_json(), {"count": 0})
+        self.assertEqual(guest.post("/api/auth/login", {"username": "2026-0001", "password": GOOD}).status_code, 200)
+        self.assertEqual(self.browser().post("/api/auth/login", {"username": "Maria@Gmail.com", "password": GOOD}).status_code, 200)
+        self.assertEqual(guest.get("/api/auth/signup/lookup?employee_id=2026-0001").status_code, 409)     # taken now
+
+    def test_a_waiting_account_cannot_use_a_session_it_already_has(self):
+        admin = self.admin()
+        self.roster_person(admin)
+        guest = self.browser()
+        self.signup(guest, self.ask_for_code(guest))
+        self.assertEqual(guest.get("/api/summary").status_code, 401)
+
+    def test_the_administrator_can_reject_a_request(self):
+        admin = self.admin()
+        self.roster_person(admin)
+        guest = self.browser()
+        self.signup(guest, self.ask_for_code(guest))
+        rejected = admin.post("/api/admin/accounts/2026-0001/reject").get_json()
+        self.assertEqual(rejected["emailed"], True)
+        self.assertEqual(self.mailer.sent[-1]["subject"], "About your CMDI Helpdesk account request")
+        self.assertEqual(admin.get("/api/admin/pending-count").get_json(), {"count": 0})
+        self.assertEqual(admin.post("/api/admin/accounts/2026-0001/reject").status_code, 404)
+        self.assertEqual(guest.post("/api/auth/login", {"username": "2026-0001", "password": GOOD}).status_code, 401)
+
+    def test_a_problem_with_the_email_does_not_undo_the_approval(self):
+        admin = self.admin()
+        self.roster_person(admin)
+        guest = self.browser()
+        self.signup(guest, self.ask_for_code(guest))
+        from backend.errors import ServiceError
+        self.mailer.send = lambda *args, **kwargs: (_ for _ in ()).throw(ServiceError("Gmail is not set up."))
+        approved = admin.post("/api/admin/accounts/2026-0001/approve").get_json()
+        self.assertEqual((approved["user"]["approved"], approved["emailed"], approved["email_problem"]), (True, False, "Gmail is not set up."))
+
+    def test_only_the_administrator_can_approve(self):
+        admin = self.admin()
+        self.roster_person(admin)
+        guest = self.browser()
+        self.signup(guest, self.ask_for_code(guest))
+        staff = self.staff(admin)
+        for path in ("/api/admin/accounts/2026-0001/approve", "/api/admin/accounts/2026-0001/reject"):
+            self.assertEqual(staff.post(path).status_code, 403)
+            self.assertEqual(guest.post(path).status_code, 401)
+        self.assertEqual(staff.get("/api/admin/pending-count").status_code, 403)
 
     def test_a_wrong_code_a_stranger_and_a_wrong_email_are_refused(self):
         admin = self.admin()
         self.roster_person(admin)
-        self.roster_person(admin, "pedro", "Pedro Reyes", "pedro@school.edu")
+        self.roster_person(admin, "2026-0002", "Pedro", "", "Reyes", "pedro@school.edu")
         guest = self.browser()
         code = self.ask_for_code(guest)
-        wrong = guest.post("/api/auth/signup", {"email": "maria@gmail.com", "code": "000000" if code != "000000" else "111111",
-                                                "employee_id": "maria", "password": GOOD, "confirm": GOOD})
+        wrong = self.signup(guest, "000000" if code != "000000" else "111111")
         self.assertEqual(wrong.status_code, 400)
-        stranger = guest.post("/api/auth/signup", {"email": "maria@gmail.com", "code": code, "employee_id": "nobody",
-                                                   "password": GOOD, "confirm": GOOD})
-        self.assertEqual((stranger.status_code, stranger.get_json()["error"]), (404, "This name is not in the faculty list. Ask your administrator."))
-        other = guest.post("/api/auth/signup", {"email": "maria@gmail.com", "code": code, "employee_id": "pedro",
-                                                "password": GOOD, "confirm": GOOD})
-        self.assertEqual(other.status_code, 400)                                  # pedro's name has another email in the roster
-        weak = guest.post("/api/auth/signup", {"email": "maria@gmail.com", "code": code, "employee_id": "maria", "password": "weak", "confirm": "weak"})
+        stranger = self.signup(guest, code, employee_id="2026-9999")
+        self.assertEqual((stranger.status_code, stranger.get_json()["error"]), (404, "This employee ID is not in the faculty list. Ask your administrator."))
+        other = self.signup(guest, code, employee_id="2026-0002")
+        self.assertEqual(other.status_code, 400)                                  # pedro has another email in the roster
+        weak = self.signup(guest, code, password="weak")
         self.assertEqual(weak.status_code, 400)
         self.assertIn("Password needs", weak.get_json()["error"])
-        good = guest.post("/api/auth/signup", {"email": "maria@gmail.com", "code": code, "employee_id": "maria", "password": GOOD, "confirm": GOOD})
+        good = self.signup(guest, code)
         self.assertEqual(good.status_code, 201)            # the mistakes above did not use up the code
 
-    def test_an_email_and_a_name_can_only_be_used_once(self):
+    def test_a_code_is_not_sent_for_an_id_that_is_not_in_the_roster_or_has_another_email(self):
+        admin = self.admin()
+        self.roster_person(admin, email="maria@school.edu")
+        guest = self.browser()
+        nobody = guest.post("/api/auth/signup/send-code", {"email": "x@gmail.com", "employee_id": "2026-9999"})
+        self.assertEqual(nobody.status_code, 404)
+        other_email = guest.post("/api/auth/signup/send-code", {"email": "x@gmail.com", "employee_id": "2026-0001"})
+        self.assertEqual(other_email.status_code, 400)
+        self.assertEqual(self.mailer.sent, [])
+
+    def test_an_email_and_an_id_can_only_be_used_once(self):
         admin = self.admin()
         self.roster_person(admin)
-        self.roster_person(admin, "pedro", "Pedro Reyes")
+        self.roster_person(admin, "2026-0002", "Pedro", "", "Reyes")
         self.faculty(admin, "EMP-1", "Ana Cruz", "Library")                       # signs up with emp-1@school.edu
         guest = self.browser()
-        used = guest.post("/api/auth/signup/send-code", {"email": "emp-1@school.edu"})
+        used = guest.post("/api/auth/signup/send-code", {"email": "emp-1@school.edu", "employee_id": "2026-0002"})
         self.assertEqual((used.status_code, used.get_json()["error"]), (409, "An account already uses this email address."))
-        bad = guest.post("/api/auth/signup/send-code", {"email": "not-an-email"})
+        again = guest.post("/api/auth/signup/send-code", {"email": "new@school.edu", "employee_id": "EMP-1"})
+        self.assertEqual((again.status_code, again.get_json()["error"]), (409, "An account already exists for this person."))
+        bad = guest.post("/api/auth/signup/send-code", {"email": "not-an-email", "employee_id": "2026-0002"})
         self.assertEqual(bad.status_code, 400)
 
     def test_codes_cannot_be_asked_again_at_once(self):
-        self.admin()
+        admin = self.admin()
+        self.roster_person(admin)
         guest = self.browser()
-        self.assertEqual(guest.post("/api/auth/signup/send-code", {"email": "a@gmail.com"}).status_code, 200)
-        again = guest.post("/api/auth/signup/send-code", {"email": "a@gmail.com"})
+        self.assertEqual(guest.post("/api/auth/signup/send-code", {"email": "a@gmail.com", "employee_id": "2026-0001"}).status_code, 200)
+        again = guest.post("/api/auth/signup/send-code", {"email": "a@gmail.com", "employee_id": "2026-0001"})
         self.assertEqual(again.status_code, 429)
         self.assertEqual(len(self.mailer.sent), 1)
 
@@ -225,7 +331,7 @@ class ForgotPasswordTests(ApiTestCase):
 
     def test_staff_with_an_email_can_reset_too(self):
         admin = self.admin()
-        admin.post("/api/admin/staff", {"full_name": "Sam Staff", "username": "sam", "password": GOOD, "confirm": GOOD, "email": "sam@gmail.com"})
+        admin.post("/api/admin/staff", {"first_name": "Sam", "last_name": "Staff", "username": "sam", "password": GOOD, "confirm": GOOD, "email": "sam@gmail.com"})
         guest = self.browser()
         guest.post("/api/auth/forgot/send-code", {"email": "sam@gmail.com"})
         done = guest.post("/api/auth/forgot/reset", {"email": "sam@gmail.com", "code": self.mailer.last_code(), "password": "NewPassw0rd", "confirm": "NewPassw0rd"})
@@ -246,9 +352,12 @@ class ForgotPasswordTests(ApiTestCase):
         admin = self.admin()
         first = admin.post("/api/admin/roster/cmdi").get_json()
         self.assertEqual((first["added"], first["skipped"]), (15, []))
-        names = [r["full_name"] for r in admin.get("/api/admin/roster").get_json()]
-        self.assertIn("Jerome Lacap Biñas", names)
+        rows = admin.get("/api/admin/roster").get_json()
+        names = [r["full_name"] for r in rows]
+        self.assertIn("Jerome L. Biñas", names)
         self.assertIn("Pilar M. Fandiño", names)
+        self.assertTrue(all(r["employee_id"].startswith("2026-") for r in rows))               # every person has an employee ID
+        self.assertTrue(all(r["first_name"] and r["last_name"] for r in rows))
         second = admin.post("/api/admin/roster/cmdi").get_json()
         self.assertEqual((second["added"], len(second["skipped"])), (0, 15))      # nobody is added twice
 
@@ -440,10 +549,10 @@ class TicketFlowTests(ApiTestCase):
 class AdminTests(ApiTestCase):
     def test_staff_accounts(self):
         admin = self.admin()
-        created = admin.post("/api/admin/staff", {"full_name": "Sam Staff", "username": "sam", "password": GOOD, "confirm": GOOD})
+        created = admin.post("/api/admin/staff", {"first_name": "Sam", "last_name": "Staff", "username": "sam", "password": GOOD, "confirm": GOOD})
         self.assertEqual((created.status_code, created.get_json()["user"]["role"]), (201, "staff"))
         self.assertEqual([u["username"] for u in admin.get("/api/admin/staff").get_json()], ["wilson", "sam"])
-        sneaky = admin.post("/api/admin/staff", {"full_name": "Second Admin", "username": "second", "password": GOOD,
+        sneaky = admin.post("/api/admin/staff", {"first_name": "Second", "last_name": "Admin", "username": "second", "password": GOOD,
                                                  "confirm": GOOD, "role": "admin"})
         self.assertEqual(sneaky.get_json()["user"]["role"], "staff")             # a role cannot be chosen: only IT staff
         self.assertEqual(admin.post("/api/admin/accounts/wilson/active", {"active": False}).status_code, 403)
@@ -454,10 +563,10 @@ class AdminTests(ApiTestCase):
 
     def test_the_roster(self):
         admin = self.admin()
-        self.assertEqual(admin.post("/api/admin/roster", {"employee_id": "EMP-1", "full_name": "Ana Cruz", "building": "Library"}).status_code, 201)
-        self.assertEqual(admin.post("/api/admin/roster", {"employee_id": "EMP-1", "full_name": "Ana Cruz", "building": "Library"}).status_code, 409)
-        self.assertEqual(admin.post("/api/admin/roster", {"employee_id": "x", "full_name": "Ana Cruz", "building": "Library"}).status_code, 400)
-        imported = admin.post("/api/admin/roster/import", {"csv": "employee_id,full_name,building\nEMP-2,Ben Reyes,Clinic\nEMP-1,Dup,Clinic\n"}).get_json()
+        self.assertEqual(admin.post("/api/admin/roster", {"employee_id": "EMP-1", "first_name": "Ana", "last_name": "Cruz", "building": "Library"}).status_code, 201)
+        self.assertEqual(admin.post("/api/admin/roster", {"employee_id": "EMP-1", "first_name": "Ana", "last_name": "Cruz", "building": "Library"}).status_code, 409)
+        self.assertEqual(admin.post("/api/admin/roster", {"employee_id": "x", "first_name": "Ana", "last_name": "Cruz", "building": "Library"}).status_code, 400)
+        imported = admin.post("/api/admin/roster/import", {"csv": "employee_id,first_name,last_name,building\nEMP-2,Ben,Reyes,Clinic\nEMP-1,Dup,Dup,Clinic\n"}).get_json()
         self.assertEqual((imported["added"], imported["skipped"][0]["line"]), (1, 3))
         self.assertEqual(admin.post("/api/admin/roster/import", {"csv": "nonsense"}).status_code, 400)
         self.assertEqual([r["status"] for r in admin.get("/api/admin/roster").get_json()], ["Not signed up yet"] * 2)

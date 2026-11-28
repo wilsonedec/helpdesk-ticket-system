@@ -16,7 +16,7 @@ class Guards:
         if not key:
             return None
         user = self._accounts.get(key)
-        if user is None or not user["is_active"]:
+        if user is None or not user["is_active"] or not user["approved"]:
             return None
         return self._accounts.public(user)
 

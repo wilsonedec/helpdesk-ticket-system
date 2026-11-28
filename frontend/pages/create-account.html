@@ -4,27 +4,36 @@
         <div class="auth-badge"><span data-icon="users" data-size="26"></span></div>
         <h1>Create your account</h1>
 
-        <!-- Step 1: the email. A code is sent to it. -->
+        <!-- Step 1: the employee ID (the name fills in by itself) and the email. A code is sent to the email. -->
         <section id="step-email">
-          <p class="muted">For faculty and staff of CMDI. We send a 6 digit code to your email to check that it is yours.</p>
+          <p class="muted">For faculty and staff of CMDI. Type your employee ID and your name appears. We send a 6 digit code to your email to check that it is yours.</p>
           <form id="email-form" novalidate>
-            <div class="field"><label for="email">Your email</label><input id="email" type="email" autocomplete="email" maxlength="120" placeholder="Example: name@gmail.com" autofocus></div>
+            <div class="field">
+              <label for="employee-id">Employee ID</label>
+              <input id="employee-id" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="Example: 2026-0001" autofocus>
+            </div>
+            <div id="lookup-card" class="lookup-result" role="status" aria-live="polite" hidden></div>
+            <div class="name-row">
+              <div class="field"><label for="first-name">First name</label><input id="first-name" type="text" readonly tabindex="-1" placeholder="Filled in for you"></div>
+              <div class="field"><label for="middle-initial">M.I.</label><input id="middle-initial" type="text" readonly tabindex="-1" placeholder="-"></div>
+              <div class="field"><label for="last-name">Last name</label><input id="last-name" type="text" readonly tabindex="-1" placeholder="Filled in for you"></div>
+            </div>
+            <div class="field"><label for="email">Your email</label><input id="email" type="email" autocomplete="email" maxlength="120" placeholder="Example: name@gmail.com"></div>
             <p id="email-error" class="form-error" role="alert"></p>
             <button id="send-btn" class="btn btn-primary btn-block" type="submit">Send me a code</button>
           </form>
         </section>
 
-        <!-- Step 2: the name from the list, the code, and a password. -->
+        <!-- Step 2: the code and a password. Then the administrator has to approve the account. -->
         <section id="step-details" hidden>
-          <p class="muted">A code was sent to <strong id="sent-to"></strong>. <button type="button" class="link-btn" id="change-email">Use a different email</button></p>
+          <p class="muted">A code was sent to <strong id="sent-to"></strong>. <button type="button" class="link-btn" id="change-email">Back</button></p>
+          <div class="who-card"><strong id="who-name"></strong><span id="who-id"></span></div>
           <form id="details-form" novalidate>
-            <div class="field-row">
-              <div class="field"><label for="person">Your name</label><select id="person" class="select"></select></div>
-              <div class="field"><label for="code">6 digit code</label><input id="code" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></div>
-            </div>
+            <div class="field"><label for="code">6 digit code</label><input id="code" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></div>
             {% include "partials/password-fields.html" %}
             <p id="form-error" class="form-error" role="alert"></p>
             <button id="submit-btn" class="btn btn-primary btn-block" type="submit">Create account</button>
+            <p class="approval-note">The administrator checks every new account. We will email you when yours is approved.</p>
             <button type="button" class="link-btn center-link" id="resend-btn">Send the code again</button>
           </form>
         </section>

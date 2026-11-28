@@ -77,7 +77,7 @@ class PulseTests(ServiceTestCase):
         header = {"X-Requested-With": "fetch"}
         self.assertEqual(client.get("/api/pulse").status_code, 401)            # must be logged in
         password = "Str0ng!Pass#1"
-        client.post("/api/auth/setup", json={"full_name": "Ann Admin", "username": "ann", "password": password, "confirm": password}, headers=header)
+        client.post("/api/auth/setup", json={"first_name": "Ann", "last_name": "Admin", "username": "ann", "password": password, "confirm": password}, headers=header)
         first = client.get("/api/pulse").get_json()["version"]
         self.assertEqual(client.get("/api/pulse").get_json()["version"], first)  # nothing changed
         client.post("/api/tickets", json={"issue": "x", "reporter": "y", "building": "IT Building", "room": "R", "priority": 3}, headers=header)

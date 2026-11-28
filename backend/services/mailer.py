@@ -1,4 +1,4 @@
-"""Sending email. It is used for the codes of Create account and Forgot password.
+"""Sending email: the codes of Create account and Forgot password, and the news about an account request.
 
 The settings are in a plain text file, mail_settings.txt, next to the database:
 
@@ -72,7 +72,8 @@ class Mailer:
                     "message": "Email is not set up yet. Open mail_settings.txt and fill in gmail_address and app_password."}
         return {"mode": "gmail", "ready": True, "message": f"Codes are sent from {settings['gmail_address']}."}
 
-    def send(self, to, subject, body):
+    def send(self, to, subject, body, html=None):
+        """`body` is the plain text. `html` is the tidy version that most mail apps show instead of it."""
         settings = read_mail_settings(self._settings_file)
         mode = settings.get("mode", "gmail").lower()
         if mode == "console":
@@ -88,6 +89,8 @@ class Mailer:
         message["To"] = to
         message["Subject"] = subject
         message.set_content(body)
+        if html:
+            message.add_alternative(html, subtype="html")
         self._send_through_gmail(sender, settings["app_password"].replace(" ", ""), message)
 
     @staticmethod
@@ -121,8 +124,8 @@ class MemoryMailer:
     def status(self):
         return {"mode": "memory", "ready": True, "message": "Test mailer."}
 
-    def send(self, to, subject, body):
-        self.sent.append({"to": to, "subject": subject, "body": body})
+    def send(self, to, subject, body, html=None):
+        self.sent.append({"to": to, "subject": subject, "body": body, "html": html})
 
     def last_code(self):
         """The 6 digit code in the newest message."""

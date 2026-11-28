@@ -1,6 +1,6 @@
 "use strict";
 
-/* What the buttons of the Users page do: switch tabs, disable or enable an account, remove from the roster. */
+/* What the buttons of the Users page do: switch tabs, approve or reject a request, disable or enable an account, remove from the roster. */
 
 function switchUsersTab(tab) {
   state.usersTab = tab;
@@ -22,12 +22,37 @@ function toggleActive(button) {
   });
 }
 
-/* Adds the real CMDI faculty and staff names (people who are already in the roster are skipped). */
+/* The email part of an Approve or Reject answer: said plainly, so the administrator knows if the person was told. */
+function emailedSentence(result, name) {
+  return result.emailed ? ` ${name} was told by email.` : ` The email could not be sent (${result.email_problem}). Please tell ${name} yourself.`;
+}
+
+/* The administrator lets the person in. They get an email, and they can log in. */
+function approveAccount(button) {
+  const name = button.dataset.name;
+  return perform(() => post(`/api/admin/accounts/${encodeURIComponent(button.dataset.key)}/approve`), {
+    button,
+    confirm: { title: `Approve ${name}?`, message: "They will get an email and can log in right away.", confirmLabel: "Yes, approve" },
+    success: (r) => ({ title: "Account approved", message: `${name} can now log in.${emailedSentence(r, name)}` }),
+  });
+}
+
+/* The administrator says no. The request is removed, and the person stays in the roster so they can ask again. */
+function rejectAccount(button) {
+  const name = button.dataset.name;
+  return perform(() => post(`/api/admin/accounts/${encodeURIComponent(button.dataset.key)}/reject`), {
+    button,
+    confirm: { title: `Reject ${name}?`, message: "The request is removed and they get an email. They stay in the roster, so they can ask again later.", confirmLabel: "Yes, reject", danger: true },
+    success: (r) => ({ title: "Request rejected", message: `The request of ${name} was removed.${emailedSentence(r, name)}` }),
+  });
+}
+
+/* Adds the CMDI faculty and staff list, database/cmdi_faculty.csv (people who are already in the roster are skipped). */
 function loadCmdiList(button) {
   return perform(() => post("/api/admin/roster/cmdi"), {
     button,
-    confirm: { title: "Load the CMDI faculty list?", message: "The names of the CMDI faculty and staff are added to the roster. Anyone already in the roster is skipped. You add their emails after.", confirmLabel: "Yes, load the list" },
-    success: (r) => ({ title: "CMDI list loaded", message: `${r.added} people were added${r.skipped.length ? `, ${r.skipped.length} were already there` : ""}. Now add each person's email with Edit.` }),
+    confirm: { title: "Load the CMDI faculty list?", message: "The people in database/cmdi_faculty.csv (employee ID and name) are added to the roster. Anyone already in the roster is skipped. You add their emails after.", confirmLabel: "Yes, load the list" },
+    success: (r) => ({ title: "CMDI list loaded", message: `${r.added} people were added${r.skipped.length ? `, ${r.skipped.length} were skipped (already there, or a problem in the file)` : ""}. Now add each person's email with Edit.` }),
   });
 }
 

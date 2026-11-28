@@ -126,7 +126,7 @@
       <div id="view-users" hidden>
         <div class="segmented" role="tablist" aria-label="Users">
           <button type="button" role="tab" data-action="users-tab" data-tab="accounts" aria-selected="true">Accounts</button>
-          <button type="button" role="tab" data-action="users-tab" data-tab="roster" aria-selected="false">Faculty roster</button>
+          <button type="button" role="tab" data-action="users-tab" data-tab="roster" aria-selected="false">Faculty roster<span class="tab-badge" id="roster-badge" hidden></span></button>
         </div>
         <div id="roster-summary" class="roster-summary card" hidden></div>
         <div class="card flush"><table id="users-table" class="data-table"></table></div>
@@ -254,8 +254,10 @@
 <dialog id="staff-dialog" aria-labelledby="staff-dialog-title">
   <form id="staff-form" novalidate>
     <h2 id="staff-dialog-title">Add IT staff</h2>
-    <label for="s-name">Full name</label>
-    <input id="s-name" type="text" maxlength="60" autocomplete="off">
+    <div class="form-grid">
+      <div class="dialog-field"><label for="s-first"><span>First name</span></label><input id="s-first" type="text" maxlength="25" autocomplete="off"></div>
+      <div class="dialog-field"><label for="s-last"><span>Last name</span></label><input id="s-last" type="text" maxlength="25" autocomplete="off"></div>
+    </div>
     <label for="s-username">Username</label>
     <input id="s-username" type="text" maxlength="20" autocomplete="off" placeholder="Letters, numbers and underscores">
     <label for="s-email">Email (for Forgot password)</label>
@@ -280,10 +282,16 @@
     <header class="dialog-head">
       <span class="dialog-badge" data-icon="users" data-size="22"></span>
       <div><h2 id="faculty-dialog-title">Add faculty to the roster</h2>
-        <p class="muted small">Only people in the roster can create an account.</p></div>
+        <p class="muted small">Only people in the roster can ask for an account.</p></div>
     </header>
     <input id="fa-key" type="hidden">
-    <div class="dialog-field"><label for="fa-name"><span>Full name</span></label><input id="fa-name" type="text" maxlength="60" autocomplete="off"></div>
+    <div class="dialog-field"><label for="fa-id"><span>Employee ID</span><span class="char-count">also their username</span></label>
+      <input id="fa-id" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Example: 2026-0001"></div>
+    <div class="form-grid name-grid">
+      <div class="dialog-field"><label for="fa-first"><span>First name</span></label><input id="fa-first" type="text" maxlength="25" autocomplete="off"></div>
+      <div class="dialog-field"><label for="fa-initial"><span>M.I.</span></label><input id="fa-initial" type="text" maxlength="2" autocomplete="off" placeholder="A"></div>
+      <div class="dialog-field"><label for="fa-last"><span>Last name</span></label><input id="fa-last" type="text" maxlength="25" autocomplete="off"></div>
+    </div>
     <div class="form-grid">
       <div class="dialog-field"><label for="fa-building"><span>Office (building)</span></label><select id="fa-building" class="select"></select></div>
       <div class="dialog-field"><label for="fa-position"><span>Position</span></label><input id="fa-position" type="text" maxlength="40" autocomplete="off" placeholder="Example: Librarian"></div>
@@ -320,7 +328,7 @@
 <dialog id="import-dialog" aria-labelledby="import-dialog-title">
   <form id="import-form" novalidate>
     <h2 id="import-dialog-title">Import the faculty roster</h2>
-    <p class="muted small">Choose a CSV file. It needs the column <code>full_name</code>. The columns <code>building</code>, <code>position</code> and <code>email</code> are optional. Good rows are added, and rows with a problem are listed so you can fix them.</p>
+    <p class="muted small">Choose a CSV file. It needs the columns <code>employee_id</code>, <code>first_name</code> and <code>last_name</code>. The columns <code>middle_initial</code>, <code>building</code>, <code>position</code> and <code>email</code> are optional. Good rows are added, and rows with a problem are listed so you can fix them.</p>
     <div class="file-row">
       <span id="import-name" class="file-name muted">No file chosen</span>
       <button type="button" class="btn btn-small" data-action="choose-csv">Choose file</button>
@@ -363,9 +371,9 @@
         <p class="muted small">This is the name other people see.</p>
       </div>
     </header>
-    <div class="dialog-field">
-      <label for="n-name"><span>Full name</span></label>
-      <input id="n-name" type="text" maxlength="60" autocomplete="name">
+    <div class="form-grid">
+      <div class="dialog-field"><label for="n-first"><span>First name</span></label><input id="n-first" type="text" maxlength="25" autocomplete="given-name"></div>
+      <div class="dialog-field"><label for="n-last"><span>Last name</span></label><input id="n-last" type="text" maxlength="25" autocomplete="family-name"></div>
     </div>
     <p class="muted small">Tickets you already handled keep the name they were saved with.</p>
     <p id="name-error" class="form-error" role="alert"></p>

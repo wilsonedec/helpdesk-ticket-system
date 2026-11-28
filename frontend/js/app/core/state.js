@@ -38,6 +38,7 @@ const state = {
   presets: [],          // the building list from buildings.txt (the drop-down lists)
   staff: [],            // the Users page: administrator and IT staff
   roster: [],           // the Users page: faculty roster
+  pending: 0,           // how many new accounts wait for the administrator to approve them
   mail: null,           // the Tools page: is Gmail ready?
   audit: { items: [], page: 1, pages: 1, total: 0, category: "all" },
   inside: null,         // heap and hash table numbers (Tools page)

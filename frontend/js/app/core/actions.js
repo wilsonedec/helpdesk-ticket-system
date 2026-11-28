@@ -17,6 +17,7 @@ let lastSignature = "";
 async function refresh({ quiet = false } = {}) {
   try {
     const jobs = { summary: api("/api/summary") };
+    if (isAdmin()) jobs.pending = api("/api/admin/pending-count");       // the number on the Users link
     if (state.view === "dashboard") {
       if (state.search) jobs.found = api(`/api/search?q=${encodeURIComponent(state.search.query)}`);
       else jobs.list = api(listUrl());
@@ -48,6 +49,7 @@ async function refresh({ quiet = false } = {}) {
     lastSignature = signature;
 
     state.summary = data.summary;
+    if (data.pending) state.pending = data.pending.count;
     if (data.list) { state.list = data.list; state.page = data.list.page; }
     if (data.found) state.search = data.found;
     if ("detail" in data) {
@@ -181,7 +183,6 @@ function handleAction(button) {
     case "choose-ticket-picture": return chooseNewTicketPicture();
     // notifications
     case "toggle-bell": return toggleBell();
-    case "mark-read": return markAllRead();
     case "open-notification": return openNotification(button.dataset.id, button.dataset.time);
     // administrator
     case "users-tab": return switchUsersTab(button.dataset.tab);
@@ -196,6 +197,8 @@ function handleAction(button) {
     case "toggle-active": return toggleActive(button);
     case "reset-password": return openResetDialog(button);
     case "remove-roster": return removeFromRoster(button);
+    case "approve-account": return approveAccount(button);
+    case "reject-account": return rejectAccount(button);
     case "seed": return loadSamples(button);
     case "remove-samples": return removeSamples(button);
     case "bench": return runBenchmark(button);

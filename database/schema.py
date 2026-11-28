@@ -36,12 +36,19 @@ TABLES = [
         created_at TEXT NOT NULL,
         building TEXT NOT NULL DEFAULT '',
         photo TEXT NOT NULL DEFAULT '',
-        email TEXT NOT NULL DEFAULT ''
+        email TEXT NOT NULL DEFAULT '',
+        approved INTEGER NOT NULL DEFAULT 1,
+        first_name TEXT NOT NULL DEFAULT '',
+        middle_initial TEXT NOT NULL DEFAULT '',
+        last_name TEXT NOT NULL DEFAULT ''
     )""",
     """CREATE TABLE IF NOT EXISTS roster (
         employee_key TEXT PRIMARY KEY,
         employee_id TEXT NOT NULL,
         full_name TEXT NOT NULL,
+        first_name TEXT NOT NULL DEFAULT '',
+        middle_initial TEXT NOT NULL DEFAULT '',
+        last_name TEXT NOT NULL DEFAULT '',
         building TEXT NOT NULL DEFAULT '',
         created_at TEXT NOT NULL,
         position TEXT NOT NULL DEFAULT '',
@@ -76,9 +83,16 @@ ADDED_COLUMNS = {
         "building": "TEXT NOT NULL DEFAULT ''",
         "photo": "TEXT NOT NULL DEFAULT ''",
         "email": "TEXT NOT NULL DEFAULT ''",
+        "approved": "INTEGER NOT NULL DEFAULT 1",          # 0 while a new faculty account waits for the administrator
+        "first_name": "TEXT NOT NULL DEFAULT ''",
+        "middle_initial": "TEXT NOT NULL DEFAULT ''",
+        "last_name": "TEXT NOT NULL DEFAULT ''",
     },
     "roster": {
         "position": "TEXT NOT NULL DEFAULT ''",
         "email": "TEXT NOT NULL DEFAULT ''",
+        "first_name": "TEXT NOT NULL DEFAULT ''",
+        "middle_initial": "TEXT NOT NULL DEFAULT ''",
+        "last_name": "TEXT NOT NULL DEFAULT ''",
     },
 }

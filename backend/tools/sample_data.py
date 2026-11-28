@@ -1,13 +1,13 @@
-"""Makes realistic sample tickets and a sample faculty roster for testing and for the demo.
+"""Makes realistic sample tickets for testing and for the demo.
 
-Run `python -m backend.tools.sample_data` to rewrite database/sample_tickets.csv and database/sample_roster.csv.
+Run `python -m backend.tools.sample_data` to rewrite database/sample_tickets.csv.
 """
 import csv
 import os
 import random
 from datetime import datetime, timedelta
 
-from ..settings import PRIORITY_NAMES, sample_csv_path, sample_roster_path
+from ..settings import PRIORITY_NAMES, sample_csv_path
 
 # (problem, usual priority)
 PROBLEMS = [
@@ -103,26 +103,7 @@ def write_csv(path, count=1000, seed=2026):
             ])
 
 
-def write_roster_csv(path, count=12, seed=7):
-    """A small faculty roster to try the Import CSV button. Columns: employee_id, full_name, building."""
-    rng = random.Random(seed)
-    names = set()
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
-        writer.writerow(["employee_id", "full_name", "building"])
-        i = 0
-        while i < count:
-            name = f"{rng.choice(FIRST_NAMES)} {rng.choice(LAST_NAMES)}"
-            if name in names:
-                continue
-            names.add(name)
-            writer.writerow([f"EMP-{2041 + i}", name, rng.choice(list(BUILDINGS))])
-            i += 1
-
-
 if __name__ == "__main__":
     os.makedirs(os.path.dirname(sample_csv_path()), exist_ok=True)
     write_csv(sample_csv_path())
-    write_roster_csv(sample_roster_path())
     print("Wrote", sample_csv_path())
-    print("Wrote", sample_roster_path())

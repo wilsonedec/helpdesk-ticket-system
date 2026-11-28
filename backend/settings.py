@@ -42,8 +42,7 @@ ROLES = (ROLE_ADMIN, ROLE_STAFF, ROLE_FACULTY)
 STAFF_ROLES = (ROLE_ADMIN, ROLE_STAFF)
 ROLE_LABELS = {ROLE_ADMIN: "Administrator", ROLE_STAFF: "IT Staff", ROLE_FACULTY: "Faculty"}
 
-MIN_NAME_LENGTH = 2
-MAX_NAME_LENGTH = 60
+MAX_PART_LENGTH = 25          # the first name, and the last name, of a person in the roster
 MIN_USERNAME_LENGTH = 3
 MAX_USERNAME_LENGTH = 20
 PASSWORD_MIN_LENGTH = 8
@@ -118,7 +117,7 @@ def sample_csv_path():
 
 
 def cmdi_roster_path():
-    """The real faculty and staff list of CMDI (names and offices, without emails yet)."""
+    """The faculty and staff list of CMDI: employee ID, first name, middle initial, last name and office (no emails yet)."""
     return os.path.join(resource_dir(), "database", "cmdi_faculty.csv")
 
 
@@ -129,7 +128,3 @@ def mail_settings_path():
 
 def sample_mail_settings_path():
     return os.path.join(resource_dir(), "database", "sample_mail_settings.txt")
-
-
-def sample_roster_path():
-    return os.path.join(data_dir(), "database", "sample_roster.csv")

@@ -7,10 +7,13 @@ initPasswordToggles();
 
 const card = $(".auth-card");
 
-/* A note after logging out, creating an account or resetting a password. */
+/* A note after logging out, asking for an account or resetting a password. */
 const arrivedFrom = new URLSearchParams(window.location.search);
 const note = $("#logged-out-note");
 if (arrivedFrom.get("out")) {
+  note.hidden = false;
+} else if (arrivedFrom.get("requested")) {
+  note.textContent = "Your request was sent to the administrator. We will email you when your account is approved.";
   note.hidden = false;
 } else if (arrivedFrom.get("created")) {
   note.textContent = `Your account is ready. Your username is ${arrivedFrom.get("created")}. You can also log in with your email.`;

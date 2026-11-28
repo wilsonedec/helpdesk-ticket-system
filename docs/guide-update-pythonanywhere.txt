@@ -47,8 +47,13 @@ D. I-CHECK
 E. PARA SA EMAIL (isang beses lang)
 ====================================================
 9. Sundin ang  docs/guide-gmail.txt  para sa mail_settings.txt.
-10. Mag-login bilang admin, pumunta sa Users > roster > "Load CMDI list" para ilagay ang mga pangalan,
-    tapos "Edit" sa bawat isa para ilagay ang email nila.
+10. Mag-login bilang admin, pumunta sa Users > Faculty roster > "Load CMDI list" para ilagay ang mga pangalan
+    at employee ID (galing sa database/cmdi_faculty.csv). Puwede ring "Add faculty" o "Import CSV".
+11. Ang mga faculty ay mag-Create account gamit ang employee ID nila. Lalabas ang request sa Users > Faculty roster
+    bilang "Waiting for approval" (may pulang numero sa Users). Pindutin ang "Approve" para makapag-login sila.
+    Para sa Forgot password, lagyan ng email ang bawat isa (Edit).
+12. Kung may lumang roster sa live site na ginawa ng lumang version (isang "full name" lang), kusa itong hahatiin
+    sa first name at last name. Kung magulo, burahin ang mga lumang tao sa roster at i-load ulit ang CMDI list.
 
 
 ====================================================

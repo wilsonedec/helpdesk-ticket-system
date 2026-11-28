@@ -161,6 +161,8 @@
   }
   .form-dialog form { padding: 20px 18px 24px; gap: 16px; }
   .form-grid { grid-template-columns: 1fr; }
+  .form-grid.name-grid { grid-template-columns: 76px minmax(0, 1fr); }
+  .form-grid.name-grid > :first-child { grid-column: 1 / -1; }
   .priority-picker { grid-template-columns: 1fr 1fr; gap: 8px; }
   .pp { padding: 10px 11px; gap: 9px; }
   .history-btns { flex: 1 1 100%; }

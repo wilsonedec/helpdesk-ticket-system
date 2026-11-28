@@ -4,17 +4,19 @@
 
 function openNameDialog() {
   $("#name-error").textContent = "";
-  $("#n-name").value = state.me.full_name;
+  $("#n-first").value = state.me.first_name || "";
+  $("#n-last").value = state.me.last_name || "";
   $("#name-dialog").showModal();
-  $("#n-name").select();
+  $("#n-first").select();
 }
 
 async function submitName(event) {
   event.preventDefault();
-  const fullName = $("#n-name").value.trim().replace(/\s+/g, " ");
-  if (fullName === state.me.full_name) { $("#name-dialog").close(); return; }
+  const first = $("#n-first").value.trim().replace(/\s+/g, " ");
+  const last = $("#n-last").value.trim().replace(/\s+/g, " ");
+  if (first === state.me.first_name && last === state.me.last_name) { $("#name-dialog").close(); return; }
   try {
-    const result = await post("/api/auth/name", { full_name: fullName });
+    const result = await post("/api/auth/name", { first_name: first, last_name: last });
     state.me = result.user;
     $("#name-dialog").close();
     await refresh();

@@ -19,25 +19,26 @@ def register_auth_routes(app, accounts, recovery, guards):
     @app.post("/api/auth/setup")
     def setup():
         data = body()
-        user = accounts.setup_admin(data.get("full_name"), data.get("username"),
+        user = accounts.setup_admin(data.get("first_name"), data.get("last_name"), data.get("username"),
                                     data.get("password"), data.get("confirm"), data.get("email"))
         session["username"] = user["key"]          # the administrator is logged in right away
         return jsonify({"user": user}), 201
 
-    # ---- Create account (faculty): email code, then the name and a password ----
-    @app.get("/api/auth/signup/people")
-    def signup_people():
-        return jsonify({"people": recovery.people_to_choose()})
+    # ---- Create account (faculty): employee ID and email code, then a password. The administrator approves it. ----
+    @app.get("/api/auth/signup/lookup")
+    def signup_lookup():
+        return jsonify(recovery.lookup(request.args.get("employee_id"), computer()))
 
     @app.post("/api/auth/signup/send-code")
     def signup_send_code():
-        return jsonify(recovery.send_signup_code(body().get("email"), computer()))
+        data = body()
+        return jsonify(recovery.send_signup_code(data.get("email"), data.get("employee_id"), computer()))
 
     @app.post("/api/auth/signup")
     def signup():
         data = body()
         user = recovery.sign_up(data.get("email"), data.get("code"), data.get("employee_id"), data.get("password"), data.get("confirm"))
-        return jsonify({"user": user}), 201
+        return jsonify({"user": user, "pending": True}), 201
 
     # ---- Forgot password: email code, then a new password ----
     @app.post("/api/auth/forgot/send-code")
@@ -81,7 +82,7 @@ def register_auth_routes(app, accounts, recovery, guards):
     @app.post("/api/auth/name")
     @guards.login_required
     def change_name():
-        return jsonify({"user": accounts.change_name(g.user, body().get("full_name"))})
+        return jsonify({"user": accounts.change_name(g.user, body().get("first_name"), body().get("last_name"))})
 
     @app.post("/api/auth/photo")
     @guards.login_required

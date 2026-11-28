@@ -55,8 +55,8 @@ HelpdeskTicketSystem/
         rules.py                   small helpers: ticket IDs, times, pages, checks on what a person typed
         buildings.py               reads buildings.txt
       accounts/                  everything about people
-        service.py                 accounts, login, passwords, name, email, roster overview
-        roster.py                  the faculty roster, and the short usernames made from names
+        service.py                 accounts, login, passwords, name, email, approval, roster overview
+        roster.py                  the faculty roster: employee ID, first name, middle initial, last name
         recovery.py                Create account and Forgot password (the emailed code steps)
         codes.py                   the 6 digit codes and their limits
         passwords.py               password hashing and the password rules
@@ -75,8 +75,8 @@ HelpdeskTicketSystem/
     ticket_database.py, account_database.py, roster_database.py, audit_database.py, note_database.py
     sample_buildings.txt         the first list of buildings (becomes buildings.txt)
     sample_mail_settings.txt     the first mail settings (becomes mail_settings.txt)
-    cmdi_faculty.csv             the real CMDI faculty and staff names
-    sample_roster.csv, sample_tickets.csv   made-up data for testing
+    cmdi_faculty.csv             the CMDI faculty and staff list (employee ID, first name, middle initial, last name, office)
+    sample_tickets.csv           made-up tickets for testing
 
   frontend/                      what the browser shows
     pages/                       the HTML: app.html (the system), login.html, create-account.html,
@@ -118,15 +118,19 @@ An action always goes in the same order: check what the person typed (`rules.py`
 | --- | --- | --- |
 | Administrator | The Setup page, once. There is only one. | Everything: handle tickets, manage IT staff and the roster, audit trail, tools |
 | IT Staff | Added by the administrator (Users, Accounts) | See all tickets, process, resolve, reopen, assign or take over, change priority, add notes, undo and redo, export |
-| Faculty | They create it themselves, but only if the administrator put their name in the roster | Send tickets (the office comes from the roster), add a picture, follow only their own tickets |
+| Faculty | They ask for it themselves with their employee ID, but only if the administrator put them in the roster, and the administrator must approve it | Send tickets (the office comes from the roster), add a picture, follow only their own tickets |
 
 Passwords need 8 or more characters with an uppercase letter, a lowercase letter and a number. They are saved only as a salted PBKDF2 hash. Five wrong passwords lock a username for one minute. Students do not have accounts: IT staff can log a ticket for a student with the "Reported by" box.
 
 ## Accounts, the roster and email
 
-**The roster.** Only people in the faculty roster can create an account. The administrator adds them on Users > Roster: one by one, from a CSV file (the column `full_name` is needed, and `building`, `position` and `email` are optional), or with the button **Load CMDI list**, which adds the real names in `database/cmdi_faculty.csv`. Every person gets a short username made from the first name (`marione`, `lloyd`). If two people would get the same one, the second gets the first letter of the last name, then a number.
+**Names.** Wherever a person's name is typed (the Setup page, Add IT staff, Edit your name) there are two boxes: **First name** and **Last name**. The faculty roster also has a **middle initial**. The full name that people see is made from the parts, for example "Maria S. Santos".
 
-**Create account.** The person opens Create account, types their email, and gets a 6 digit code. They choose their name from the list of people who have no account yet, type the code, and choose a password. If the administrator already typed an email for that name, only that email can claim it. If not, the email is saved there, so the administrator should add emails to the roster first. A person can log in with the username or with the email.
+**The roster.** Only people in the faculty roster can ask for an account. Each person has an **employee ID** (for example `2026-0001`), a **first name**, a **middle initial** (can be empty) and a **last name**, kept in separate columns. The administrator adds them on Users > Faculty roster: one by one with **Add faculty**, from a CSV file with **Import CSV**, or with **Load CMDI list**, which adds the people in `database/cmdi_faculty.csv`. The CSV needs the columns `employee_id`, `first_name` and `last_name`. The columns `middle_initial`, `building`, `position` and `email` are optional. The employee ID is also the username.
+
+**Create account.** The person opens Create account and types their **employee ID**. The system fills in the first name, middle initial and last name by itself. Then they type their email and get a 6 digit code (the email greets them by name, for example "Good morning, Maria S. Santos."). They type the code and choose a password. If the administrator already typed an email for that person, only that email can be used.
+
+**Approval.** The new account is not active yet. It appears on Users > Faculty roster as **Waiting for approval** (and a red number shows on the Users link). The administrator presses **Approve** or **Reject**, and the person gets an email either way. Until it is approved, the person cannot log in. After that, they can log in with the employee ID or with the email. The number of waiting requests shows on the Users link and on the Faculty roster tab, and it disappears when there are none.
 
 **Forgot password.** On the login page: type the email, get a code, choose a new password. The answer is the same for every email, so nobody can find out who has an account. IT staff need an email on their account (Users > Email) to use it.
 
@@ -139,7 +143,7 @@ Passwords need 8 or more characters with an uppercase letter, a lowercase letter
 - **The building list** is the text file `buildings.txt`, one building on each line ([docs/guide-buildings.txt](docs/guide-buildings.txt)). A building that tickets already use stays selectable even if it is removed from the file.
 - **Handing a ticket over.** When an IT staff member cannot continue (an emergency), another presses **Take over**. The audit trail records "Handed over ticket" with who it came from and who took it, and the ticket's **History** shows it. Undo takes the ticket back.
 - **Undo and Redo.** Undo takes the last action back, and Redo does it again. A new action ends the Redo line. Only the person who did the action, or the administrator, can undo it.
-- **The bell** keeps the newest 15 notifications. A 16th pushes out the oldest one. The red number counts the ones you have not opened, and opening one makes the number go down at once while it stays in the list.
+- **The bell** keeps the newest 15 notifications. A 16th pushes out the oldest one. The moment you click the bell, everything in it counts as read and the red number goes away. The notifications are never deleted when you click them. Clicking one opens its ticket.
 - **Editing your name:** click your name in the sidebar. A ticket keeps the name that was shown when something happened.
 - **Live updates.** The page asks the server every 8 seconds "did anything change?", and reloads at once if yes.
 - **The clock.** On the web host the clock is set to Asia/Manila (`backend/wsgi.py`).
