@@ -29,6 +29,7 @@ def reset_admin_password(db_path, new_password):
 
 
 def main():
+    """Ask for a new password and save it for the administrator."""
     print("Reset the administrator password.")
     password = getpass.getpass("New password: ")
     if password != getpass.getpass("Type it again: "):

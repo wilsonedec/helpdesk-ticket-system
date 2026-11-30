@@ -47,6 +47,7 @@ def build_services(db_path, iterations=PASSWORD_ITERATIONS):
 
 
 def main():
+    """Start the program on this computer: build the services, open the browser and run the web server."""
     tickets, accounts, audit = build_services(default_db_path())
     app = create_app(tickets, accounts, audit, accounts.secret_key())
     url = f"http://{HOST}:{PORT}"

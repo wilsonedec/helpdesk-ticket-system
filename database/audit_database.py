@@ -7,6 +7,7 @@ COLUMNS = "id, time, username, category, action, details"
 
 
 class AuditDatabase:
+    """Reads and writes the `audit_trail` table."""
     def __init__(self, db_path):
         self.db_path = db_path
 

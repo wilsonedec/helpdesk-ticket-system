@@ -29,6 +29,7 @@ def detect_extension(data):
 
 
 class PictureStore:
+    """Saves, reads and deletes the picture files in the uploads folder."""
     def __init__(self, root):
         self.root = root
 

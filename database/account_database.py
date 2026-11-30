@@ -5,6 +5,7 @@ from .connection import connect
 
 
 class AccountDatabase:
+    """Reads and writes the `users` table."""
     def __init__(self, db_path):
         self.db_path = db_path
 
@@ -18,11 +19,11 @@ class AccountDatabase:
         with closing(connect(self.db_path)) as conn:
             cursor = conn.execute(
                 "INSERT INTO users (username, username_key, full_name, role, is_active, password_hash, created_at, "
-                "building, photo, email, approved, first_name, middle_initial, last_name) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "building, photo, email, approved, first_name, last_name) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (user["username"], user["username_key"], user["full_name"], user["role"],
                  1 if user["is_active"] else 0, user["password_hash"], user["created_at"],
                  user["building"], user["photo"], user["email"], 1 if user["approved"] else 0,
-                 user["first_name"], user["middle_initial"], user["last_name"]),
+                 user["first_name"], user["last_name"]),
             )
             conn.commit()
             return cursor.lastrowid

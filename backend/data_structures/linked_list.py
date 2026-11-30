@@ -2,6 +2,7 @@
 
 
 class _Node:
+    """One item of the list: its value, and the links to the item before it and after it."""
     __slots__ = ("value", "prev", "next")
 
     def __init__(self, value):
@@ -29,6 +30,7 @@ class DoublyLinkedList:
         return self.size
 
     def push_front(self, value):
+        """Add a value at the front (the newest end). O(1)."""
         node = _Node(value)
         if self.head is None:
             self.head = node

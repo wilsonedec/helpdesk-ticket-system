@@ -7,6 +7,7 @@ from ..settings import ROLE_ADMIN, STAFF_ROLES
 
 
 class Guards:
+    """The decorators that protect the routes: login_required, staff_required and admin_required."""
     def __init__(self, accounts):
         self._accounts = accounts
 
@@ -21,7 +22,9 @@ class Guards:
         return self._accounts.public(user)
 
     def _require(self, roles):
+        """Make a decorator that lets only the given roles through."""
         def decorator(view):
+            """Wrap one view with the login and role check."""
             @wraps(view)
             def wrapper(*args, **kwargs):
                 user = self.current_user()

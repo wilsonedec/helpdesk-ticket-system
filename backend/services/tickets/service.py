@@ -34,6 +34,7 @@ from .store import TicketStore
 
 
 class TicketService:
+    """Every action on tickets, with its rules. The routes call only this class for tickets."""
     def __init__(self, database, audit, notes, pictures, buildings_file=None):
         self._audit = audit
         self._notes = notes
@@ -58,6 +59,7 @@ class TicketService:
     # Actions on tickets
     # ==================================================================
     def add_ticket(self, actor, issue, reporter, building, room, priority):
+        """Send a new ticket. Faculty always report for themselves, from the building of their account."""
         if not is_staff(actor):
             reporter = actor["full_name"]                       # faculty always report for themselves ...
             building = actor.get("building") or building         # ... from the building in their account
@@ -106,6 +108,7 @@ class TicketService:
             return self.store.present(ticket)
 
     def resolve(self, actor, ticket_id):
+        """Mark a ticket as resolved."""
         with self._lock:
             ticket = self.store.require(actor, ticket_id)
             if ticket["status"] == STATUS_RESOLVED:
@@ -159,6 +162,7 @@ class TicketService:
     # Notes (staff only) and pictures
     # ==================================================================
     def add_note(self, actor, ticket_id, text):
+        """Add a note to a ticket (staff only)."""
         text = str(text or "").strip()
         if not text:
             raise ValidationError("Write a note first.")
@@ -184,6 +188,7 @@ class TicketService:
             return self.store.present(ticket)
 
     def remove_picture(self, actor, ticket_id):
+        """Remove the picture of a ticket."""
         with self._lock:
             ticket = self.store.require(actor, ticket_id)
             if not ticket["picture"]:

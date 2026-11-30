@@ -1,7 +1,7 @@
 """Create account and Forgot password, both proved with a code that is sent by email.
 
-  Create account   1. the person types their employee ID (the name is filled in from the roster) and their email,
-                      and gets a code
+  Create account   1. the person types their employee ID (the first name and last name are filled in from the roster,
+                      and can be corrected) and their email, and gets a code
                    2. they type the code and choose a password
                    3. the request waits for the administrator. When it is approved, the person gets an email and can log in.
                    Only people who are in the faculty roster can ask, so strangers cannot sign up.
@@ -25,6 +25,7 @@ RESET_ANSWER = "If that email belongs to an account, a code was sent. Check your
 
 
 class RecoveryService:
+    """Connects the steps of Create account and Forgot password: the checks, the code and the email."""
     def __init__(self, accounts, mailer, codes=None):
         self._accounts = accounts
         self._mailer = mailer
@@ -50,16 +51,17 @@ class RecoveryService:
         self._send(email, emails.signup_code(person["full_name"], code))
         return {"message": f"A code was sent to {email}."}
 
-    def sign_up(self, email, code, employee_id, password, confirm):
+    def sign_up(self, email, code, employee_id, first_name, last_name, password, confirm):
         """Step 2. Everything is checked first, and the code is used last, so a typing mistake does not waste it.
 
+        The person can fix their first name and last name here (the administrator may have typed them wrong).
         The account is made, but it waits for the administrator. The person gets an email that says so.
         """
         email = clean_email(email)
         self._accounts.check_signup(email, employee_id)
         self._accounts.check_new_password(password, confirm)
         self._codes.check(SIGNUP, email, code)
-        user = self._accounts.register_faculty(employee_id, password, confirm, email=email)
+        user = self._accounts.register_faculty(employee_id, first_name, last_name, password, confirm, email=email)
         try:
             self._send(email, emails.request_received(user["full_name"], user["username"]))
         except ServiceError:

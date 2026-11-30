@@ -22,6 +22,7 @@ EXPORT_HEADERS = ["Time", "User", "Type", "Action", "Details"]
 
 
 class AuditTrail:
+    """Records events, reads them back, and keeps the newest ones in a doubly linked list."""
     def __init__(self, database):
         self._db = database
         self._recent = DoublyLinkedList()    # newest ticket events first
@@ -40,6 +41,7 @@ class AuditTrail:
                 self._recent.push_front(entry)
 
     def record(self, username, category, action, details=""):
+        """Save one event (who, which kind, what and the details) in the database and in the linked list."""
         entry = {
             "time": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
             "username": username,

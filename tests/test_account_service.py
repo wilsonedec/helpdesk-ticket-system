@@ -47,12 +47,12 @@ class AccountTestCase(ServiceTestCase):
         super().setUp()
         self.admin = self.accounts.setup_admin("Wilson", "Edec", "wilson", GOOD, GOOD)
 
-    def add_faculty(self, employee_id="2026-0001", first="Maria", initial="S", last="Santos", building="IT Building", email=""):
-        self.accounts.roster_add(self.admin, employee_id, first, initial, last, building, "", email)
+    def add_faculty(self, employee_id="2026-0001", first="Maria", last="Santos", building="IT Building", email=""):
+        self.accounts.roster_add(self.admin, employee_id, first, last, building, "", email)
 
-    def sign_up(self, employee_id="2026-0001", email=""):
-        """The person asks for an account. It waits for the administrator."""
-        return self.accounts.register_faculty(employee_id, GOOD, GOOD, email=email)
+    def sign_up(self, employee_id="2026-0001", email="", first=None, last=None):
+        """The person asks for an account. It waits for the administrator. Without names, the roster names are used."""
+        return self.accounts.register_faculty(employee_id, first, last, GOOD, GOOD, email=email)
 
     def sign_up_and_approve(self, employee_id="2026-0001", email=""):
         user = self.sign_up(employee_id, email)
@@ -80,58 +80,63 @@ class StaffTests(AccountTestCase):
 
 
 class RosterTests(AccountTestCase):
+    def roster_row_in_database(self, employee_id="2026-0001"):
+        conn = sqlite3.connect(os.path.join(self.folder, "test.db"))
+        try:
+            return conn.execute("SELECT full_name, first_name, last_name FROM roster WHERE employee_key = ?", (employee_id.lower(),)).fetchone()
+        finally:
+            conn.close()
+
     def test_add_one_person(self):
         self.add_faculty()
         row = self.accounts.roster_overview()[0]
         self.assertEqual((row["employee_id"], row["full_name"], row["building"], row["status"]),
-                         ("2026-0001", "Maria S. Santos", "IT Building", "Not signed up yet"))
-        self.assertEqual((row["first_name"], row["middle_initial"], row["last_name"]), ("Maria", "S", "Santos"))
-
-    def test_the_middle_initial_can_be_left_empty(self):
-        self.add_faculty(initial="")
-        self.assertEqual(self.accounts.roster_overview()[0]["full_name"], "Maria Santos")
+                         ("2026-0001", "Maria Santos", "IT Building", "Not signed up yet"))
+        self.assertEqual((row["first_name"], row["last_name"]), ("Maria", "Santos"))
+        self.assertNotIn("middle_initial", row)
 
     def test_roster_rules(self):
         self.add_faculty()
         with self.assertRaises(ConflictError):
             self.add_faculty("2026-0001")                        # the same ID again
-        for bad in (("", "Maria", "", "Santos", "IT"), ("2", "Maria", "", "Santos", "IT"), ("2026 0005", "Maria", "", "Santos", "IT"),
-                    ("2026-0005", "", "", "Santos", "IT"), ("2026-0005", "Maria", "", "", "IT"), ("2026-0005", "M4ria", "", "Santos", "IT"),
-                    ("2026-0005", "Maria", "", "Santos", "b" * 41)):
+        for bad in (("", "Maria", "Santos", "IT"), ("2", "Maria", "Santos", "IT"), ("2026 0005", "Maria", "Santos", "IT"),
+                    ("2026-0005", "", "Santos", "IT"), ("2026-0005", "Maria", "", "IT"), ("2026-0005", "M4ria", "Santos", "IT"),
+                    ("2026-0005", "Maria", "Santos", "b" * 41)):
             with self.assertRaises(ValidationError, msg=bad):
                 self.accounts.roster_add(self.admin, *bad)
         with self.assertRaises(ConflictError):
-            self.accounts.roster_add(self.admin, "wilson", "Wilson", "", "Edec", "IT Building")   # an account already uses it
+            self.accounts.roster_add(self.admin, "wilson", "Wilson", "Edec", "IT Building")   # an account already uses it
 
     def test_an_email_belongs_to_one_person(self):
         self.add_faculty(email="maria@gmail.com")
         with self.assertRaises(ConflictError):
-            self.add_faculty("2026-0002", "Jose", "", "Reyes", email="MARIA@gmail.com")
+            self.add_faculty("2026-0002", "Jose", "Reyes", email="MARIA@gmail.com")
 
     def test_edit_a_person(self):
         self.add_faculty()
-        self.accounts.roster_update(self.admin, "2026-0001", "Maria", "L", "Santos-Cruz", "Library", "Librarian", "maria@gmail.com")
+        self.accounts.roster_update(self.admin, "2026-0001", "Maria", "Santos-Cruz", "Library", "Librarian", "maria@gmail.com")
         row = self.accounts.roster_overview()[0]
         self.assertEqual((row["full_name"], row["building"], row["position"], row["email"]),
-                         ("Maria L. Santos-Cruz", "Library", "Librarian", "maria@gmail.com"))
+                         ("Maria Santos-Cruz", "Library", "Librarian", "maria@gmail.com"))
+        self.assertEqual(self.roster_row_in_database(), ("Maria Santos-Cruz", "Maria", "Santos-Cruz"))
 
     def test_the_roster_is_listed_by_last_name(self):
-        self.add_faculty("2026-0001", "Zed", "", "Alvarez")
-        self.add_faculty("2026-0002", "Amy", "", "Cruz")
-        self.add_faculty("2026-0003", "Bea", "", "Alvarez")
+        self.add_faculty("2026-0001", "Zed", "Alvarez")
+        self.add_faculty("2026-0002", "Amy", "Cruz")
+        self.add_faculty("2026-0003", "Bea", "Alvarez")
         self.assertEqual([r["employee_id"] for r in self.accounts.roster_overview()], ["2026-0003", "2026-0001", "2026-0002"])
 
     def test_import_adds_the_good_rows_and_reports_the_bad_ones(self):
         self.add_faculty("2026-0001")
-        text = ("employee_id,first_name,middle_initial,last_name,building\n"
-                "2026-0002,Jose,P,Reyes,Main Building\n"
-                "2026-0001,Maria,,Again,IT Building\n"        # already in the roster
-                "2026 0003,Bad,,Id,IT Building\n"              # not a valid ID
-                "2026-0004,,,Cruz,IT Building\n"               # no first name
-                "2026-0005,Carla,,Cruz,Library\n"
-                "2026-0005,Carla,,Twice,Library\n"             # twice in the file
-                "wilson,Wilson,,Edec,IT Building\n"            # an account already uses it
-                ",,,,\n")
+        text = ("employee_id,first_name,last_name,building\n"
+                "2026-0002,Jose,Reyes,Main Building\n"
+                "2026-0001,Maria,Again,IT Building\n"          # already in the roster
+                "2026 0003,Bad,Id,IT Building\n"                # not a valid ID
+                "2026-0004,,Cruz,IT Building\n"                 # no first name
+                "2026-0005,Carla,Cruz,Library\n"
+                "2026-0005,Carla,Twice,Library\n"               # twice in the file
+                "wilson,Wilson,Edec,IT Building\n"              # an account already uses it
+                ",,,\n")
         result = self.accounts.roster_import(self.admin, text)
         self.assertEqual(result["added"], 2)
         self.assertEqual([s["line"] for s in result["skipped"]], [3, 4, 5, 7, 8])
@@ -146,13 +151,18 @@ class RosterTests(AccountTestCase):
             self.accounts.roster_import(self.admin, "employee_id,first_name,last_name\n" + "2026-0001,Maria,Santos\n" * 20000)
 
     def test_import_accepts_a_file_saved_by_excel(self):
-        text = "\ufeffEmployee_ID, First_Name ,MIDDLE_INITIAL,Last_Name,BUILDING\r\n2026-0002,Jose,P,Reyes,Main Building\r\n"
+        text = "\ufeffEmployee_ID, First_Name ,Last_Name,BUILDING\r\n2026-0002,Jose,Reyes,Main Building\r\n"
         self.assertEqual(self.accounts.roster_import(self.admin, text)["added"], 1)
 
-    def test_the_middle_initial_and_other_columns_are_optional_in_a_file(self):
+    def test_the_other_columns_are_optional_in_a_file(self):
         result = self.accounts.roster_import(self.admin, "employee_id,first_name,last_name\n2026-0002,Jose,Reyes\n")
         self.assertEqual(result["added"], 1)
         self.assertEqual(self.accounts.roster_overview()[0]["full_name"], "Jose Reyes")
+
+    def test_a_leftover_middle_initial_column_is_ignored(self):
+        result = self.accounts.roster_import(self.admin, "employee_id,first_name,middle_initial,last_name\n2026-0002,Melvin,E,Agnote\n")
+        self.assertEqual(result["added"], 1)
+        self.assertEqual(self.accounts.roster_overview()[0]["full_name"], "Melvin Agnote")
 
     def test_remove_from_the_roster(self):
         self.add_faculty()
@@ -171,25 +181,36 @@ class RosterTests(AccountTestCase):
         self.add_faculty()
         self.reload()
         row = self.accounts.roster_overview()[0]
-        self.assertEqual((row["first_name"], row["middle_initial"], row["last_name"]), ("Maria", "S", "Santos"))
+        self.assertEqual((row["first_name"], row["last_name"]), ("Maria", "Santos"))
 
     def test_a_roster_saved_with_one_full_name_is_split_into_parts(self):
         self.add_faculty()
-        conn = sqlite3.connect(os.path.join(self.folder, "test.db"))                       # make it look like the first version: one name, no parts
-        conn.execute("UPDATE roster SET first_name = '', middle_initial = '', last_name = '', full_name = 'Jose Luis P. Reyes'")
+        conn = sqlite3.connect(os.path.join(self.folder, "test.db"))     # make it look like the first version: one name, no parts
+        conn.execute("UPDATE roster SET first_name = '', last_name = '', full_name = 'Jose Luis P. Reyes'")
         conn.commit()
         conn.close()
         self.reload()
         row = self.accounts.roster_overview()[0]
-        self.assertEqual((row["first_name"], row["middle_initial"], row["last_name"]), ("Jose Luis", "P", "Reyes"))
+        self.assertEqual((row["first_name"], row["last_name"], row["full_name"]), ("Jose Luis", "Reyes", "Jose Luis Reyes"))
+        self.assertEqual(self.roster_row_in_database(), ("Jose Luis Reyes", "Jose Luis", "Reyes"))        # and the database is corrected too
+
+    def test_a_name_saved_with_an_initial_loses_it_at_start(self):
+        self.add_faculty("2026-0009", "Melvin", "Agnote")
+        conn = sqlite3.connect(os.path.join(self.folder, "test.db"))
+        conn.execute("UPDATE roster SET full_name = 'Melvin E. Agnote'")
+        conn.commit()
+        conn.close()
+        self.reload()
+        self.assertEqual(self.accounts.roster_overview()[0]["full_name"], "Melvin Agnote")
+        self.assertEqual(self.roster_row_in_database("2026-0009")[0], "Melvin Agnote")
 
 
 class FacultySignUpTests(AccountTestCase):
     def test_lookup_shows_the_name_and_building_from_the_roster(self):
         self.add_faculty()
         found = self.accounts.lookup_employee("2026-0001")
-        self.assertEqual(found, {"employee_id": "2026-0001", "full_name": "Maria S. Santos", "first_name": "Maria",
-                                 "middle_initial": "S", "last_name": "Santos", "building": "IT Building"})
+        self.assertEqual(found, {"employee_id": "2026-0001", "full_name": "Maria Santos", "first_name": "Maria",
+                                 "last_name": "Santos", "building": "IT Building"})
 
     def test_an_id_that_is_not_in_the_roster_cannot_sign_up(self):
         with self.assertRaises(NotFoundError) as caught:
@@ -202,12 +223,52 @@ class FacultySignUpTests(AccountTestCase):
         self.add_faculty()
         user = self.sign_up("2026-0001")
         self.assertEqual((user["role"], user["role_label"], user["full_name"], user["building"], user["username"]),
-                         ("faculty", "Faculty", "Maria S. Santos", "IT Building", "2026-0001"))
+                         ("faculty", "Faculty", "Maria Santos", "IT Building", "2026-0001"))
         self.assertFalse(user["approved"])
         self.assertEqual(self.accounts.roster_overview()[0]["status"], "Waiting for approval")
         self.accounts.approve(self.admin, user["key"])
-        self.assertEqual(self.accounts.login("2026-0001", GOOD)["full_name"], "Maria S. Santos")
+        self.assertEqual(self.accounts.login("2026-0001", GOOD)["full_name"], "Maria Santos")
         self.assertEqual(self.accounts.roster_overview()[0]["status"], "Account created")
+
+    def test_the_person_can_correct_their_name_and_the_administrator_and_the_database_follow(self):
+        self.add_faculty("2026-0001", "Maria", "Sanots")                          # the administrator made a typing mistake
+        user = self.sign_up("2026-0001", first="  Maria  Luisa ", last="Santos")
+        self.assertEqual((user["first_name"], user["last_name"], user["full_name"]), ("Maria Luisa", "Santos", "Maria Luisa Santos"))
+        row = self.accounts.roster_overview()[0]                                  # the administrator already sees the corrected name
+        self.assertEqual((row["full_name"], row["status"]), ("Maria Luisa Santos", "Waiting for approval"))
+        self.accounts.approve(self.admin, user["key"])
+        self.assertEqual(self.roster_row_in_database(), ("Maria Luisa Santos", "Maria Luisa", "Santos"))     # the roster in the database too
+        self.reload()
+        self.assertEqual(self.accounts.roster_overview()[0]["full_name"], "Maria Luisa Santos")
+        self.assertEqual(self.accounts.get("2026-0001")["full_name"], "Maria Luisa Santos")
+
+    def roster_row_in_database(self, employee_id="2026-0001"):
+        conn = sqlite3.connect(os.path.join(self.folder, "test.db"))
+        try:
+            return conn.execute("SELECT full_name, first_name, last_name FROM roster WHERE employee_key = ?", (employee_id.lower(),)).fetchone()
+        finally:
+            conn.close()
+
+    def test_a_rejected_request_does_not_change_the_roster_name(self):
+        self.add_faculty()
+        self.sign_up(first="Someone", last="Else")
+        self.accounts.reject(self.admin, "2026-0001")
+        self.assertEqual(self.accounts.roster_overview()[0]["full_name"], "Maria Santos")
+        self.assertEqual(self.roster_row_in_database(), ("Maria Santos", "Maria", "Santos"))
+
+    def test_bad_names_are_refused_when_signing_up(self):
+        self.add_faculty()
+        for first, last in (("M4ria", "Santos"), ("Maria", "S" * 26), ("Maria", "<b>")):
+            with self.assertRaises(ValidationError, msg=(first, last)):
+                self.sign_up(first=first, last=last)
+        self.assertEqual(self.accounts.roster_overview()[0]["status"], "Not signed up yet")
+
+    def test_editing_your_own_name_later_also_changes_the_roster_and_the_database(self):
+        self.add_faculty()
+        user = self.sign_up_and_approve()
+        self.accounts.change_name(user, "Maria Luisa", "Santos-Cruz")
+        self.assertEqual(self.roster_row_in_database(), ("Maria Luisa Santos-Cruz", "Maria Luisa", "Santos-Cruz"))
+        self.assertEqual(self.accounts.roster_overview()[0]["full_name"], "Maria Luisa Santos-Cruz")
 
     def test_the_employee_id_is_found_in_any_case(self):
         self.add_faculty("EMP-0001")
@@ -229,9 +290,9 @@ class FacultySignUpTests(AccountTestCase):
     def test_the_password_rules_apply(self):
         self.add_faculty()
         with self.assertRaises(ValidationError):
-            self.accounts.register_faculty("2026-0001", "weak", "weak")
+            self.accounts.register_faculty("2026-0001", "Maria", "Santos", "weak", "weak")
         with self.assertRaises(ValidationError):
-            self.accounts.register_faculty("2026-0001", GOOD, "Different1")
+            self.accounts.register_faculty("2026-0001", "Maria", "Santos", GOOD, "Different1")
         self.assertEqual(self.accounts.roster_overview()[0]["status"], "Not signed up yet")
 
     def test_the_building_comes_back_after_a_restart(self):
@@ -239,6 +300,16 @@ class FacultySignUpTests(AccountTestCase):
         self.sign_up_and_approve()
         self.reload()
         self.assertEqual(self.accounts.get("2026-0001")["building"], "IT Building")
+
+    def test_an_account_saved_with_an_initial_in_the_name_loses_it_at_start(self):
+        self.add_faculty("2026-0009", "Melvin", "Agnote")
+        self.sign_up_and_approve("2026-0009")
+        conn = sqlite3.connect(os.path.join(self.folder, "test.db"))
+        conn.execute("UPDATE users SET full_name = 'Melvin E. Agnote' WHERE username_key = '2026-0009'")
+        conn.commit()
+        conn.close()
+        self.reload()
+        self.assertEqual(self.accounts.get("2026-0009")["full_name"], "Melvin Agnote")
 
 
 class ApprovalTests(AccountTestCase):
@@ -256,7 +327,7 @@ class ApprovalTests(AccountTestCase):
 
     def test_the_waiting_requests_are_counted(self):
         self.add_faculty("2026-0001")
-        self.add_faculty("2026-0002", "Jose", "", "Reyes")
+        self.add_faculty("2026-0002", "Jose", "Reyes")
         self.assertEqual(self.accounts.pending_count(), 0)
         self.sign_up("2026-0001")
         self.sign_up("2026-0002")
@@ -409,13 +480,6 @@ class NameTests(AccountTestCase):
         self.reload()
         self.assertEqual(self.accounts.get("maria")["last_name"], "De la Cruz")
 
-    def test_editing_the_name_of_a_faculty_account_keeps_the_middle_initial_from_the_roster(self):
-        self.add_faculty()
-        user = self.sign_up_and_approve()
-        self.assertEqual(user["full_name"], "Maria S. Santos")
-        updated = self.accounts.change_name(user, "Maria Luisa", "Santos")
-        self.assertEqual((updated["first_name"], updated["last_name"], updated["full_name"]), ("Maria Luisa", "Santos", "Maria Luisa S. Santos"))
-
     def test_an_account_saved_with_one_full_name_is_split_when_the_system_starts(self):
         conn = sqlite3.connect(os.path.join(self.folder, "test.db"))               # make it look like the first version
         conn.execute("UPDATE users SET first_name = '', last_name = '', full_name = 'Jose Luis Reyes' WHERE username_key = 'wilson'")
@@ -485,9 +549,9 @@ class PasswordAndPhotoTests(AccountTestCase):
             self.accounts.photo_file("wilson")
 
     def test_account_changes_are_in_the_audit_trail(self):
-        self.accounts.roster_add(self.admin, "2026-0001", "Maria", "S", "Santos", "IT Building")
+        self.accounts.roster_add(self.admin, "2026-0001", "Maria", "Santos", "IT Building")
         first = self.audit.page("account")["items"][0]
-        self.assertEqual((first["action"], first["username"], first["details"]), ("Added to roster", "wilson", "Maria S. Santos (2026-0001)"))
+        self.assertEqual((first["action"], first["username"], first["details"]), ("Added to roster", "wilson", "Maria Santos (2026-0001)"))
 
     def test_audit_pages(self):
         for i in range(30):

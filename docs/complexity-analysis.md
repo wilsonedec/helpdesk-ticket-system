@@ -1,7 +1,8 @@
 # Time and space complexity
 
 n is the number of tickets, w the number of waiting tickets, m the number of items being sorted, k how many items are asked for,
-P the length of the word searched for, L the length of the text searched, and b the number of buckets of the hash table.
+P the length of the word searched for, L the length of the text searched, b the number of buckets of the hash table,
+u the number of accounts, and r the number of people in the faculty roster.
 
 ## Data structures (all written by us)
 
@@ -43,6 +44,13 @@ P the length of the word searched for, L the length of the text searched, and b 
 | History of one ticket | O(a), where a is the number of audit rows | A database search, then a check of the matches |
 | Log in with a username or an email | O(1) average, plus the password hashing | Two hash tables |
 | A code for Create account or Forgot password: ask, check | O(1) average | Hash table of waiting codes, and the rate limiter |
+| Type the employee ID on Create account | O(1) average | Hash table of the roster, and the rate limiter for ID checks |
+| Ask for an account (Create account) | O(1) average, plus the password hashing | Hash tables of accounts, emails and the roster |
+| Approve or reject a request | O(1) average, plus one database write | Hash tables, then the roster is kept in step |
+| Fix your name (Create account or Edit your name) | O(1) average, plus one database write | Hash tables of accounts and of the roster |
+| How many requests wait for approval (the numbers on the Users link and the roster tab) | O(u) | One scan of the accounts |
+| The faculty roster list (administrator) | O(r log r) | Merge sort by last name, then first name |
+| Import a CSV of r people | O(r) average, plus one database write | One hash table check for each row |
 
 ## Measured on the development computer
 
@@ -55,6 +63,26 @@ The Tools page runs the same test on your computer ("Run performance test"). The
 | 10,000 | 3.34 | 24.87 | 18.06 | 0.57 | 72.82 |
 
 Reading the table: the lookup in the hash table does not get slower from 1,000 to 10,000 tickets, but the scan of a plain list becomes about 10 times slower. This is the reason the system keeps the tickets in a hash table.
+
+## Measured through the web routes (the whole path: route, service, data structures)
+
+These times are for one request, in milliseconds (the median of 7 to 10 requests), measured with the Flask test client on the development
+computer, with the system holding about 1,000 and then about 5,000 tickets. To repeat it, open Tools and press "Load 1,000 sample tickets", and
+watch the Network tab of the browser (F12).
+
+| Request | About 1,000 tickets | About 5,000 tickets |
+| --- | --- | --- |
+| Dashboard numbers | 2.4 ms | 13.3 ms |
+| Waiting list, first page | 0.4 ms | 0.5 ms |
+| Resolved list, first page | 0.3 ms | 0.7 ms |
+| Keyword search over all tickets | 7.6 ms | 44.3 ms |
+| The bell | 2.1 ms | 11.4 ms |
+| Add a ticket | 2.3 ms | 2.5 ms |
+| Process the next ticket | 2.1 ms | 2.1 ms |
+
+Reading the table: adding and processing a ticket do not get slower with 5 times more tickets, because they only touch the heap and the hash table
+(O(log w) and O(1)). The waiting list stays flat because it reads only the first page from the heap. The search, the dashboard and the bell grow
+about in line with the number of tickets, as the table of operations says (they scan every ticket once), and they are still far below a tenth of a second.
 
 ## Space
 

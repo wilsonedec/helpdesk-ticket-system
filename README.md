@@ -2,7 +2,7 @@
 
 A web system for the IT office of CMDI. Faculty and staff send tickets about problems (a projector that does not work, no internet in a room), and the IT staff handle them in the right order: the most urgent first, and the oldest first among equals. It is the semestral output for Data Structures and Algorithms. The heap, hash table, stack, linked list, merge sort and keyword search are written by us (see "Data structures and algorithms").
 
-The technical requirements of the course are answered one by one in [docs/requirements-checklist.md](docs/requirements-checklist.md), and the complexity analysis is in [docs/complexity-analysis.md](docs/complexity-analysis.md).
+The technical requirements of the course are answered one by one in [docs/requirements-checklist.md](docs/requirements-checklist.md), and the complexity analysis is in [docs/complexity-analysis.md](docs/complexity-analysis.md). The people who will read or change the code should start with [docs/code-guide.md](docs/code-guide.md), and the administrator with [docs/guide-admin.md](docs/guide-admin.md).
 
 ## Run it on your own computer
 
@@ -19,14 +19,13 @@ The first time, the page asks you to set up the administrator account. Everythin
 
 ## Put it online (PythonAnywhere)
 
-The step-by-step guide for updates is [docs/guide-update-pythonanywhere.txt](docs/guide-update-pythonanywhere.txt). The first time:
+The full steps, for the first time and for every update, are in [docs/guide-pythonanywhere.md](docs/guide-pythonanywhere.md). In short:
 
-1. On the **Files** tab, upload `HelpdeskTicketSystem.zip` to your home folder. In a **Bash console**, run `unzip HelpdeskTicketSystem.zip`.
-2. On the **Web** tab, create a web app with **Manual configuration** and the same Python version.
-3. Set **Source code** and **Working directory** to `/home/markedec/HelpdeskTicketSystem`.
-4. Click the **WSGI configuration file** link, delete everything in it, and paste all of `pythonanywhere_wsgi.py` (change `markedec` if your username is different).
-5. Turn on **Force HTTPS**, press **Reload**, and open `https://markedec.pythonanywhere.com`. The first visit shows the Setup page.
-6. Free accounts must press **Run until 1 month from today** once a month.
+1. Upload the zip to your home folder and unzip it, so the code is in `/home/markedec/HelpdeskTicketSystem`.
+2. On the **Web** tab, make a web app with **Manual configuration**. Set **Source code** and **Working directory** to that folder.
+3. Paste all of `pythonanywhere_wsgi.py` into the WSGI configuration file. Turn on **Force HTTPS**, and press **Reload**.
+4. Open `https://markedec.pythonanywhere.com`. The first visit shows the Setup page.
+5. Free accounts must press **Run until 1 month from today** once a month.
 
 The database, the pictures, `buildings.txt` and `mail_settings.txt` live in `/home/markedec/helpdesk_data/`, outside the code, so an update never touches them. Keep the web app at one worker, because the heap and the hash tables live in memory.
 
@@ -37,7 +36,7 @@ HelpdeskTicketSystem/
   run.bat, run_tests.bat         double-click to start the system, or to run the tests (your own computer)
   pythonanywhere_wsgi.py         pasted into the PythonAnywhere WSGI file
   requirements.txt               the one library to install: Flask
-  docs/                          the requirement checklist, the complexity analysis, and the step-by-step guides
+  docs/                          the requirement checklist, the complexity analysis, the code guide and the step-by-step guides
 
   backend/                       the Python code (the "server")
     main.py                      starts the system on your own computer
@@ -54,19 +53,29 @@ HelpdeskTicketSystem/
         queries.py                 reading: search, lists, dashboard numbers, bell, hourly chart
         rules.py                   small helpers: ticket IDs, times, pages, checks on what a person typed
         buildings.py               reads buildings.txt
-      accounts/                  everything about people
-        service.py                 accounts, login, passwords, name, email, approval, roster overview
-        roster.py                  the faculty roster: employee ID, first name, middle initial, last name
+      accounts/                  everything about people, one file for each job
+        service.py                 puts the parts below together (the only file the routes call)
+        core.py                    the shared data (hash tables of accounts) and the checks every action needs
+        lifecycle.py               the first administrator, IT staff, switching an account on or off
+        signup.py                  a faculty member asks for an account; the administrator approves or rejects
+        login.py                   logging in and out, and the lockout
+        credentials.py             passwords and email addresses
+        profile.py                 a person's own name and picture
+        roster_admin.py            the roster as the administrator sees it
+        roster.py                  the faculty roster itself: employee ID, first name, last name, CSV import
+        names.py                   first name, last name and the full name
         recovery.py                Create account and Forgot password (the emailed code steps)
         codes.py                   the 6 digit codes and their limits
         passwords.py               password hashing and the password rules
         rate_limiter.py            how often something can be tried
         email_check.py             checks an email address
       audit_trail.py             the audit trail and the History of one ticket
+      emails.py                  the words and the look of every email (code, request received, approved, rejected)
       mailer.py                  sends email through Gmail (reads mail_settings.txt)
       picture_store.py           saves and deletes pictures
     routes/                      the web addresses (what the browser can ask for)
-      ticket_routes.py, admin_routes.py, auth_routes.py, pages.py, guards.py (who may do what)
+      ticket_routes.py, admin_routes.py, auth_routes.py   small groups of routes for each topic
+      helpers.py (what the route files share), pages.py (the HTML pages), guards.py (who may do what)
     tools/                       sample_data.py, performance_test.py, reports.py (CSV and PDF), reset_admin.py
 
   database/                      saving and loading (SQLite)
@@ -75,7 +84,7 @@ HelpdeskTicketSystem/
     ticket_database.py, account_database.py, roster_database.py, audit_database.py, note_database.py
     sample_buildings.txt         the first list of buildings (becomes buildings.txt)
     sample_mail_settings.txt     the first mail settings (becomes mail_settings.txt)
-    cmdi_faculty.csv             the CMDI faculty and staff list (employee ID, first name, middle initial, last name, office)
+    cmdi_faculty.csv             the CMDI faculty and staff list (employee ID, first name, last name, office)
     sample_tickets.csv           made-up tickets for testing
 
   frontend/                      what the browser shows
@@ -90,7 +99,7 @@ HelpdeskTicketSystem/
       dashboard/ tickets/ people/ tools/ audit/ profile/    render-*.js (what is shown), actions-*.js (what buttons do), *-form.js (pop-ups)
     img/                         the logo and the tab icon
 
-  tests/                         the automatic tests
+  tests/                         the automatic tests (rules, web routes, and the wiring of the browser scripts)
 ```
 
 How a click travels: the browser (`frontend/js`) calls `api.js`, which asks a route (`backend/routes`). The route calls one service (`backend/services`), which uses the data structures and the database, and the answer goes back as JSON. A route never has rules, and a service never knows about the web.
@@ -124,11 +133,11 @@ Passwords need 8 or more characters with an uppercase letter, a lowercase letter
 
 ## Accounts, the roster and email
 
-**Names.** Wherever a person's name is typed (the Setup page, Add IT staff, Edit your name) there are two boxes: **First name** and **Last name**. The faculty roster also has a **middle initial**. The full name that people see is made from the parts, for example "Maria S. Santos".
+**Names.** Wherever a person's name is typed (the Setup page, Add IT staff, Add faculty, Edit your name) there are two boxes: **First name** and **Last name**. There is no middle initial. The full name that people see is made from the two parts, for example "Maria Santos".
 
-**The roster.** Only people in the faculty roster can ask for an account. Each person has an **employee ID** (for example `2026-0001`), a **first name**, a **middle initial** (can be empty) and a **last name**, kept in separate columns. The administrator adds them on Users > Faculty roster: one by one with **Add faculty**, from a CSV file with **Import CSV**, or with **Load CMDI list**, which adds the people in `database/cmdi_faculty.csv`. The CSV needs the columns `employee_id`, `first_name` and `last_name`. The columns `middle_initial`, `building`, `position` and `email` are optional. The employee ID is also the username.
+**The roster.** Only people in the faculty roster can ask for an account. Each person has an **employee ID** (for example `2026-0001`), a **first name** and a **last name**, kept in separate columns. The administrator adds them on Users > Faculty roster: one by one with **Add faculty**, from a CSV file with **Import CSV**, or with **Load CMDI list**, which adds the people in `database/cmdi_faculty.csv`. The CSV needs the columns `employee_id`, `first_name` and `last_name`. The columns `building`, `position` and `email` are optional. The employee ID is also the username.
 
-**Create account.** The person opens Create account and types their **employee ID**. The system fills in the first name, middle initial and last name by itself. Then they type their email and get a 6 digit code (the email greets them by name, for example "Good morning, Maria S. Santos."). They type the code and choose a password. If the administrator already typed an email for that person, only that email can be used.
+**Create account.** The person opens Create account and types their **employee ID**. The system fills in the first name and last name by itself, and the person can fix them if the administrator typed them wrong. Then they type their email and get a 6 digit code (the email greets them by name, for example "Good morning, Maria Santos."). They type the code and choose a password. If the administrator already typed an email for that person, only that email can be used. The corrected name is saved in the account and in the roster, so the administrator sees it too.
 
 **Approval.** The new account is not active yet. It appears on Users > Faculty roster as **Waiting for approval** (and a red number shows on the Users link). The administrator presses **Approve** or **Reject**, and the person gets an email either way. Until it is approved, the person cannot log in. After that, they can log in with the employee ID or with the email. The number of waiting requests shows on the Users link and on the Faculty roster tab, and it disappears when there are none.
 
@@ -136,11 +145,11 @@ Passwords need 8 or more characters with an uppercase letter, a lowercase letter
 
 **The codes.** A code works once, for 10 minutes. Five wrong guesses cancel it. A new code needs a one minute wait, and one email address, or one computer, can only ask a few times an hour. Only a hash of the code is kept, in memory.
 
-**Gmail.** The codes are sent through a Gmail account. The settings are in `mail_settings.txt` (next to the database). The steps to get the Gmail App password are in [docs/guide-gmail.txt](docs/guide-gmail.txt). Tools > Email shows if it is ready and can send a test message. With `mode = console`, the code is printed in the server window instead (for testing).
+**Gmail.** The codes are sent through a Gmail account. The settings are in `mail_settings.txt` (next to the database). The steps to get the Gmail App password are in [docs/guide-gmail.md](docs/guide-gmail.md). Tools > Email shows if it is ready and can send a test message. With `mode = console`, the code is printed in the server window instead (for testing).
 
 ## Other things worth knowing
 
-- **The building list** is the text file `buildings.txt`, one building on each line ([docs/guide-buildings.txt](docs/guide-buildings.txt)). A building that tickets already use stays selectable even if it is removed from the file.
+- **The building list** is the text file `buildings.txt`, one building on each line ([docs/guide-buildings.md](docs/guide-buildings.md)). A building that tickets already use stays selectable even if it is removed from the file.
 - **Handing a ticket over.** When an IT staff member cannot continue (an emergency), another presses **Take over**. The audit trail records "Handed over ticket" with who it came from and who took it, and the ticket's **History** shows it. Undo takes the ticket back.
 - **Undo and Redo.** Undo takes the last action back, and Redo does it again. A new action ends the Redo line. Only the person who did the action, or the administrator, can undo it.
 - **The bell** keeps the newest 15 notifications. A 16th pushes out the oldest one. The moment you click the bell, everything in it counts as read and the red number goes away. The notifications are never deleted when you click them. Clicking one opens its ticket.
@@ -173,9 +182,10 @@ Passwords need 8 or more characters with an uppercase letter, a lowercase letter
 | The heap, the hash table, saving a ticket change | `backend/services/tickets/store.py` |
 | Search, lists, dashboard numbers | `backend/services/tickets/queries.py` |
 | What a person may type | `backend/services/tickets/rules.py` |
-| Accounts, login | `backend/services/accounts/service.py` |
+| Accounts, sign-up and approval, login | `backend/services/accounts/` (one file for each job, see the table in docs/code-guide.md) |
 | The roster | `backend/services/accounts/roster.py` |
-| Emails and codes | `backend/services/mailer.py`, `backend/services/accounts/codes.py` |
+| What an email says or looks like | `backend/services/emails.py` |
+| Sending emails, the codes | `backend/services/mailer.py`, `backend/services/accounts/codes.py` |
 | A web address gives the wrong answer | `backend/routes/` |
 | Saving or loading | `database/` |
 
@@ -183,16 +193,20 @@ In the browser, press F12 and open Console: a red message names the file and the
 
 ## Tests
 
-Double-click `run_tests.bat`, or run `python -B -m unittest discover -s tests -t . -v`. They cover each data structure and algorithm, the ticket, account, roster and email-code rules, pictures, the CSV and PDF reports, the roles, and the web routes. `OK` at the end means everything passed.
+Double-click `run_tests.bat`, or run `python -B -m unittest discover -s tests -t . -v`. They cover each data structure and algorithm, the ticket, account, roster and email-code rules, sign-up and approval, pictures, the CSV and PDF reports, the roles, the web routes, and the browser scripts (no clashing names, every button has a handler). `OK` at the end means everything passed.
 
 ## Guides
 
 | File | What it is for |
 | --- | --- |
-| [docs/guide-update-pythonanywhere.txt](docs/guide-update-pythonanywhere.txt) | Updating the live site |
-| [docs/guide-gmail.txt](docs/guide-gmail.txt) | Setting up Gmail for the codes |
-| [docs/guide-github.txt](docs/guide-github.txt) | Putting the project on GitHub |
-| [docs/guide-buildings.txt](docs/guide-buildings.txt) | Editing the building list |
+| [docs/guide-admin.md](docs/guide-admin.md) | The administrator: setup, IT staff, the roster, approving requests, passwords |
+| [docs/code-guide.md](docs/code-guide.md) | The people who change the code: layers, rules, how to add things |
+| [docs/guide-pythonanywhere.md](docs/guide-pythonanywhere.md) | Putting the system online, and updating it |
+| [docs/guide-gmail.md](docs/guide-gmail.md) | Setting up Gmail for the codes |
+| [docs/guide-github.md](docs/guide-github.md) | Putting the project on GitHub |
+| [docs/guide-buildings.md](docs/guide-buildings.md) | Editing the building list |
+| [docs/requirements-checklist.md](docs/requirements-checklist.md) | The course requirements, one by one |
+| [docs/complexity-analysis.md](docs/complexity-analysis.md) | Time and space complexity, with measured times |
 
 ## Declaration of AI assistance
 

@@ -33,6 +33,7 @@ EXPORT_HEADERS = ["ID", "Issue", "Building", "Room", "Reported by", "Priority", 
 
 
 class TicketQueries:
+    """Every way of reading tickets. Nothing here changes a ticket."""
     def __init__(self, store, history, audit, buildings_file=None):
         self._store = store
         self._history = history

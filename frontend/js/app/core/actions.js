@@ -14,30 +14,58 @@ function listUrl() {
 /* Fetch everything the current view needs, then draw it. */
 let lastSignature = "";
 
+/* The requests the current page needs, by name. Each one is started at once, so the page waits only for the slowest. */
+function requestsForView() {
+  const jobs = { summary: api("/api/summary") };
+  if (isAdmin()) jobs.pending = api("/api/admin/pending-count");       // the number on the Users link
+  if (state.view === "dashboard") {
+    if (state.search) jobs.found = api(`/api/search?q=${encodeURIComponent(state.search.query)}`);
+    else jobs.list = api(listUrl());
+    if (state.selectedId) jobs.detail = api(`/api/tickets/${encodeURIComponent(state.selectedId)}`).catch(() => null);
+    if (isStaff()) {
+      jobs.feed = api("/api/activity?limit=20");
+      jobs.hourly = api("/api/hourly");
+      jobs.buildings = api("/api/buildings");
+    }
+  } else if (state.view === "users") {
+    if (state.usersTab === "accounts") jobs.staff = api("/api/admin/staff");
+    else jobs.roster = api("/api/admin/roster");
+  } else if (state.view === "audit") {
+    jobs.audit = api(`/api/admin/audit?page=${state.audit.page}&category=${state.audit.category}`);
+  } else if (state.view === "tools") {
+    jobs.inside = api("/api/admin/inside");
+    jobs.presets = api("/api/building-presets");
+    jobs.mail = api("/api/admin/mail");
+  }
+  return jobs;
+}
+
+/* Copy the answers into the state, so render() can draw them. */
+function applyData(data) {
+  state.summary = data.summary;
+  if (data.pending) state.pending = data.pending.count;
+  if (data.list) { state.list = data.list; state.page = data.list.page; }
+  if (data.found) state.search = data.found;
+  if ("detail" in data) {
+    state.detail = data.detail;
+    if (!data.detail) state.selectedId = null;
+  }
+  if (!state.selectedId) state.detail = null;
+  if (data.feed) mergeFeed(data.feed);
+  if (data.hourly) state.hourly = data.hourly;
+  if (data.buildings) state.buildings = data.buildings;
+  if (data.staff) state.staff = data.staff;
+  if (data.roster) state.roster = data.roster;
+  if (data.audit) state.audit = { ...data.audit, category: state.audit.category };
+  if (data.inside) state.inside = data.inside;
+  if (data.presets) state.presets = data.presets.buildings;
+  if (data.mail) state.mail = data.mail;
+}
+
+/* Ask the server for what the page needs, and draw it. With quiet = true (the automatic reload), nothing is drawn if nothing changed. */
 async function refresh({ quiet = false } = {}) {
   try {
-    const jobs = { summary: api("/api/summary") };
-    if (isAdmin()) jobs.pending = api("/api/admin/pending-count");       // the number on the Users link
-    if (state.view === "dashboard") {
-      if (state.search) jobs.found = api(`/api/search?q=${encodeURIComponent(state.search.query)}`);
-      else jobs.list = api(listUrl());
-      if (state.selectedId) jobs.detail = api(`/api/tickets/${encodeURIComponent(state.selectedId)}`).catch(() => null);
-      if (isStaff()) {
-        jobs.feed = api("/api/activity?limit=20");
-        jobs.hourly = api("/api/hourly");
-        jobs.buildings = api("/api/buildings");
-      }
-    } else if (state.view === "users") {
-      if (state.usersTab === "accounts") jobs.staff = api("/api/admin/staff");
-      else jobs.roster = api("/api/admin/roster");
-    } else if (state.view === "audit") {
-      jobs.audit = api(`/api/admin/audit?page=${state.audit.page}&category=${state.audit.category}`);
-    } else if (state.view === "tools") {
-      jobs.inside = api("/api/admin/inside");
-      jobs.presets = api("/api/building-presets");
-      jobs.mail = api("/api/admin/mail");
-    }
-
+    const jobs = requestsForView();
     const names = Object.keys(jobs);
     const results = await Promise.all(Object.values(jobs));
     const data = Object.fromEntries(names.map((name, i) => [name, results[i]]));
@@ -48,24 +76,7 @@ async function refresh({ quiet = false } = {}) {
     if (quiet && signature === lastSignature) { loadNotifications(); return; }
     lastSignature = signature;
 
-    state.summary = data.summary;
-    if (data.pending) state.pending = data.pending.count;
-    if (data.list) { state.list = data.list; state.page = data.list.page; }
-    if (data.found) state.search = data.found;
-    if ("detail" in data) {
-      state.detail = data.detail;
-      if (!data.detail) state.selectedId = null;
-    }
-    if (!state.selectedId) state.detail = null;
-    if (data.feed) mergeFeed(data.feed);
-    if (data.hourly) state.hourly = data.hourly;
-    if (data.buildings) state.buildings = data.buildings;
-    if (data.staff) state.staff = data.staff;
-    if (data.roster) state.roster = data.roster;
-    if (data.audit) state.audit = { ...data.audit, category: state.audit.category };
-    if (data.inside) state.inside = data.inside;
-    if (data.presets) state.presets = data.presets.buildings;
-    if (data.mail) state.mail = data.mail;
+    applyData(data);
     render();
     loadNotifications();
   } catch (error) {
@@ -148,79 +159,98 @@ async function logOut() {
 
 /* ------------------------------------------------------ routing of clicks */
 
-function handleAction(button) {
-  const { action } = button.dataset;
-  switch (action) {
-    // tickets
-    case "process": return processNext(button);
-    case "resolve": return resolveTicket(button, button.dataset.id);
-    case "reopen": return reopenTicket(button, button.dataset.id);
-    case "assign": return assignTicket(button, button.dataset.id);
-    case "undo": return undoLast(button);
-    case "redo": return redoLast(button);
-    case "tab":
-      state.search = null;
-      state.tab = button.dataset.tab;
-      state.page = 1;
-      state.priority = null;
-      return refresh();
-    case "chip":
-      state.priority = Number(button.dataset.priority) || null;
-      state.page = 1;
-      return refresh();
-    case "page":
-      if (button.dataset.target === "audit") state.audit.page += Number(button.dataset.delta);
-      else state.page += Number(button.dataset.delta);
-      return refresh();
-    case "clear-search":
-      state.search = null;
-      $("#search-input").value = "";
-      return refresh();
-    case "export-tickets": return exportTickets(button.dataset.format);
-    case "choose-picture": return chooseExistingPicture(button.dataset.id);
-    case "remove-picture": return removePicture(button, button.dataset.id);
-    case "new-ticket": return openTicketDialog();
-    case "choose-ticket-picture": return chooseNewTicketPicture();
-    // notifications
-    case "toggle-bell": return toggleBell();
-    case "open-notification": return openNotification(button.dataset.id, button.dataset.time);
-    // administrator
-    case "users-tab": return switchUsersTab(button.dataset.tab);
-    case "add-staff": return openStaffDialog();
-    case "add-faculty": return openFacultyDialog();
-    case "import-roster": return openImportDialog();
-    case "load-cmdi": return loadCmdiList(button);
-    case "edit-roster": return openFacultyDialog(state.roster.find((p) => p.key === button.dataset.key));
-    case "set-email": return openEmailDialog(button.dataset.key, button.dataset.name, button.dataset.email);
-    case "mail-test": return sendTestEmail(button);
-    case "choose-csv": return $("#csv-input").click();
-    case "toggle-active": return toggleActive(button);
-    case "reset-password": return openResetDialog(button);
-    case "remove-roster": return removeFromRoster(button);
-    case "approve-account": return approveAccount(button);
-    case "reject-account": return rejectAccount(button);
-    case "seed": return loadSamples(button);
-    case "remove-samples": return removeSamples(button);
-    case "bench": return runBenchmark(button);
-    case "cleanup": return cleanUp(button);
-    case "reset": return resetTickets(button);
-    case "export-audit": return exportAudit(button.dataset.format);
-    // my account
-    case "edit-name": return openNameDialog();
-    case "change-password": return openPasswordDialog();
-    case "change-photo": return openPhotoDialog();
-    case "choose-photo": return chooseMyPhoto();
-    case "remove-photo": return removeMyPhoto(button);
-    case "logout": return logOut();
-    case "close-dialog": return button.closest("dialog").close();
-    default: return null;
-  }
+/* Small actions that only move around the lists. */
+function selectTab(button) {
+  state.search = null;
+  state.tab = button.dataset.tab;
+  state.page = 1;
+  state.priority = null;
+  return refresh();
 }
 
-/* Drop-down lists that act as soon as the choice changes. */
+function selectPriorityChip(button) {
+  state.priority = Number(button.dataset.priority) || null;
+  state.page = 1;
+  return refresh();
+}
+
+function turnPage(button) {
+  const target = button.dataset.target === "audit" ? state.audit : state;
+  target.page += Number(button.dataset.delta);
+  return refresh();
+}
+
+function clearSearch() {
+  state.search = null;
+  $("#search-input").value = "";
+  return refresh();
+}
+
+/* Every button carries a data-action value. This table says what each name does, grouped by the part of the page it belongs to.
+   To add a button: write its function, and add one line here. */
+const ACTIONS = {
+  // tickets
+  "process": (button) => processNext(button),
+  "resolve": (button) => resolveTicket(button, button.dataset.id),
+  "reopen": (button) => reopenTicket(button, button.dataset.id),
+  "assign": (button) => assignTicket(button, button.dataset.id),
+  "undo": (button) => undoLast(button),
+  "redo": (button) => redoLast(button),
+  "tab": selectTab,
+  "chip": selectPriorityChip,
+  "page": turnPage,
+  "clear-search": clearSearch,
+  "export-tickets": (button) => exportTickets(button.dataset.format),
+  "choose-picture": (button) => chooseExistingPicture(button.dataset.id),
+  "remove-picture": (button) => removePicture(button, button.dataset.id),
+  "new-ticket": () => openTicketDialog(),
+  "choose-ticket-picture": () => chooseNewTicketPicture(),
+  // notifications
+  "toggle-bell": () => toggleBell(),
+  "open-notification": (button) => openNotification(button.dataset.id, button.dataset.time),
+  // administrator: users and the roster
+  "users-tab": (button) => switchUsersTab(button.dataset.tab),
+  "add-staff": () => openStaffDialog(),
+  "add-faculty": () => openFacultyDialog(),
+  "import-roster": () => openImportDialog(),
+  "load-cmdi": (button) => loadCmdiList(button),
+  "edit-roster": (button) => openFacultyDialog(state.roster.find((p) => p.key === button.dataset.key)),
+  "remove-roster": (button) => removeFromRoster(button),
+  "approve-account": (button) => approveAccount(button),
+  "reject-account": (button) => rejectAccount(button),
+  "set-email": (button) => openEmailDialog(button.dataset.key, button.dataset.name, button.dataset.email),
+  "toggle-active": (button) => toggleActive(button),
+  "reset-password": (button) => openResetDialog(button),
+  "choose-csv": () => $("#csv-input").click(),
+  // administrator: tools, email and audit trail
+  "mail-test": (button) => sendTestEmail(button),
+  "seed": (button) => loadSamples(button),
+  "remove-samples": (button) => removeSamples(button),
+  "bench": (button) => runBenchmark(button),
+  "cleanup": (button) => cleanUp(button),
+  "reset": (button) => resetTickets(button),
+  "export-audit": (button) => exportAudit(button.dataset.format),
+  // my account
+  "edit-name": () => openNameDialog(),
+  "change-password": () => openPasswordDialog(),
+  "change-photo": () => openPhotoDialog(),
+  "choose-photo": () => chooseMyPhoto(),
+  "remove-photo": (button) => removeMyPhoto(button),
+  "logout": () => logOut(),
+  "close-dialog": (button) => button.closest("dialog").close(),
+};
+
+function handleAction(button) {
+  const run = ACTIONS[button.dataset.action];
+  return run ? run(button) : null;
+}
+
+/* Drop-down lists that act as soon as the choice changes: data-change="name". */
+const CHANGES = {
+  "priority": (select) => changePriority(select),
+};
+
 function handleChange(select) {
-  switch (select.dataset.change) {
-    case "priority": return changePriority(select);
-    default: return null;
-  }
+  const run = CHANGES[select.dataset.change];
+  return run ? run(select) : null;
 }

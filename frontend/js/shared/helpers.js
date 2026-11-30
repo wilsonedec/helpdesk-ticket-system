@@ -32,11 +32,6 @@ function formatTime(iso) {
   return new Date(iso).toLocaleString("en-PH", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 }
 
-/* "9:15 AM" */
-function formatClock(iso) {
-  return new Date(iso).toLocaleTimeString("en-PH", { hour: "numeric", minute: "2-digit" });
-}
-
 /* 72 minutes becomes "1h 12m". 1500 minutes becomes "1d 1h". */
 function formatWait(minutes) {
   if (minutes < 60) return `${minutes}m`;
@@ -66,13 +61,6 @@ function whereText(ticket) {
 /* The address of a ticket's picture. The ?v= changes when the picture changes, so the browser never shows an old one. */
 function ticketPictureUrl(ticket) {
   return `/api/tickets/${encodeURIComponent(ticket.id)}/picture?v=${encodeURIComponent(ticket.picture_version)}`;
-}
-
-/* The current time as the server writes it: 2026-10-24T09:30:00 (local time, no time zone). */
-function localIso(date = new Date()) {
-  const two = (n) => String(n).padStart(2, "0");
-  return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}` +
-    `T${two(date.getHours())}:${two(date.getMinutes())}:${two(date.getSeconds())}`;
 }
 
 /* The colored dot and the name of a priority. */

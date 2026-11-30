@@ -166,7 +166,7 @@
             </section>
             <section class="tool-group">
               <h3>Email (Gmail)</h3>
-              <p class="muted small">Sends the codes for Create account and Forgot password. To set it up, fill in <strong>mail_settings.txt</strong> (see docs/guide-gmail.txt).</p>
+              <p class="muted small">Sends the codes for Create account and Forgot password, and the account emails. To set it up, fill in <strong>mail_settings.txt</strong> (see docs/guide-gmail.md).</p>
               <div id="mail-info"></div>
               <div class="tool-buttons"><button class="btn" type="button" data-action="mail-test">Send a test email to me</button></div>
             </section>
@@ -287,9 +287,8 @@
     <input id="fa-key" type="hidden">
     <div class="dialog-field"><label for="fa-id"><span>Employee ID</span><span class="char-count">also their username</span></label>
       <input id="fa-id" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Example: 2026-0001"></div>
-    <div class="form-grid name-grid">
+    <div class="form-grid">
       <div class="dialog-field"><label for="fa-first"><span>First name</span></label><input id="fa-first" type="text" maxlength="25" autocomplete="off"></div>
-      <div class="dialog-field"><label for="fa-initial"><span>M.I.</span></label><input id="fa-initial" type="text" maxlength="2" autocomplete="off" placeholder="A"></div>
       <div class="dialog-field"><label for="fa-last"><span>Last name</span></label><input id="fa-last" type="text" maxlength="25" autocomplete="off"></div>
     </div>
     <div class="form-grid">
@@ -328,7 +327,7 @@
 <dialog id="import-dialog" aria-labelledby="import-dialog-title">
   <form id="import-form" novalidate>
     <h2 id="import-dialog-title">Import the faculty roster</h2>
-    <p class="muted small">Choose a CSV file. It needs the columns <code>employee_id</code>, <code>first_name</code> and <code>last_name</code>. The columns <code>middle_initial</code>, <code>building</code>, <code>position</code> and <code>email</code> are optional. Good rows are added, and rows with a problem are listed so you can fix them.</p>
+    <p class="muted small">Choose a CSV file. It needs the columns <code>employee_id</code>, <code>first_name</code> and <code>last_name</code>. The columns <code>building</code>, <code>position</code> and <code>email</code> are optional. Good rows are added, and rows with a problem are listed so you can fix them.</p>
     <div class="file-row">
       <span id="import-name" class="file-name muted">No file chosen</span>
       <button type="button" class="btn btn-small" data-action="choose-csv">Choose file</button>

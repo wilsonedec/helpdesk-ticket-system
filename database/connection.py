@@ -13,6 +13,7 @@ def connect(db_path):
 
 
 def init_schema(db_path):
+    """Create the tables that are missing, and add any column that an older version of the database did not have."""
     folder = os.path.dirname(db_path)
     if folder:
         os.makedirs(folder, exist_ok=True)

@@ -49,7 +49,6 @@ async function openFacultyDialog(entry) {
   $("#fa-id").value = editing ? entry.employee_id : "";
   $("#fa-id").disabled = editing;                                  // the employee ID is the key, so it does not change
   $("#fa-first").value = editing ? entry.first_name : "";
-  $("#fa-initial").value = editing ? entry.middle_initial : "";
   $("#fa-last").value = editing ? entry.last_name : "";
   $("#fa-position").value = editing ? entry.position : "";
   $("#fa-email").value = editing ? entry.email : "";
@@ -63,7 +62,7 @@ async function submitFaculty(event) {
   event.preventDefault();
   const key = $("#fa-key").value;
   const data = {
-    employee_id: $("#fa-id").value.trim(), first_name: $("#fa-first").value, middle_initial: $("#fa-initial").value, last_name: $("#fa-last").value,
+    employee_id: $("#fa-id").value.trim(), first_name: $("#fa-first").value, last_name: $("#fa-last").value,
     building: $("#fa-building").value, position: $("#fa-position").value, email: $("#fa-email").value,
   };
   try {

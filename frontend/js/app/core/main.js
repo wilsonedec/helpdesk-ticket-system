@@ -4,8 +4,8 @@
 
 window.REDIRECT_ON_401 = true;     // if the login ends, go to the login page
 
-function initEvents() {
-  // Clicks: sidebar links, buttons with data-action, rows, and "select this ticket" buttons.
+/* Clicks: sidebar links, buttons with data-action, rows, and "select this ticket" buttons. */
+function initClicks() {
   document.addEventListener("click", (event) => {
     if (!event.target.closest("#bell-wrap")) closeBell();       // a click anywhere outside the bell closes it
     const link = event.target.closest("[data-view]");
@@ -20,8 +20,10 @@ function initEvents() {
     const row = event.target.closest("tr[data-id]");
     if (row) selectTicket(row.dataset.id);
   });
+}
 
-  // Drop-down lists.
+/* Drop-down lists. */
+function initDropdowns() {
   document.addEventListener("change", (event) => {
     if (event.target.matches("[data-change]")) handleChange(event.target);
   });
@@ -35,8 +37,10 @@ function initEvents() {
     state.page = 1;
     refresh();
   });
+}
 
-  // Forms that are drawn again every few seconds are caught here.
+/* The note form is drawn again every few seconds, so it is caught here. Then the search box. (The dialog forms are in init-forms.js.) */
+function initNoteAndSearchForms() {
   document.addEventListener("submit", (event) => {
     if (event.target.id !== "note-form") return;
     event.preventDefault();
@@ -45,21 +49,24 @@ function initEvents() {
     addNote(text);
   });
 
-  // The search box.
   $("#search-form").addEventListener("submit", (event) => {
     event.preventDefault();
     const query = $("#search-input").value.trim();
     if (query === "") { toast("Type a ticket ID or a keyword to search.", true); return; }
     runSearch(query);
   });
+}
 
-  // Recent activity: load older events when you reach the bottom.
+/* Recent activity: load older events when you reach the bottom. */
+function initActivityScroll() {
   $("#activity-scroll").addEventListener("scroll", (event) => {
     const box = event.target;
     if (box.scrollTop + box.clientHeight >= box.scrollHeight - 40) loadMoreFeed();
   });
+}
 
-  // Keyboard: Enter opens a row, Escape closes the bell, "/" jumps to the search box, "n" starts a new ticket.
+/* Keyboard: Enter opens a row, Escape closes the bell, "/" jumps to the search box, "n" starts a new ticket. */
+function initKeyboard() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeBell();
     if (event.key === "Enter" && event.target.matches("tr[data-id]")) {
@@ -72,13 +79,23 @@ function initEvents() {
     if (event.key === "/") { event.preventDefault(); $("#search-input").focus(); }
     if (event.key === "n") { event.preventDefault(); openTicketDialog(); }
   });
+}
 
+/* Live: every few seconds ask the server one tiny question, "did anything change?".
+   If yes, reload at once. If no, do nothing (and once a minute reload anyway, so the waiting minutes stay right). */
+function initLiveUpdates() {
   window.addEventListener("hashchange", applyAddress);
-
-  // Live: every few seconds ask the server one tiny question, "did anything change?".
-  // If yes, reload at once. If no, do nothing (and once a minute reload anyway, so the waiting minutes stay right).
   setInterval(checkForChanges, PULSE_SECONDS * 1000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) checkForChanges(); });
+}
+
+function initEvents() {
+  initClicks();
+  initDropdowns();
+  initNoteAndSearchForms();
+  initActivityScroll();
+  initKeyboard();
+  initLiveUpdates();
 }
 
 let lastPulse = null;

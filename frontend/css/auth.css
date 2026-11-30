@@ -93,15 +93,17 @@ body.auth {
 
 /* ---------------------------------------------------------------- right panel */
 .auth-main {
-  min-height: 0; overflow-x: hidden; overflow-y: auto;       /* the rings below are cut at the edge, so there is no sideways scrollbar */
+  min-height: 0; overflow-x: hidden; overflow-y: auto;       /* scrolls only if the card is really taller than the window */
   display: flex; align-items: center; justify-content: center; padding: 12px 24px;
   background:                                                  /* no solid color here: the moving network is drawn behind this panel */
     radial-gradient(620px 420px at 100% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
     radial-gradient(540px 440px at 0% 100%, color-mix(in srgb, var(--focus) 13%, transparent), transparent 70%);
 }
-.auth-main::before, .auth-main::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; animation: authFloat 15s ease-in-out infinite; }
-.auth-main::before { width: 340px; height: 340px; right: -130px; top: 10%; border: 46px solid color-mix(in srgb, var(--accent) 10%, transparent); }
-.auth-main::after { width: 240px; height: 240px; left: -90px; bottom: 6%; border: 34px solid color-mix(in srgb, var(--focus) 10%, transparent); animation-delay: -6s; }
+/* The two soft rings. They live in their own layer that clips them, so their floating animation can never make the panel scroll. */
+.auth-rings { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.auth-rings::before, .auth-rings::after { content: ""; position: absolute; border-radius: 50%; animation: authFloat 15s ease-in-out infinite; }
+.auth-rings::before { width: 340px; height: 340px; right: -130px; top: 10%; border: 46px solid color-mix(in srgb, var(--accent) 10%, transparent); }
+.auth-rings::after { width: 240px; height: 240px; left: -90px; bottom: 6%; border: 34px solid color-mix(in srgb, var(--focus) 10%, transparent); animation-delay: -6s; }
 .auth-theme { position: absolute; top: 20px; right: 20px; z-index: 2; }
 
 /* The card tilts toward the mouse. The tilt is on this wrapper, because the card itself already has the entrance animation. */
@@ -197,20 +199,16 @@ body.auth {
 .lookup-avatar-bad { color: #fff; background: linear-gradient(135deg, #ff8f8f, #e5484d); box-shadow: 0 6px 14px rgba(229, 72, 77, 0.28); }
 .lookup-text { display: grid; gap: 1px; min-width: 0; }
 .lookup-text strong { color: var(--text); font-size: 14.5px; }
-.name-row { display: grid; grid-template-columns: minmax(0, 1.25fr) 64px minmax(0, 1.25fr); gap: 0 12px; }
-.auth-card input[readonly] {
-  background: color-mix(in srgb, var(--hover) 70%, transparent); border-style: dashed; cursor: default; text-overflow: ellipsis;
-}
-.auth-card input[readonly]:not(:placeholder-shown) { border-style: solid; color: var(--text); font-weight: 600; }
-.auth-card input[readonly]:focus { box-shadow: none; border-color: var(--line); }
-#middle-initial { text-align: center; padding: 0 6px; }
+.name-hint { margin: 0 0 6px; font-size: 12.5px; color: var(--muted); }
+.name-hint[hidden] { display: none; }
+.auth-card input:disabled { cursor: not-allowed; border-style: dashed; background: color-mix(in srgb, var(--hover) 60%, transparent); }
 .who-card {
-  display: grid; gap: 2px; margin: 0 0 14px; padding: 11px 14px; border-radius: 12px; font-size: 13px; color: var(--muted);
-  background: var(--hover); border: 1px solid var(--line); border-left: 4px solid #3dd1bc;
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin: 0 0 10px; padding: 9px 14px;
+  border-radius: 12px; font-size: 12.5px; color: var(--muted); background: var(--hover); border: 1px solid var(--line); border-left: 4px solid #3dd1bc;
 }
-.who-card strong { color: var(--text); font-size: 15px; }
+.who-card strong { color: var(--text); font-size: 14.5px; }
 .approval-note {
-  margin: 12px 0 0; padding: 9px 12px; border-radius: 10px; text-align: center; font-size: 12.5px; line-height: 1.45;
+  margin: 8px 0 0; padding: 7px 12px; border-radius: 10px; text-align: center; font-size: 12px; line-height: 1.4;
   color: var(--muted); background: var(--hover);
 }
 
@@ -222,7 +220,7 @@ body.auth {
   .auth-headline { font-size: 22px; max-width: none; }
   .auth-main { align-items: flex-start; padding: 26px 16px 44px; }
   .auth-theme { top: 12px; right: 12px; }
-  .auth-main::before { width: 240px; height: 240px; }
+  .auth-rings::before { width: 240px; height: 240px; }
 }
 @media (max-width: 480px) {
   .auth-card { padding: 28px 20px 22px; border-radius: 20px; }
@@ -238,7 +236,7 @@ body.auth {
   .auth-card { padding: 30px 32px 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .auth-aside, .auth-main::before, .auth-main::after, .scene-ticket, .scene-coin { animation: none; }
+  .auth-aside, .auth-rings::before, .auth-rings::after, .scene-ticket, .scene-coin { animation: none; }
   .auth-tilt, .scene-stack { transform: none; }
 }
 
@@ -259,8 +257,6 @@ body.auth {
 .auth-card #step-details[hidden], .auth-card #step-email[hidden] { display: none; }
 @media (max-width: 560px) {
   .field-row { grid-template-columns: 1fr; }
-  .name-row { grid-template-columns: 64px minmax(0, 1fr); }
-  .name-row .field:first-child { grid-column: 1 / -1; }
 }
 
 /* ---------------------------------------------------------------- the setup page: a wider card, bigger boxes and text */
@@ -276,3 +272,35 @@ body.auth {
 .auth-wide .auth-card .btn-block { height: 52px; margin-top: 12px; font-size: 16px; }
 .auth-wide .hints, .auth-wide .match-hint { font-size: 13px; }
 @media (max-height: 700px) { .auth-wide input { height: 46px; } .auth-wide h1 { font-size: 28px; } }
+/* ---------------------------------------------------------------- fit the screen: no scrollbar, and the whole card shows
+   The card takes only the height it needs. The spacing shrinks with the height of the window, so a short laptop screen still shows
+   the top and the bottom border of the card. */
+.auth-main { padding: clamp(10px, 2.2vh, 24px) 24px; scrollbar-width: thin; }
+.auth-head { display: flex; align-items: center; gap: 12px; margin-bottom: clamp(6px, 1.2vh, 12px); }
+.auth-head .auth-badge { width: 42px; height: 42px; margin: 0; border-radius: 14px; flex: none; }
+.auth-head h1 { margin: 0; font-size: 24px; }
+.auth-card .form-error:empty { display: none; }
+.auth-card .form-error { min-height: 0; margin: 2px 0 4px; }
+.auth-card .field { margin-bottom: clamp(4px, 0.9vh, 9px); }
+.auth-card .field label { margin-bottom: 4px; }
+.auth-card .hints { margin-bottom: 2px; }
+.auth-card .center-link { margin-top: 4px; }
+.auth-card .btn-block { margin-top: 6px; }
+@media (max-height: 760px) and (min-width: 961px) {
+  .auth-card { padding: 18px 30px 14px; }
+  .auth-card input, .auth-card .select { height: 40px; }
+  .auth-card .btn-block { height: 42px; }
+  .auth-card p.muted { margin-bottom: 8px; font-size: 13px; line-height: 1.4; }
+  .lookup-result { padding: 8px 12px; margin-bottom: 8px; }
+  .lookup-avatar { width: 34px; height: 34px; font-size: 12px; }
+  .auth-card .hints { font-size: 11.5px; }
+}
+@media (max-height: 640px) and (min-width: 961px) {
+  .auth-card { padding: 14px 28px 10px; }
+  .auth-head .auth-badge { width: 36px; height: 36px; }
+  .auth-head h1 { font-size: 21px; }
+  .auth-card input, .auth-card .select { height: 38px; }
+  .auth-card .btn-block { height: 40px; }
+  .approval-note { display: none; }
+  .auth-switch { margin-top: 6px; }
+}

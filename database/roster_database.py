@@ -5,6 +5,7 @@ from .connection import connect
 
 
 class RosterDatabase:
+    """Reads and writes the `roster` table."""
     def __init__(self, db_path):
         self.db_path = db_path
 
@@ -13,9 +14,9 @@ class RosterDatabase:
             rows = conn.execute("SELECT * FROM roster ORDER BY employee_key").fetchall()
         return [dict(row) for row in rows]
 
-    _INSERT = ("INSERT INTO roster (employee_key, employee_id, full_name, first_name, middle_initial, last_name, "
+    _INSERT = ("INSERT INTO roster (employee_key, employee_id, full_name, first_name, last_name, "
                "building, created_at, position, email) "
-               "VALUES (:employee_key, :employee_id, :full_name, :first_name, :middle_initial, :last_name, "
+               "VALUES (:employee_key, :employee_id, :full_name, :first_name, :last_name, "
                ":building, :created_at, :position, :email)")
 
     def insert(self, entry):
@@ -31,9 +32,9 @@ class RosterDatabase:
     def update(self, entry):
         """Save the details of a person that can be edited."""
         with closing(connect(self.db_path)) as conn:
-            conn.execute("UPDATE roster SET full_name = ?, first_name = ?, middle_initial = ?, last_name = ?, "
+            conn.execute("UPDATE roster SET full_name = ?, first_name = ?, last_name = ?, "
                          "building = ?, position = ?, email = ? WHERE employee_key = ?",
-                         (entry["full_name"], entry["first_name"], entry["middle_initial"], entry["last_name"],
+                         (entry["full_name"], entry["first_name"], entry["last_name"],
                           entry["building"], entry["position"], entry["email"], entry["employee_key"]))
             conn.commit()
 

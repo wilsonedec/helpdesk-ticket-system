@@ -28,6 +28,7 @@ NOT_VALID = "That code is not correct, or it has expired. Ask for a new code."
 
 
 class CodeBook:
+    """The waiting 6 digit codes. `issue` makes a code and `check` uses it up."""
     def __init__(self, clock=time.monotonic):
         self._clock = clock
         self._waiting = HashTable()                                   # "purpose:email" -> {salt, hash, expires, tries, sent}

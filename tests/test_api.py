@@ -150,8 +150,8 @@ class PageAndLoginTests(ApiTestCase):
 
 
 class SignUpTests(ApiTestCase):
-    def roster_person(self, admin, employee_id="2026-0001", first="Maria", initial="S", last="Santos", email=""):
-        response = admin.post("/api/admin/roster", {"employee_id": employee_id, "first_name": first, "middle_initial": initial,
+    def roster_person(self, admin, employee_id="2026-0001", first="Maria", last="Santos", email=""):
+        response = admin.post("/api/admin/roster", {"employee_id": employee_id, "first_name": first,
                                                     "last_name": last, "building": "IT Building", "email": email})
         self.assertEqual(response.status_code, 201)
 
@@ -171,8 +171,8 @@ class SignUpTests(ApiTestCase):
         found = guest.get("/api/auth/signup/lookup?employee_id=2026-0001")
         self.assertEqual(found.status_code, 200)
         person = found.get_json()
-        self.assertEqual((person["first_name"], person["middle_initial"], person["last_name"], person["building"]),
-                         ("Maria", "S", "Santos", "IT Building"))
+        self.assertEqual((person["first_name"], person["last_name"], person["building"]),
+                         ("Maria", "Santos", "IT Building"))
         self.assertNotIn("email", person)                                  # nothing private is given away
         missing = guest.get("/api/auth/signup/lookup?employee_id=2026-9999")
         self.assertEqual((missing.status_code, missing.get_json()["error"]), (404, "This employee ID is not in the faculty list. Ask your administrator."))
@@ -192,7 +192,7 @@ class SignUpTests(ApiTestCase):
         code = self.ask_for_code(guest)
         message = self.mailer.sent[-1]
         self.assertEqual(message["to"], "maria@gmail.com")
-        self.assertIn("Maria S. Santos", message["body"])                  # the email greets the person by name
+        self.assertIn("Maria Santos", message["body"])                  # the email greets the person by name
         self.assertIn(code, message["html"])
         response = self.signup(guest, code)
         self.assertEqual((response.status_code, response.get_json()["user"]["role"], response.get_json()["pending"]), (201, "faculty", True))
@@ -212,6 +212,21 @@ class SignUpTests(ApiTestCase):
         self.assertEqual(guest.post("/api/auth/login", {"username": "2026-0001", "password": GOOD}).status_code, 200)
         self.assertEqual(self.browser().post("/api/auth/login", {"username": "Maria@Gmail.com", "password": GOOD}).status_code, 200)
         self.assertEqual(guest.get("/api/auth/signup/lookup?employee_id=2026-0001").status_code, 409)     # taken now
+
+    def test_the_person_can_correct_their_name_when_signing_up(self):
+        admin = self.admin()
+        self.roster_person(admin, first="Maria", last="Sanots")                    # a typing mistake of the administrator
+        guest = self.browser()
+        code = self.ask_for_code(guest)
+        response = guest.post("/api/auth/signup", {"email": "maria@gmail.com", "code": code, "employee_id": "2026-0001",
+                                                   "first_name": "Maria", "last_name": "Santos", "password": GOOD, "confirm": GOOD})
+        self.assertEqual((response.status_code, response.get_json()["user"]["full_name"]), (201, "Maria Santos"))
+        self.assertEqual(admin.get("/api/admin/roster").get_json()[0]["full_name"], "Maria Santos")        # the administrator sees it
+        admin.post("/api/admin/accounts/2026-0001/approve")
+        self.assertEqual(admin.get("/api/admin/roster").get_json()[0]["last_name"], "Santos")
+        bad = self.browser().post("/api/auth/signup", {"email": "x@gmail.com", "code": "123456", "employee_id": "2026-0001",
+                                                       "first_name": "M4", "last_name": "S", "password": GOOD, "confirm": GOOD})
+        self.assertEqual(bad.status_code, 409)                                                             # taken already
 
     def test_a_waiting_account_cannot_use_a_session_it_already_has(self):
         admin = self.admin()
@@ -256,7 +271,7 @@ class SignUpTests(ApiTestCase):
     def test_a_wrong_code_a_stranger_and_a_wrong_email_are_refused(self):
         admin = self.admin()
         self.roster_person(admin)
-        self.roster_person(admin, "2026-0002", "Pedro", "", "Reyes", "pedro@school.edu")
+        self.roster_person(admin, "2026-0002", "Pedro", "Reyes", "pedro@school.edu")
         guest = self.browser()
         code = self.ask_for_code(guest)
         wrong = self.signup(guest, "000000" if code != "000000" else "111111")
@@ -284,7 +299,7 @@ class SignUpTests(ApiTestCase):
     def test_an_email_and_an_id_can_only_be_used_once(self):
         admin = self.admin()
         self.roster_person(admin)
-        self.roster_person(admin, "2026-0002", "Pedro", "", "Reyes")
+        self.roster_person(admin, "2026-0002", "Pedro", "Reyes")
         self.faculty(admin, "EMP-1", "Ana Cruz", "Library")                       # signs up with emp-1@school.edu
         guest = self.browser()
         used = guest.post("/api/auth/signup/send-code", {"email": "emp-1@school.edu", "employee_id": "2026-0002"})
@@ -354,8 +369,8 @@ class ForgotPasswordTests(ApiTestCase):
         self.assertEqual((first["added"], first["skipped"]), (15, []))
         rows = admin.get("/api/admin/roster").get_json()
         names = [r["full_name"] for r in rows]
-        self.assertIn("Jerome L. Biñas", names)
-        self.assertIn("Pilar M. Fandiño", names)
+        self.assertIn("Jerome Biñas", names)
+        self.assertIn("Pilar Fandiño", names)
         self.assertTrue(all(r["employee_id"].startswith("2026-") for r in rows))               # every person has an employee ID
         self.assertTrue(all(r["first_name"] and r["last_name"] for r in rows))
         second = admin.post("/api/admin/roster/cmdi").get_json()

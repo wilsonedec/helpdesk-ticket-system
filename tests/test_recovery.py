@@ -10,6 +10,7 @@ from backend.services.mailer import Mailer, MailNotReady, read_mail_settings
 from datetime import datetime
 
 from backend.services import emails
+from backend.services.accounts.names import split_legacy
 from backend.services.accounts.roster import clean_person, make_full_name
 from backend.services.accounts.codes import CodeBook
 
@@ -114,28 +115,30 @@ class MailSettingsTests(unittest.TestCase):
 
 
 class NameTests(unittest.TestCase):
-    def test_the_full_name_is_made_from_the_three_parts(self):
-        self.assertEqual(make_full_name("Maria", "S", "Santos"), "Maria S. Santos")
-        self.assertEqual(make_full_name("Maria", "", "Santos"), "Maria Santos")
+    def test_the_full_name_is_made_from_the_two_parts(self):
+        self.assertEqual(make_full_name("Maria", "Santos"), "Maria Santos")
+        self.assertEqual(make_full_name("Maria Luisa", "De la Cruz"), "Maria Luisa De la Cruz")
 
     def test_the_parts_are_cleaned(self):
-        person = clean_person(" 2026-0001 ", "  maria   luisa ", "s.", " Santos ", "IT Building")
-        self.assertEqual((person["employee_id"], person["first_name"], person["middle_initial"], person["last_name"]),
-                         ("2026-0001", "maria luisa", "S", "Santos"))
-        self.assertEqual(person["full_name"], "maria luisa S. Santos")
-
-    def test_a_whole_middle_name_from_a_spreadsheet_becomes_its_initial(self):
-        self.assertEqual(clean_person("2026-0002", "Jerome", "Lacap", "Biñas", "")["middle_initial"], "L")
+        person = clean_person(" 2026-0001 ", "  maria   luisa ", " Santos ", "IT Building")
+        self.assertEqual((person["employee_id"], person["first_name"], person["last_name"]), ("2026-0001", "maria luisa", "Santos"))
+        self.assertEqual(person["full_name"], "maria luisa Santos")
 
     def test_the_employee_id_and_the_names_are_needed(self):
-        for args in (("", "A", "", "B", ""), ("2026-0001", "", "", "B", ""), ("2026-0001", "A", "", "", ""),
-                     ("20", "A", "", "B", ""), ("2026 0001", "A", "", "B", ""), ("2026-0001", "A1", "", "B", ""),
-                     ("2026-0001", "A", "7", "B", ""), ("2026-0001", "A" * 26, "", "B", "")):
+        for args in (("", "A", "B", ""), ("2026-0001", "", "B", ""), ("2026-0001", "A", "", ""),
+                     ("20", "A", "B", ""), ("2026 0001", "A", "B", ""), ("2026-0001", "A1", "B", ""),
+                     ("2026-0001", "A" * 26, "B", "")):
             with self.assertRaises(ValidationError, msg=args):
                 clean_person(*args)
 
     def test_accents_are_kept(self):
-        self.assertEqual(clean_person("2026-0003", "Pilar", "M", "Fandiño", "")["last_name"], "Fandiño")
+        self.assertEqual(clean_person("2026-0003", "Pilar", "Fandiño", "")["last_name"], "Fandiño")
+
+    def test_a_name_saved_in_one_piece_is_split_and_a_lone_initial_is_dropped(self):
+        self.assertEqual(split_legacy("Maria Santos"), ("Maria", "Santos"))
+        self.assertEqual(split_legacy("Maria Luisa Santos"), ("Maria Luisa", "Santos"))
+        self.assertEqual(split_legacy("Melvin E. Agnote"), ("Melvin", "Agnote"))
+        self.assertEqual(split_legacy("Cher"), ("Cher", ""))
 
 
 class EmailWordingTests(unittest.TestCase):
@@ -149,8 +152,8 @@ class EmailWordingTests(unittest.TestCase):
         self.assertEqual(emails.greeting(self.EVENING), "Good evening")
 
     def test_the_code_email_greets_the_person_and_shows_the_code(self):
-        subject, text, html = emails.signup_code("Maria S. Santos", "123456", now=self.MORNING)
-        self.assertIn("Good morning, Maria S. Santos.", text)
+        subject, text, html = emails.signup_code("Maria Santos", "123456", now=self.MORNING)
+        self.assertIn("Good morning, Maria Santos.", text)
         self.assertIn("123456", text)
         self.assertIn("approved", text)                                # it says the administrator approves the account
         self.assertIn("123456", html)
@@ -166,8 +169,8 @@ class EmailWordingTests(unittest.TestCase):
             self.assertIn("CMDI Helpdesk", text)
 
     def test_the_approved_email_has_the_username_and_the_address(self):
-        _, text, html = emails.approved("Maria S. Santos", "2026-0001", "https://x.test/login", now=self.AFTERNOON)
-        for part in ("Good afternoon, Maria S. Santos.", "2026-0001", "https://x.test/login"):
+        _, text, html = emails.approved("Maria Santos", "2026-0001", "https://x.test/login", now=self.AFTERNOON)
+        for part in ("Good afternoon, Maria Santos.", "2026-0001", "https://x.test/login"):
             self.assertIn(part, text)
             self.assertIn(part, html)
 

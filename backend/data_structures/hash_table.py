@@ -98,6 +98,7 @@ class HashTable:
                 node = node.next
 
     def _resize(self):
+        """Double the number of buckets and put every key in its new bucket, so the chains stay short."""
         old_buckets = self.buckets
         self.buckets = [None] * (len(old_buckets) * 2)
         self.size = 0

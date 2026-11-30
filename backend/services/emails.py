@@ -20,11 +20,11 @@ TEAL = "#12c9b0"
 
 
 def greeting(now=None):
-    """Good Morning, Good Afternoon or Good Evening, by the clock of the computer that runs the system."""
+    """Good morning, Good afternoon or Good evening, by the clock of the computer that runs the system."""
     hour = (now or datetime.now()).hour
     if hour < 12:
-        return "Good Morning"
-    return "Good Afternoon" if hour < 18 else "Good Evening"
+        return "Good morning"
+    return "Good afternoon" if hour < 18 else "Good evening"
 
 
 def _hello(name, now):
@@ -32,6 +32,7 @@ def _hello(name, now):
 
 
 def _text(hello, paragraphs, code=None, details=None):
+    """The plain text version of an email."""
     parts = [hello, ""]
     for paragraph in paragraphs[:1]:
         parts += [paragraph, ""]
@@ -46,6 +47,7 @@ def _text(hello, paragraphs, code=None, details=None):
 
 
 def _html(hello, paragraphs, code=None, details=None):
+    """The html version of an email: a header, the message, an optional code box and optional details."""
     def paragraph(text):
         return f'<p style="margin:0 0 14px;font-size:15px;line-height:1.55;color:#243b53;">{escape(text)}</p>'
 
@@ -80,6 +82,7 @@ def _message(subject, name, paragraphs, code=None, details=None, now=None):
 
 
 def signup_code(name, code, now=None):
+    """The email with the 6 digit code for Create account."""
     return _message(
         "Your CMDI Helpdesk sign up code", name,
         ["Thank you for asking for a CMDI Helpdesk account. Please type this code on the Create account page to confirm your email address:",
@@ -108,12 +111,13 @@ def request_received(name, employee_id, now=None):
 
 
 def approved(name, username, login_url, now=None):
+    """The email that tells the person their account was approved, and how to log in."""
     details = [("Username", username)]
     if login_url:
         details.insert(0, ("Log in at", login_url))
     return _message(
         "Your CMDI Helpdesk account is ready", name,
-        ["Good News! The administrator approved your CMDI Helpdesk account. You can log in now with these details:",
+        ["Good news! The administrator approved your CMDI Helpdesk account. You can log in now with these details:",
          "Your password is the one you chose when you asked for the account. You can log in with your username or with this email address.",
          "If you forget your password, use Forgot password on the login page."],
         details=details, now=now)

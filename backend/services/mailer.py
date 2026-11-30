@@ -56,6 +56,7 @@ def read_mail_settings(path):
 
 
 class Mailer:
+    """Sends email through Gmail, using the settings of mail_settings.txt (read again for every email)."""
     def __init__(self, settings_file):
         self._settings_file = settings_file
 

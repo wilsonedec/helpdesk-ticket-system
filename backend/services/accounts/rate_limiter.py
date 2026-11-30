@@ -17,6 +17,7 @@ class RateLimiter:
         self._tries = HashTable()      # key -> list of times
 
     def allow(self, key):
+        """True if this key may do it now. Every call that is allowed is counted."""
         now = self._clock()
         recent = [t for t in (self._tries.get(key) or []) if now - t < self._seconds]
         if len(recent) >= self._limit:

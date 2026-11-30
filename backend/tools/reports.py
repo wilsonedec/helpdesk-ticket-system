@@ -81,6 +81,7 @@ class _PdfFile:
         return len(self.bodies)
 
     def render(self):
+        """Write the whole PDF file as bytes: every object, the table of positions and the trailer."""
         out = bytearray(b"%PDF-1.4\n")
         offsets = []
         for number, body in enumerate(self.bodies, start=1):
@@ -94,45 +95,58 @@ class _PdfFile:
         return bytes(out)
 
 
-def rows_to_pdf(title, subtitle, headers, rows, weights):
-    """Build a PDF table. `weights` says how wide each column is compared with the others."""
-    usable = PAGE_WIDTH - 2 * MARGIN
-    widths = [usable * w / sum(weights) for w in weights]
-    xs = [MARGIN]
-    for w in widths[:-1]:
-        xs.append(xs[-1] + w)
+USABLE_WIDTH = PAGE_WIDTH - 2 * MARGIN
+FOOTER_SPACE = MARGIN + 22                          # room for the page number at the bottom
+TITLE_SPACE = 44                                    # room for the title on the first page
 
-    first_top = PAGE_HEIGHT - MARGIN - 44        # room for the title on the first page
-    other_top = PAGE_HEIGHT - MARGIN
-    bottom = MARGIN + 22                          # room for the page number
 
-    pages = []                                    # each page is a list of drawing commands
-    row_index = 0
+def _column_positions(weights):
+    """Where each column starts and how wide it is. `weights` says how wide each column is compared with the others."""
+    widths = [USABLE_WIDTH * w / sum(weights) for w in weights]
+    starts = [MARGIN]
+    for width in widths[:-1]:
+        starts.append(starts[-1] + width)
+    return starts, widths
+
+
+def _draw_page(first_page, title, subtitle, headers, rows, start, starts, widths):
+    """The drawing commands of one page, and the index of the first row that did not fit on it."""
+    top = PAGE_HEIGHT - MARGIN - (TITLE_SPACE if first_page else 0)
+    ops = []
+    if first_page:
+        ops.append(_text(MARGIN, PAGE_HEIGHT - MARGIN - 14, _fit(title, USABLE_WIDTH, 16, True), 16, True))
+        ops.append(_text(MARGIN, PAGE_HEIGHT - MARGIN - 30, _fit(subtitle, USABLE_WIDTH, 9), 9, False, 0.4))
+    ops.append(b"0.93 g %.2f %.2f %.2f %.2f re f\n" % (MARGIN, top - ROW_HEIGHT, USABLE_WIDTH, ROW_HEIGHT))      # the header row
+    for x, width, header in zip(starts, widths, headers):
+        ops.append(_text(x + CELL_PADDING, top - 12, _fit(header, width - 2 * CELL_PADDING, FONT_SIZE, True), FONT_SIZE, True))
+    y = top - ROW_HEIGHT
+    index = start
+    while index < len(rows) and y - ROW_HEIGHT >= FOOTER_SPACE:
+        ops.append(_line(MARGIN, MARGIN + USABLE_WIDTH, y))
+        for x, width, cell in zip(starts, widths, rows[index]):
+            ops.append(_text(x + CELL_PADDING, y - 12, _fit(cell, width - 2 * CELL_PADDING, FONT_SIZE)))
+        y -= ROW_HEIGHT
+        index += 1
+    ops.append(_line(MARGIN, MARGIN + USABLE_WIDTH, y))
+    if not rows:
+        ops.append(_text(MARGIN + CELL_PADDING, y - 14, "No records.", FONT_SIZE, False, 0.4))
+    return ops, index
+
+
+def _paginate(title, subtitle, headers, rows, weights):
+    """All the pages of the table. Each page is a list of drawing commands."""
+    starts, widths = _column_positions(weights)
+    pages = []
+    next_row = 0
     while True:
-        top = first_top if not pages else other_top
-        ops = []
-        if not pages:
-            ops.append(_text(MARGIN, PAGE_HEIGHT - MARGIN - 14, _fit(title, usable, 16, True), 16, True))
-            ops.append(_text(MARGIN, PAGE_HEIGHT - MARGIN - 30, _fit(subtitle, usable, 9), 9, False, 0.4))
-        # header row
-        ops.append(b"0.93 g %.2f %.2f %.2f %.2f re f\n" % (MARGIN, top - ROW_HEIGHT, usable, ROW_HEIGHT))
-        for x, w, header in zip(xs, widths, headers):
-            ops.append(_text(x + CELL_PADDING, top - 12, _fit(header, w - 2 * CELL_PADDING, FONT_SIZE, True),
-                             FONT_SIZE, True))
-        y = top - ROW_HEIGHT
-        while row_index < len(rows) and y - ROW_HEIGHT >= bottom:
-            ops.append(_line(MARGIN, MARGIN + usable, y))
-            for x, w, cell in zip(xs, widths, rows[row_index]):
-                ops.append(_text(x + CELL_PADDING, y - 12, _fit(cell, w - 2 * CELL_PADDING, FONT_SIZE)))
-            y -= ROW_HEIGHT
-            row_index += 1
-        ops.append(_line(MARGIN, MARGIN + usable, y))
-        if not rows:
-            ops.append(_text(MARGIN + CELL_PADDING, y - 14, "No records.", FONT_SIZE, False, 0.4))
+        ops, next_row = _draw_page(not pages, title, subtitle, headers, rows, next_row, starts, widths)
         pages.append(ops)
-        if row_index >= len(rows):
-            break
+        if next_row >= len(rows):
+            return pages
 
+
+def _write_pdf(pages):
+    """Put the pages into a PDF file: the two fonts, the page numbers at the bottom, and the table of positions."""
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
     pdf = _PdfFile()
     catalog = pdf.add()
@@ -141,9 +155,8 @@ def rows_to_pdf(title, subtitle, headers, rows, weights):
     bold = pdf.add(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>")
     page_numbers = []
     for number, ops in enumerate(pages, start=1):
-        footer = f"Generated {stamp}"
-        ops.append(_text(MARGIN, MARGIN, footer, 8, False, 0.4))
         label = f"Page {number} of {len(pages)}"
+        ops.append(_text(MARGIN, MARGIN, f"Generated {stamp}", 8, False, 0.4))
         ops.append(_text(PAGE_WIDTH - MARGIN - _width(label, 8), MARGIN, label, 8, False, 0.4))
         stream = b"".join(ops)
         content = pdf.add(b"<< /Length %d >>\nstream\n" % len(stream) + stream + b"\nendstream")
@@ -154,3 +167,8 @@ def rows_to_pdf(title, subtitle, headers, rows, weights):
     pdf.bodies[page_tree - 1] = b"<< /Type /Pages /Kids [%s] /Count %d >>" % (kids, len(page_numbers))
     pdf.bodies[catalog - 1] = b"<< /Type /Catalog /Pages %d 0 R >>" % page_tree
     return pdf.render()
+
+
+def rows_to_pdf(title, subtitle, headers, rows, weights):
+    """Build a PDF table. `weights` says how wide each column is compared with the others."""
+    return _write_pdf(_paginate(title, subtitle, headers, rows, weights))

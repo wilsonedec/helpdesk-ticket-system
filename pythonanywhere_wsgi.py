@@ -1,6 +1,6 @@
-# Paste ALL of this into the WSGI configuration file of your PythonAnywhere web app
-# (Web tab > "WSGI configuration file" link), replacing what is there.
-# Change "markedec" if your PythonAnywhere username is different.
+"""The WSGI file for PythonAnywhere (the free web hosting). Copy ALL of this file into the "WSGI configuration file"
+of the Web tab. Change `markedec` to your own PythonAnywhere username. The steps are in docs/guide-pythonanywhere.md.
+"""
 import os
 import sys
 

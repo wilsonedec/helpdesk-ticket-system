@@ -3,6 +3,7 @@ from flask import redirect, render_template, url_for
 
 
 def register_page_routes(app, accounts, guards):
+    """Connect the HTML pages: the app itself, login, Create account, Forgot password and Setup."""
     @app.get("/favicon.ico")
     def favicon():
         return redirect(url_for("static", filename="img/favicon.ico"))

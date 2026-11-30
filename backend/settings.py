@@ -38,7 +38,6 @@ REQUEST_MAX_BYTES = 3 * 1024 * 1024       # the biggest request the server accep
 ROLE_ADMIN = "admin"          # exactly one, made on the Setup page
 ROLE_STAFF = "staff"          # IT staff, added by the administrator
 ROLE_FACULTY = "faculty"      # people who report problems, from the roster
-ROLES = (ROLE_ADMIN, ROLE_STAFF, ROLE_FACULTY)
 STAFF_ROLES = (ROLE_ADMIN, ROLE_STAFF)
 ROLE_LABELS = {ROLE_ADMIN: "Administrator", ROLE_STAFF: "IT Staff", ROLE_FACULTY: "Faculty"}
 
@@ -117,7 +116,7 @@ def sample_csv_path():
 
 
 def cmdi_roster_path():
-    """The faculty and staff list of CMDI: employee ID, first name, middle initial, last name and office (no emails yet)."""
+    """The faculty and staff list of CMDI: employee ID, first name, last name and office (no emails yet)."""
     return os.path.join(resource_dir(), "database", "cmdi_faculty.csv")
 
 

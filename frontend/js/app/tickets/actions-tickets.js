@@ -3,17 +3,6 @@
 /* Ticket actions: select, search, process, resolve, reopen, assign, priority, undo, notes, pictures, export.
    Every change asks "are you sure?" first (the `confirm` part) and ends with a "done" dialog (the `success` part). */
 
-/* Find a ticket we already have on the screen (to write a clear question). */
-function knownTicket(id) {
-  const lists = [state.detail ? [state.detail] : [], state.list ? state.list.items : [],
-    state.search ? state.search.items : [], state.summary && state.summary.next_up ? [state.summary.next_up] : []];
-  for (const list of lists) {
-    const found = list.find((t) => t.id === id);
-    if (found) return found;
-  }
-  return null;
-}
-
 async function selectTicket(id) {
   state.selectedId = id;
   try {

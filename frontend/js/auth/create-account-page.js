@@ -1,13 +1,17 @@
 "use strict";
 
 /* Create account (faculty and staff in the roster).
-   Step 1: type your employee ID. Your name is filled in from the roster. Then type your email, and a code is sent to it.
+   Step 1: type your employee ID. Your first name and last name are filled in from the roster, and you can fix them if the
+           administrator typed them wrong. Then type your email, and a code is sent to it.
    Step 2: type the code and choose a password. The account then waits for the administrator to approve it.
+           The name you give is saved in your account, in the roster, and the administrator sees it.
    Only people the administrator put in the roster have an employee ID that is found, so strangers cannot sign up. */
 
 const SEND_URL = "/api/auth/signup/send-code";
 const LOOKUP_WAIT_MS = 400;                       // wait until the person stops typing before asking the server
 let email = "";
+let firstName = "";                               // the name as the person confirmed or fixed it
+let lastName = "";
 let person = null;                                // the person found for the employee ID that is typed now
 let lookupTimer = null;
 let lookupRound = 0;                              // so a slow answer for an old ID is ignored
@@ -15,10 +19,13 @@ let lookupRound = 0;                              // so a slow answer for an old
 initPasswordFields();
 initResendAndChange(SEND_URL, () => ({ email, employee_id: person ? person.employee_id : "" }));
 
+/* The name boxes are filled in when the ID is found, and the person can type in them. Without a found ID they stay locked. */
 function showName(found) {
-  $("#first-name").value = found ? found.first_name : "";
-  $("#middle-initial").value = found ? found.middle_initial : "";
-  $("#last-name").value = found ? found.last_name : "";
+  for (const [id, value] of [["#first-name", found && found.first_name], ["#last-name", found && found.last_name]]) {
+    $(id).value = value || "";
+    $(id).disabled = !found;
+  }
+  $("#name-hint").hidden = !found;
 }
 
 /* The card under the employee ID: green with the person's initials when the ID is found, red when it is not. */
@@ -74,11 +81,15 @@ $("#email-form").addEventListener("submit", async (event) => {
     await lookUp(typed);
     if (!person) { error.textContent = "Your employee ID was not found. Check it, or ask your administrator."; return; }
   }
+  firstName = $("#first-name").value.trim().replace(/\s+/g, " ");
+  lastName = $("#last-name").value.trim().replace(/\s+/g, " ");
+  if (!firstName) { error.textContent = "Type your first name."; $("#first-name").focus(); return; }
+  if (!lastName) { error.textContent = "Type your last name."; $("#last-name").focus(); return; }
   email = $("#email").value.trim().toLowerCase();
   if (!email) { error.textContent = "Enter your email address."; return; }
   if (!await sendCode(SEND_URL, { email, employee_id: person.employee_id }, error, $("#send-btn"))) return;
   $("#sent-to").textContent = email;
-  $("#who-name").textContent = person.full_name;
+  $("#who-name").textContent = `${firstName} ${lastName}`;
   $("#who-id").textContent = `ID ${person.employee_id}`;
   showStep(2);
   startResendTimer();
@@ -88,7 +99,10 @@ $("#details-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const error = $("#form-error");
   error.textContent = "";
-  const data = { email, code: $("#code").value.trim(), employee_id: person ? person.employee_id : "", password: $("#password").value, confirm: $("#confirm").value };
+  const data = {
+    email, code: $("#code").value.trim(), employee_id: person ? person.employee_id : "", first_name: firstName, last_name: lastName,
+    password: $("#password").value, confirm: $("#confirm").value,
+  };
   if (!data.employee_id) { error.textContent = "Go back and type your employee ID."; return; }
   if (!/^\d{6}$/.test(data.code)) { error.textContent = "Type the 6 digit code from the email."; return; }
   const problem = passwordProblem();

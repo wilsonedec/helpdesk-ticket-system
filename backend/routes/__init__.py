@@ -26,9 +26,20 @@ def create_app(tickets, accounts, audit, secret_key, mailer=None):
     app.secret_key = secret_key
     app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax", MAX_CONTENT_LENGTH=REQUEST_MAX_BYTES,
                       SESSION_COOKIE_SECURE=use_https())
+    _add_safety_rules(app)
+
     guards = Guards(accounts)
     mailer = mailer or Mailer(mail_settings_path())
     recovery = RecoveryService(accounts, mailer)
+    register_page_routes(app, accounts, guards)
+    register_auth_routes(app, accounts, recovery, guards)
+    register_ticket_routes(app, tickets, audit, guards)
+    register_admin_routes(app, tickets, accounts, audit, mailer, guards)
+    return app
+
+
+def _add_safety_rules(app):
+    """The rules that apply to every request: a check header, no caching, and one way to report an error."""
 
     @app.before_request
     def require_fetch_header():
@@ -52,9 +63,3 @@ def create_app(tickets, accounts, audit, secret_key, mailer=None):
     @app.errorhandler(RequestEntityTooLarge)
     def handle_too_large(error):
         return jsonify({"error": "That file is too big. Use a picture up to 2 MB."}), 413
-
-    register_page_routes(app, accounts, guards)
-    register_auth_routes(app, accounts, recovery, guards)
-    register_ticket_routes(app, tickets, audit, guards)
-    register_admin_routes(app, tickets, accounts, audit, mailer, guards)
-    return app

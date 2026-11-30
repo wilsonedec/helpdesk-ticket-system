@@ -1,46 +1,33 @@
-"""Ticket routes. Reading and sending tickets is open to every logged-in account. Handling tickets is for staff."""
-from datetime import datetime
+"""Ticket routes. Reading and sending tickets is open to every logged-in account. Handling tickets is for staff.
 
-from flask import Response, g, jsonify, request, send_file
+  reading         the lists, one ticket, search, and what the dashboard, the bell and the exports show
+  sending         a new ticket and its picture (any logged-in account)
+  handling        process the next ticket, resolve, reopen, hand over, change priority, notes, Undo and Redo (staff only)
+"""
+from flask import g, jsonify, request
 
-from ..services.audit_trail import AuditTrail
 from ..services.tickets.queries import EXPORT_HEADERS
-from ..settings import FEED_PAGE_SIZE, PAGE_SIZE, UPLOAD_MAX_BYTES
-from ..tools.reports import rows_to_csv, rows_to_pdf
+from ..settings import FEED_PAGE_SIZE, PAGE_SIZE
+from .helpers import export_response, int_arg, json_body, picture_response, uploaded_bytes
 
-PDF_WEIGHTS = [1, 4.2, 2, 1.4, 2.4, 1.2, 1.4, 2.2, 2.2, 2.2]
+TICKET_PDF_WEIGHTS = [1, 4.2, 2, 1.4, 2.4, 1.2, 1.4, 2.2, 2.2, 2.2]
 
 
-def register_ticket_routes(app, tickets, audit: AuditTrail, guards):
-    def body():
-        return request.get_json(silent=True) or {}
+def register_ticket_routes(app, tickets, audit, guards):
+    """Connect every ticket route. Each group of routes is in its own function below."""
+    _ticket_reading_routes(app, tickets, guards)
+    _dashboard_routes(app, tickets, audit, guards)
+    _sending_routes(app, tickets, guards)
+    _handling_routes(app, tickets, guards)
 
-    def number(name, default):
-        try:
-            return int(request.args.get(name, default))
-        except (TypeError, ValueError):
-            return default
 
-    def uploaded_bytes():
-        file = request.files.get("file")
-        return file.read(UPLOAD_MAX_BYTES + 1) if file else b""
-
-    def picture_response(path, mimetype):
-        response = send_file(path, mimetype=mimetype)
-        response.headers["Cache-Control"] = "private, max-age=86400"      # the ?v= in the address changes with the picture
-        return response
-
-    # ---- reading ---------------------------------------------------------
-    @app.get("/api/summary")
-    @guards.login_required
-    def summary():
-        return jsonify(tickets.summary(g.user))
-
+# ---- reading tickets ---------------------------------------------------------
+def _ticket_reading_routes(app, tickets, guards):
     @app.get("/api/tickets")
     @guards.login_required
     def list_tickets():
-        return jsonify(tickets.page(g.user, request.args.get("status", "waiting"), number("page", 1), PAGE_SIZE,
-                                    number("priority", 0) or None, request.args.get("building") or None))
+        return jsonify(tickets.page(g.user, request.args.get("status", "waiting"), int_arg("page", 1), PAGE_SIZE,
+                                    int_arg("priority", 0) or None, request.args.get("building") or None))
 
     @app.get("/api/tickets/<ticket_id>")
     @guards.login_required
@@ -56,6 +43,15 @@ def register_ticket_routes(app, tickets, audit: AuditTrail, guards):
     @guards.login_required
     def search():
         return jsonify(tickets.search(g.user, request.args.get("q", "")))
+
+
+
+# ---- what the dashboard, the bell and the exports show -----------------------
+def _dashboard_routes(app, tickets, audit, guards):
+    @app.get("/api/summary")
+    @guards.login_required
+    def summary():
+        return jsonify(tickets.summary(g.user))
 
     @app.get("/api/pulse")
     @guards.login_required
@@ -81,8 +77,8 @@ def register_ticket_routes(app, tickets, audit: AuditTrail, guards):
     @app.get("/api/activity")
     @guards.staff_required
     def activity():
-        before = number("before_id", 0) or None
-        return jsonify(audit.feed(before, number("limit", FEED_PAGE_SIZE)))
+        before = int_arg("before_id", 0) or None
+        return jsonify(audit.feed(before, int_arg("limit", FEED_PAGE_SIZE)))
 
     @app.get("/api/notifications")
     @guards.login_required
@@ -92,20 +88,16 @@ def register_ticket_routes(app, tickets, audit: AuditTrail, guards):
     @app.get("/api/export")
     @guards.staff_required
     def export():
-        rows = tickets.export_rows()
-        if request.args.get("format") == "pdf":
-            subtitle = f"{len(rows)} tickets. Exported by {g.user['full_name']} on {datetime.now():%Y-%m-%d %H:%M}."
-            data = rows_to_pdf("Helpdesk tickets", subtitle, EXPORT_HEADERS, rows, PDF_WEIGHTS)
-            return Response(data, mimetype="application/pdf",
-                            headers={"Content-Disposition": "attachment; filename=helpdesk_tickets.pdf"})
-        return Response(rows_to_csv(EXPORT_HEADERS, rows), mimetype="text/csv",
-                        headers={"Content-Disposition": "attachment; filename=helpdesk_tickets.csv"})
+        return export_response("Helpdesk tickets", "tickets", tickets.export_rows(), EXPORT_HEADERS,
+                               TICKET_PDF_WEIGHTS, "helpdesk_tickets", g.user["full_name"])
 
-    # ---- actions ---------------------------------------------------------
+
+# ---- sending (any logged-in account) -----------------------------------------
+def _sending_routes(app, tickets, guards):
     @app.post("/api/tickets")
     @guards.login_required
     def add_ticket():
-        data = body()
+        data = json_body()
         ticket = tickets.add_ticket(g.user, data.get("issue"), data.get("reporter"), data.get("building"),
                                     data.get("room"), data.get("priority"))
         return jsonify(ticket), 201
@@ -120,6 +112,9 @@ def register_ticket_routes(app, tickets, audit: AuditTrail, guards):
     def remove_picture(ticket_id):
         return jsonify(tickets.remove_picture(g.user, ticket_id))
 
+
+# ---- handling (staff only) ---------------------------------------------------
+def _handling_routes(app, tickets, guards):
     @app.post("/api/process-next")
     @guards.staff_required
     def process_next():
@@ -143,12 +138,12 @@ def register_ticket_routes(app, tickets, audit: AuditTrail, guards):
     @app.post("/api/tickets/<ticket_id>/priority")
     @guards.staff_required
     def change_priority(ticket_id):
-        return jsonify(tickets.change_priority(g.user, ticket_id, body().get("priority")))
+        return jsonify(tickets.change_priority(g.user, ticket_id, json_body().get("priority")))
 
     @app.post("/api/tickets/<ticket_id>/notes")
     @guards.staff_required
     def add_note(ticket_id):
-        return jsonify(tickets.add_note(g.user, ticket_id, body().get("text"))), 201
+        return jsonify(tickets.add_note(g.user, ticket_id, json_body().get("text"))), 201
 
     @app.post("/api/undo")
     @guards.staff_required

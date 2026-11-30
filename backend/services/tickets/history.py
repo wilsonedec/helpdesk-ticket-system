@@ -15,6 +15,7 @@ from .rules import is_staff
 
 
 class ActionHistory:
+    """The Undo and Redo stacks, and the rule about who may undo what."""
     def __init__(self, store, audit):
         self._store = store
         self._audit = audit

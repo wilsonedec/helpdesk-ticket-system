@@ -5,6 +5,7 @@ from .connection import connect
 
 
 class NoteDatabase:
+    """Reads and writes the `ticket_notes` table."""
     def __init__(self, db_path):
         self.db_path = db_path
 

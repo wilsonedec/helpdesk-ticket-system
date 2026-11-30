@@ -17,6 +17,7 @@ from .rules import minutes_since, normalize_ticket_id, stamp, visible_to
 
 
 class TicketStore:
+    """The tickets in memory (the hash table and the heap), kept in step with the database."""
     def __init__(self, database, notes, pictures):
         self.db = database
         self.notes = notes

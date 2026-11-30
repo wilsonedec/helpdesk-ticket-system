@@ -5,6 +5,7 @@ from .connection import connect, vacuum
 
 
 class TicketDatabase:
+    """Reads and writes the `tickets` table."""
     def __init__(self, db_path):
         self.db_path = db_path
 

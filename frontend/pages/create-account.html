@@ -1,22 +1,24 @@
 {% extends "auth-base.html" %}
 {% block title %}Create account{% endblock %}
 {% block card %}
-        <div class="auth-badge"><span data-icon="users" data-size="26"></span></div>
-        <h1>Create your account</h1>
+        <div class="auth-head">
+          <div class="auth-badge"><span data-icon="users" data-size="22"></span></div>
+          <h1>Create your account</h1>
+        </div>
 
-        <!-- Step 1: the employee ID (the name fills in by itself) and the email. A code is sent to the email. -->
+        <!-- Step 1: the employee ID (the name fills in by itself and can be fixed) and the email. A code is sent to the email. -->
         <section id="step-email">
-          <p class="muted">For faculty and staff of CMDI. Type your employee ID and your name appears. We send a 6 digit code to your email to check that it is yours.</p>
+          <p class="muted">For CMDI faculty and staff. Type your employee ID and your name appears. We email a 6 digit code to check that the email is yours.</p>
           <form id="email-form" novalidate>
             <div class="field">
               <label for="employee-id">Employee ID</label>
               <input id="employee-id" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="Example: 2026-0001" autofocus>
             </div>
             <div id="lookup-card" class="lookup-result" role="status" aria-live="polite" hidden></div>
-            <div class="name-row">
-              <div class="field"><label for="first-name">First name</label><input id="first-name" type="text" readonly tabindex="-1" placeholder="Filled in for you"></div>
-              <div class="field"><label for="middle-initial">M.I.</label><input id="middle-initial" type="text" readonly tabindex="-1" placeholder="-"></div>
-              <div class="field"><label for="last-name">Last name</label><input id="last-name" type="text" readonly tabindex="-1" placeholder="Filled in for you"></div>
+            <p id="name-hint" class="name-hint" hidden>Spelled wrong? You can fix your name here.</p>
+            <div class="field-row">
+              <div class="field"><label for="first-name">First name</label><input id="first-name" type="text" autocomplete="off" maxlength="25" placeholder="Filled in for you" disabled></div>
+              <div class="field"><label for="last-name">Last name</label><input id="last-name" type="text" autocomplete="off" maxlength="25" placeholder="Filled in for you" disabled></div>
             </div>
             <div class="field"><label for="email">Your email</label><input id="email" type="email" autocomplete="email" maxlength="120" placeholder="Example: name@gmail.com"></div>
             <p id="email-error" class="form-error" role="alert"></p>
