@@ -1,0 +1,17 @@
+# The Gmail settings. Helpdesk uses them to email the codes for Create account and Forgot password.
+# This file is read every time an email is sent, so after you save it, nothing needs to be restarted.
+# Lines that start with # are ignored. Read docs/guide-gmail.txt to get the app_password.
+
+# gmail  = send through Gmail (the real thing)
+# console = only print the code in the black window (for testing on your own computer)
+# off    = send nothing
+mode = gmail
+
+# The Gmail address that sends the codes, for example cmdi.helpdesk@gmail.com
+gmail_address = cmdi.helpdesk@gmail.com
+
+# The 16 letter "App password" from your Google account (NOT your normal Gmail password).
+app_password = pmkg exut vyxr eafv
+
+# The name people see as the sender.
+sender_name = CMDI Helpdesk
